@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InnerSparx - 个人工作站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f9fafb; font-family: 'Noto Serif SC', serif; color: #1f2937; }
+        .section-title { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 导航栏 -->
+    <nav class="w-full bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="text-xl font-bold tracking-tight">InnerSparx</span>
+            <div class="space-x-6 text-sm">
+                <a href="#scales" class="hover:text-gray-500">量表聚合</a>
+                <a href="#notes" class="hover:text-gray-500">个人手记</a>
+                <a href="#resources" class="hover:text-gray-500">资料聚合</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
+        
+        <!-- 量表聚合模块 -->
+        <section id="scales">
+            <h2 class="text-2xl font-bold section-title">量表聚合</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 替换 href 中的 # 为你的 Streamlit 链接 -->
+                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/" target="_blank" class="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <h3 class="text-lg font-semibold mb-2">PHQ-9 抑郁自评量表</h3>
+                    <p class="text-sm text-gray-600">标准的患者健康问卷抑郁量表评估工具。</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 个人手记模块 -->
+        <section id="notes">
+            <h2 class="text-2xl font-bold section-title">个人手记</h2>
+            <div class="bg-white border border-gray-200 rounded-lg p-6">
+                <p class="text-sm text-gray-500">暂无内容，建设中...</p>
+            </div>
+        </section>
+
+        <!-- 资料聚合模块 -->
+        <section id="resources">
+            <h2 class="text-2xl font-bold section-title">资料聚合</h2>
+            <div class="bg-white border border-gray-200 rounded-lg p-6">
+                <p class="text-sm text-gray-500">暂无内容，建设中...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-gray-200 mt-12 py-8 text-center text-sm text-gray-500">
+        &copy; 2026 InnerSparx. All rights reserved.
+    </footer>
+
+</body>
+</html>
