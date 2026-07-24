@@ -4,16 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InnerSparx - 个人工作站</title>
-    <!-- 引入极速前端渲染引擎 -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* 强制全局使用优雅的华文中宋 */
-        body { 
-            background-color: #fcfcfc; 
-            font-family: 'STZhongsong', '华文中宋', 'Noto Serif SC', serif; 
-            color: #1e293b; 
-        }
-        /* 极致平滑的卡片过渡动画 */
+        body { background-color: #fcfcfc; font-family: 'STZhongsong', '华文中宋', 'Noto Serif SC', serif; color: #1e293b; }
+        .section-title { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
         .portal-card {
             background-color: #ffffff;
             border: 1px solid #e2e8f0;
@@ -36,80 +30,81 @@
             <span class="text-xl font-bold tracking-tight text-slate-800">InnerSparx</span>
             <div class="space-x-8 text-sm font-medium text-slate-600">
                 <a href="#scales" class="hover:text-slate-900 transition">量表聚合</a>
-                <a href="#notes" class="hover:text-slate-900 transition">个人手记</a>
                 <a href="#brumalspark" class="hover:text-slate-900 transition">BrumalSpark公众号特辑</a>
                 <a href="#resources" class="hover:text-slate-900 transition">资料聚合</a>
+                <a href="#notes" class="hover:text-slate-900 transition">个人手记</a>
             </div>
         </div>
     </nav>
 
     <main class="max-w-5xl mx-auto px-6 py-16 space-y-20">
         
-        <!-- 1. 量表聚合模块 -->
+        <!-- 1. 量表聚合模块 (第 1) -->
         <section id="scales">
             <div class="flex justify-between items-end border-b border-slate-200 pb-3 mb-8">
                 <h2 class="text-2xl font-bold text-slate-800">量表聚合</h2>
-                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app" target="_blank" class="text-sm text-slate-600 hover:text-slate-900 transition">查看更多 >></a>
+                <!-- 指向次级页面 scales.html -->
+                <a href="scales.html" class="text-sm text-slate-600 hover:text-slate-900 transition">查看更多 &gt;&gt;</a>
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- SCL-90 卡片 -->
-                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app" target="_blank" class="portal-card block">
+                <a href="scales.html" class="portal-card block">
                     <h3 class="text-lg font-bold text-slate-800 mb-3">SCL-90</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-justify">症状自评量表 SCL-90 是世界上最著名的心理健康测试量表之一，是当前使用最为广泛的精神障碍和心理疾病门诊检查量表，将协助您从十个方面来了解自己的心理健康程度。</p>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">症状自评量表 SCL-90 是当前使用最为广泛的精神障碍和心理疾病门诊检查量表，将协助您从十个方面来了解自己的心理健康程度。</p>
                 </a>
                 
-                <!-- SDS 卡片 -->
-                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app" target="_blank" class="portal-card block">
+                <a href="scales.html" class="portal-card block">
                     <h3 class="text-lg font-bold text-slate-800 mb-3">SDS</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-justify">抑郁自评量表 SDS 由美国杜克大学医学院的 William W. K. Zung 于 1965 年编制，是目前应用最广泛的抑郁自评量表之一，能有效地反映抑郁状态的有关症状及其严重程度和变化情况。</p>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">抑郁自评量表 SDS 由美国杜克大学医学院编制，是目前应用最广泛的抑郁自评量表之一，能有效地反映抑郁状态的严重程度和变化情况。</p>
                 </a>
                 
-                <!-- SAS 卡片 -->
-                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app" target="_blank" class="portal-card block">
+                <a href="scales.html" class="portal-card block">
                     <h3 class="text-lg font-bold text-slate-800 mb-3">SAS</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-justify">焦虑自评量表 SAS 由华裔心理学家 William W. K. Zung 于 1971 年编制，是目前临床上广泛使用的焦虑症状评估工具之一。它评估个体在过去一周内的焦虑症状体验，涵盖心理焦虑和躯体焦虑两大维度。</p>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">焦虑自评量表 SAS 由华裔心理学家 Zung 编制，是目前临床上广泛使用的焦虑症状评估工具之一，涵盖心理焦虑和躯体焦虑两大维度。</p>
                 </a>
             </div>
         </section>
 
-        <!-- 2. 个人手记模块 -->
-        <section id="notes">
+        <!-- 2. BrumalSpark 公众号特辑 (第 2) -->
+        <section id="brumalspark">
+            <div class="flex justify-between items-end border-b border-slate-200 pb-3 mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">BrumalSpark 公众号特辑</h2>
+                <a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg2OTYwODg0OQ==#wechat_redirect" target="_blank" class="text-sm text-slate-600 hover:text-slate-900 transition">查看更多 &gt;&gt;</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 第一篇文章卡片（已连接真实链接） -->
+                <a href="https://mp.weixin.qq.com/s/VuZ47YODOZxvAmNBm2eZ4A" target="_blank" class="portal-card block">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">当我们在谈论MBTI时，我们在期待什么</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed text-justify">为什么这四个英文字母能掀起全网狂欢？MBTI 爆火的背后，究竟是科学的性格测评，还是现代人集体性的自恋投射与社交焦虑防线？本文带你深度拆解巴纳姆效应与认同防线。</p>
+                </a>
+                
+                <a href="#" class="portal-card block opacity-50 cursor-not-allowed">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">文章标题二</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">暂无内容，敬请期待。</p>
+                </a>
+                
+                <a href="#" class="portal-card block opacity-50 cursor-not-allowed">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">文章标题三</h3>
+                    <p class="text-sm text-slate-500 leading-relaxed">暂无内容，敬请期待。</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. 资料聚合模块 (第 3) -->
+        <section id="resources">
             <div class="border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">个人手记</h2>
+                <h2 class="text-2xl font-bold text-slate-800">资料聚合</h2>
             </div>
             <div class="bg-white border border-slate-100 rounded-lg p-8 shadow-sm text-center">
                 <p class="text-sm text-slate-400">暂无内容，建设中...</p>
             </div>
         </section>
 
-        <!-- 3. BrumalSpark 公众号特辑 -->
-        <section id="brumalspark">
-            <div class="flex justify-between items-end border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">BrumalSpark 公众号特辑</h2>
-                <a href="【这里填你的微信公众号主页链接】" target="_blank" class="text-sm text-slate-600 hover:text-slate-900 transition">查看更多 >></a>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="【替换为你的第一篇公众号文章链接】" target="_blank" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">文章标题一</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">在此处填写文章的简短摘要或核心导读，吸引用户点击阅读。</p>
-                </a>
-                <a href="【替换为你的第二篇公众号文章链接】" target="_blank" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">文章标题二</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">在此处填写文章的简短摘要或核心导读，吸引用户点击阅读。</p>
-                </a>
-                <a href="【替换为你的第三篇公众号文章链接】" target="_blank" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">文章标题三</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed">在此处填写文章的简短摘要或核心导读，吸引用户点击阅读。</p>
-                </a>
-            </div>
-        </section>
-
-        <!-- 4. 资料聚合模块 -->
-        <section id="resources">
+        <!-- 4. 个人手记模块 (第 4) -->
+        <section id="notes">
             <div class="border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">资料聚合</h2>
+                <h2 class="text-2xl font-bold text-slate-800">个人手记</h2>
             </div>
             <div class="bg-white border border-slate-100 rounded-lg p-8 shadow-sm text-center">
                 <p class="text-sm text-slate-400">暂无内容，建设中...</p>
