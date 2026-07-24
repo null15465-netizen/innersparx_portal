@@ -6,7 +6,7 @@
     <title>InnerSparx - 个人工作站</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        body { background-color: #f9fafb; font-family: 'Noto Serif SC', serif; color: #1f2937; }
+        body { background-color: #f9fafb; font-family: 'STZhongsong', '华文中宋', 'Noto Serif SC', serif; color: #1f2937; }
         .section-title { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
     </style>
 </head>
@@ -19,6 +19,7 @@
             <div class="space-x-6 text-sm">
                 <a href="#scales" class="hover:text-gray-500">量表聚合</a>
                 <a href="#notes" class="hover:text-gray-500">个人手记</a>
+                <a href="#brumalspark" class="hover:text-gray-500">BrumalSpark公众号特辑</a>
                 <a href="#resources" class="hover:text-gray-500">资料聚合</a>
             </div>
         </div>
@@ -30,10 +31,9 @@
         <section id="scales">
             <h2 class="text-2xl font-bold section-title">量表聚合</h2>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- 替换 href 中的 # 为你的 Streamlit 链接 -->
-                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/" target="_blank" class="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
-
-                    <p class="text-sm text-gray-500">收录标准化的心理评估量表</p>
+                <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app" target="_blank" class="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <h3 class="text-lg font-semibold mb-2">专业心理测量矩阵</h3>
+                    <p class="text-sm text-gray-600">已集成：PHQ-9 抑郁筛查、GAD-7 广泛性焦虑障碍、SCL-90 症状自评量表。支持动态分流及高保真临床报告离线导出。</p>
                 </a>
             </div>
         </section>
@@ -43,6 +43,26 @@
             <h2 class="text-2xl font-bold section-title">个人手记</h2>
             <div class="bg-white border border-gray-200 rounded-lg p-6">
                 <p class="text-sm text-gray-500">暂无内容，建设中...</p>
+            </div>
+        </section>
+
+        <!-- 新增模块：BrumalSpark公众号特辑 -->
+        <section id="brumalspark">
+            <h2 class="text-2xl font-bold section-title">BrumalSpark 公众号特辑</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 你可以在此行下方，无限添加你的微信公众号文章卡片 -->
+                <a href="【替换为你的第一篇公众号文章链接】" target="_blank" class="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <h3 class="text-lg font-semibold mb-2">文章标题一</h3>
+                    <p class="text-sm text-gray-600">在此处填写文章的简短摘要或核心导读，吸引用户点击阅读。</p>
+                </a>
+                <a href="【替换为你的第二篇公众号文章链接】" target="_blank" class="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <h3 class="text-lg font-semibold mb-2">文章标题二</h3>
+                    <p class="text-sm text-gray-600">在此处填写文章的简短摘要或核心导读，吸引用户点击阅读。</p>
+                </a>
+                <a href="【替换为你的第三篇公众号文章链接】" target="_blank" class="block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-md transition">
+                    <h3 class="text-lg font-semibold mb-2">文章标题三</h3>
+                    <p class="text-sm text-gray-600">在此处填写文章的简短摘要或核心导读，吸引用户点击阅读。</p>
+                </a>
             </div>
         </section>
 
