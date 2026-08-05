@@ -1,120 +1,336 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InnerSparx - 个人工作站</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { background-color: #fcfcfc; font-family: 'STZhongsong', '华文中宋', 'Noto Serif SC', serif; color: #1e293b; }
-        .section-title { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
-        .portal-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 24px;
-            transition: all 0.2s ease-in-out;
-        }
-        .portal-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
-            border-color: #cbd5e1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnerSparx - 个人工作站</title>
+<style>
+/* =========================================
+   基础：纯黑 + 书香衬线，全站无 emoji
+========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #020202;
+  color: #f5f2e9;
+  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(255,255,255,.85); color: #000; }
+a { color: inherit; text-decoration: none; }
+
+/* 噪点与暗角，模拟参考页的质感 */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%);
+}
+.page { position: relative; z-index: 1; }
+
+/* =========================================
+   顶部导航
+========================================= */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 2.2rem;
+  mix-blend-mode: difference;
+}
+.brand { font-size: 1.25rem; font-weight: 700; letter-spacing: .06em; }
+.nav-links { display: flex; gap: 2.2rem; font-size: .95rem; }
+.nav-links a { opacity: .75; transition: opacity .2s; }
+.nav-links a:hover { opacity: 1; }
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* =========================================
+   3D 主卡片区（参考页核心效果）
+========================================= */
+.cards-section {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 6rem 4vw 4rem;
+}
+.cards-intro { margin-bottom: 2.6rem; text-align: center; }
+.cards-intro .eyebrow { font-size: .9rem; letter-spacing: .5em; color: #8b8578; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2.6rem; padding: 0 2vw; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 500; }
+.section-head .more { font-size: .9rem; color: #8b8578; letter-spacing: .2em; transition: color .2s; }
+.section-head .more:hover { color: #f5f2e9; }
+
+.cards-row { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+.gl-card {
+  position: relative; width: min(30rem, 88vw); height: min(40rem, 78vh);
+  border-radius: 30px; overflow: hidden; background: rgba(209,209,209,.06);
+  cursor: pointer; touch-action: pan-y;
+  transform-style: preserve-3d; transform: perspective(1200px) rotateX(0deg) rotateY(0deg);
+  transition: transform .2s ease-out;
+  will-change: transform;
+}
+.gl-card img {
+  position: absolute; inset: -12%; width: 124%; height: 124%;
+  object-fit: cover; display: block; pointer-events: none;
+  transform: translateZ(0) scale(1.02);
+  transition: transform .25s ease-out;
+}
+.gl-card .shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.12) 42%, rgba(0,0,0,.05) 100%),
+    radial-gradient(circle at 50% 38%, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 100%);
+}
+.gl-card .card-text {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+}
+.gl-card .card-text h3 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 500; line-height: 1.25; }
+.gl-card .card-text p { margin-top: 1rem; color: rgba(255,255,255,.88); font-size: .95rem; letter-spacing: .12em; line-height: 1.8; }
+.gl-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.gl-card .tag {
+  position: absolute; top: 1.6rem; left: 1.8rem; z-index: 2; pointer-events: none;
+  font-size: .78rem; letter-spacing: .35em; color: rgba(255,255,255,.75);
+}
+
+/* =========================================
+   倾斜 3D 小卡片（量表与文章）
+========================================= */
+.tilt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.6rem; padding: 0 2vw; }
+.tilt-card {
+  position: relative; border-radius: 22px; padding: 2rem 1.8rem;
+  background: rgba(209,209,209,.055); border: 1px solid rgba(255,255,255,.08);
+  transform-style: preserve-3d; transition: transform .18s ease-out, border-color .25s;
+  overflow: hidden; display: flex; flex-direction: column; gap: .9rem;
+}
+.tilt-card:hover { border-color: rgba(245,242,233,.28); }
+.tilt-card::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.10), transparent 45%);
+  pointer-events: none;
+}
+.tilt-card:hover::before { opacity: 1; }
+.tilt-card .num { font-size: .8rem; letter-spacing: .35em; color: #6f6a5f; }
+.tilt-card h3 { font-size: 1.35rem; font-weight: 600; transform: translateZ(24px); }
+.tilt-card p { font-size: .92rem; line-height: 1.85; color: #a9a294; transform: translateZ(16px); }
+.tilt-card .go { margin-top: auto; font-size: .85rem; letter-spacing: .2em; color: #d8d2c4; transform: translateZ(30px); display: flex; justify-content: space-between; align-items: center; }
+.tilt-card .go::after { content: "→"; font-family: Arial, sans-serif; }
+.tilt-card.placeholder { align-items: center; justify-content: center; text-align: center; color: #6f6a5f; font-size: .95rem; letter-spacing: .15em; min-height: 200px; }
+
+/* =========================================
+   鼠标跟随浮标
+========================================= */
+.cursor-orb {
+  position: fixed; z-index: 998; width: 9rem; height: 9rem; border-radius: 50%;
+  pointer-events: none; opacity: 0; visibility: hidden;
+  background: radial-gradient(circle at 35% 30%, rgba(245,242,233,.28), rgba(245,242,233,.06) 55%, transparent 70%);
+  filter: blur(2px);
+  transform: translate(-50%,-50%);
+  transition: opacity .3s, transform .25s ease-out;
+}
+
+/* =========================================
+   页脚与通用
+========================================= */
+footer { border-top: 1px solid rgba(255,255,255,.08); padding: 2.4rem 2.2rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: #6f6a5f; flex-wrap: wrap; }
+.module { padding: 2vh 0 8vh; scroll-margin-top: 4rem; }
+@media (max-width: 768px) {
+  .gl-card { width: 92vw; height: 70vh; }
+  .cards-section { padding-top: 4vh; }
+}
+</style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- 导航栏 -->
-    <nav class="w-full bg-white border-b border-slate-100 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
-            <span class="text-xl font-bold tracking-tight text-slate-800">InnerSparx</span>
-            <div class="space-x-8 text-sm font-medium text-slate-600">
-                <a href="#scales" class="hover:text-slate-900 transition">量表聚合</a>
-                <a href="#brumalspark" class="hover:text-slate-900 transition">BrumalSpark公众号特辑</a>
-                <a href="#resources" class="hover:text-slate-900 transition">资料聚合</a>
-                <a href="#notes" class="hover:text-slate-900 transition">个人手记</a>
-            </div>
-        </div>
-    </nav>
+<!-- 鼠标跟随浮标 -->
+<div class="cursor-orb" id="orb"></div>
 
-    <main class="max-w-5xl mx-auto px-6 py-16 space-y-20">
-        
-        <!-- 1. 量表聚合模块 -->
-        <section id="scales">
-            <div class="flex justify-between items-end border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">量表聚合</h2>
-                <a href="scales.html" class="text-sm text-slate-600 hover:text-slate-900 transition">查看更多 &gt;&gt;</a>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="scales.html" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">SCL-90</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-justify">症状自评量表 SCL-90 是当前使用最为广泛的精神障碍和心理疾病门诊检查量表，将协助您从十个方面来了解自己的心理健康程度。</p>
-                </a>
-                
-                <a href="scales.html" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">SDS</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-justify">抑郁自评量表 SDS 由美国杜克大学医学院编制，是目前应用最广泛的抑郁自评量表之一，能有效地反映抑郁状态的严重程度和变化情况。</p>
-                </a>
-                
-                <a href="scales.html" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">SAS</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed text-justify">焦虑自评量表 SAS 由华裔心理学家 Zung 编制，是目前临床上广泛使用的焦虑症状评估工具之一，涵盖心理焦虑和躯体焦虑两大维度。</p>
-                </a>
-            </div>
-        </section>
+<div class="page">
+  <nav>
+    <span class="brand">InnerSparx</span>
+    <div class="nav-links">
+      <a href="#scales">量表聚合</a>
+      <a href="#brumalspark">公众号特辑</a>
+      <a href="#resources">资料聚合</a>
+      <a href="#notes">个人手记</a>
+    </div>
+  </nav>
 
-        <!-- 2. BrumalSpark 公众号特辑 -->
-        <section id="brumalspark">
-            <div class="flex justify-between items-end border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">BrumalSpark 公众号特辑</h2>
-                <a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg2OTYwODg0OQ==#wechat_redirect" target="_blank" class="text-sm text-slate-600 hover:text-slate-900 transition">查看更多 &gt;&gt;</a>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="https://mp.weixin.qq.com/s/VuZ47YODOZxvAmNBm2eZ4A" target="_blank" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed text-justify">这次APA年会发出的声音让我们知道，照护者本身，也需要被照护；保护他人的人，也同样需要被保护。这场来自旧金山的讨论提醒我们：安全是需要制度、文化与我们通过共同努力来死守的底线。</p>
-                </a>
-                
-                <a href="https://mp.weixin.qq.com/s/oIA47kdnlJyJzUmVFWMiGw" target="_blank" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">熟人强奸：当“安全”信号沦为侵犯的前奏曲</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed text-justify">在所有遭遇强奸或遭遇强奸未遂事件中，超过八成的施暴者是受害者认识的人。强奸的本质从来不只是性，还有权力与控制。请在感到不适时永远把直觉置于逻辑之上。</p>
-                </a>
+  <!-- 3D 主卡片：三大模块 -->
+  <section class="cards-section">
+    <div class="cards-intro">
+      <span class="eyebrow">选择你的入口</span>
+    </div>
+    <div class="cards-row">
+      <a class="gl-card" href="#scales">
+        <img src="img/card-1.jpg" alt="罗马特雷维喷泉">
+        <div class="shade"></div>
+        <span class="tag">01 · 专业测评</span>
+        <div class="card-text"><div><h3>量表聚合</h3><p>免费 · 保密 · 科研用途</p></div></div>
+      </a>
+      <a class="gl-card" href="#brumalspark">
+        <img src="img/card-2.jpg" alt="捷克岩石大门">
+        <div class="shade"></div>
+        <span class="tag">02 · 持续写作</span>
+        <div class="card-text"><div><h3>公众号特辑</h3><p>BrumalSpark</p></div></div>
+      </a>
+      <a class="gl-card" href="#resources">
+        <img src="img/card-3.jpg" alt="印度奇托加尔堡">
+        <div class="shade"></div>
+        <span class="tag">03 · 资料库</span>
+        <div class="card-text"><div><h3>资料聚合</h3><p>建设中</p></div></div>
+      </a>
+    </div>
+  </section>
 
-                <a href="https://mp.weixin.qq.com/s/sKswbc5RMU3fAhMbI9OZJw" target="_blank" class="portal-card block">
-                    <h3 class="text-lg font-bold text-slate-800 mb-3">替代性创伤：围观者与援助者的心理防护</h3>
-                    <p class="text-sm text-slate-500 leading-relaxed text-justify">替代性创伤指一个人反复地、共情性地接触她人创伤叙述后，其内在经验发生的负性转变。​我将讨论群体分为围观与援助两部分，并根据我自己的见闻和经历特别地为有关专业从业者发声，希望她们作为助人者同样能被看到。</p>
-                </a>
-                
-            </div>
-        </section>
+  <!-- 量表聚合 -->
+  <section id="scales" class="module">
+    <div class="section-head">
+      <h2>量表聚合</h2>
+      <a href="scales.html" class="more">全部量表 →</a>
+    </div>
+    <div class="tilt-grid">
+      <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=phq-9" target="_blank">
+        <span class="num">01 · 情绪状态评估</span>
+        <h3>PHQ-9 抑郁筛查量表</h3>
+        <p>基于世界卫生组织推荐标准的患者健康问卷，适用于过去两周内抑郁倾向的日常自我筛查与追踪。</p>
+        <span class="go">开始评估</span>
+      </a>
+      <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=gad-7" target="_blank">
+        <span class="num">02 · 情绪状态评估</span>
+        <h3>GAD-7 广泛焦虑量表</h3>
+        <p>临床上广泛适用的焦虑快速筛查工具，评估个体在过去一周内经历的心理焦虑及身体紧张水平。</p>
+        <span class="go">开始评估</span>
+      </a>
+      <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sds" target="_blank">
+        <span class="num">03 · 情绪状态评估</span>
+        <h3>SDS 抑郁自评量表</h3>
+        <p>包含 20 项自评陈述，10 道正向题与 10 道反向计分题，反映抑郁症状严重程度及演变。</p>
+        <span class="go">开始评估</span>
+      </a>
+      <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sas" target="_blank">
+        <span class="num">04 · 情绪状态评估</span>
+        <h3>SAS 焦虑自评量表</h3>
+        <p>临床广泛使用的经典焦虑症状测量量表，含 5 道反向题，标准分转换公式运算。</p>
+        <span class="go">开始评估</span>
+      </a>
+      <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=scl-90" target="_blank">
+        <span class="num">05 · 综合临床筛查</span>
+        <h3>SCL-90 症状自评量表</h3>
+        <p>包含 90 个评估项目与 10 个核心因子，协助您对近期综合心理健康水平进行全面盘点。</p>
+        <span class="go">开始评估</span>
+      </a>
+      <a class="tilt-card placeholder" href="scales.html">
+        更多量表正在接入中
+      </a>
+    </div>
+  </section>
 
-        <!-- 3. 资料聚合模块 -->
-        <section id="resources">
-            <div class="border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">资料聚合</h2>
-            </div>
-            <div class="bg-white border border-slate-100 rounded-lg p-8 shadow-sm text-center">
-                <p class="text-sm text-slate-400">暂无内容，建设中...</p>
-            </div>
-        </section>
+  <!-- BrumalSpark 公众号特辑 -->
+  <section id="brumalspark" class="module">
+    <div class="section-head">
+      <h2>BrumalSpark 公众号特辑</h2>
+      <a href="https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg2OTYwODg0OQ==#wechat_redirect" target="_blank" class="more">公众号主页 →</a>
+    </div>
+    <div class="tilt-grid">
+      <a class="tilt-card" href="https://mp.weixin.qq.com/s/VuZ47YODOZxvAmNBm2eZ4A" target="_blank">
+        <span class="num">01 · 特辑文章</span>
+        <h3>APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境</h3>
+        <p>照护者本身，也需要被照护；保护他人的人，也同样需要被保护。</p>
+        <span class="go">阅读全文</span>
+      </a>
+      <a class="tilt-card" href="https://mp.weixin.qq.com/s/oIA47kdnlJyJzUmVFWMiGw" target="_blank">
+        <span class="num">02 · 特辑文章</span>
+        <h3>熟人强奸：当“安全”信号沦为侵犯的前奏曲</h3>
+        <p>超过八成的施暴者是受害者认识的人。请在感到不适时永远把直觉置于逻辑之上。</p>
+        <span class="go">阅读全文</span>
+      </a>
+      <a class="tilt-card" href="https://mp.weixin.qq.com/s/sKswbc5RMU3fAhMbI9OZJw" target="_blank">
+        <span class="num">03 · 特辑文章</span>
+        <h3>替代性创伤：围观者与援助者的心理防护</h3>
+        <p>反复接触她人创伤叙述后，内在经验发生的负性转变，需要被看见。</p>
+        <span class="go">阅读全文</span>
+      </a>
+    </div>
+  </section>
 
-        <!-- 4. 个人手记模块 -->
-        <section id="notes">
-            <div class="border-b border-slate-200 pb-3 mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">个人手记</h2>
-            </div>
-            <div class="bg-white border border-slate-100 rounded-lg p-8 shadow-sm text-center">
-                <p class="text-sm text-slate-400">暂无内容，建设中...</p>
-            </div>
-        </section>
+  <!-- 资料聚合 -->
+  <section id="resources" class="module">
+    <div class="section-head">
+      <h2>资料聚合</h2>
+    </div>
+    <div class="tilt-grid">
+      <div class="tilt-card placeholder">资料库建设中</div>
+    </div>
+  </section>
 
-    </main>
+  <!-- 个人手记 -->
+  <section id="notes" class="module">
+    <div class="section-head">
+      <h2>个人手记</h2>
+    </div>
+    <div class="tilt-grid">
+      <div class="tilt-card placeholder">手记整理中</div>
+    </div>
+  </section>
 
-    <footer class="border-t border-slate-200/50 mt-24 py-8 text-center text-sm text-slate-400">
-        &copy; 2026 InnerSparx. All rights reserved.
-    </footer>
+  <footer>
+    <span>© 2026 InnerSparx</span>
+    <span>免费 · 保密 · 数据仅用于科研统计分析</span>
+  </footer>
+</div>
 
+<!-- 倾斜卡片与鼠标跟随浮标 -->
+<script>
+const orb = document.getElementById('orb');
+let orbVisible = false;
+
+document.addEventListener('mousemove', (e) => {
+  if (e.target.closest('.gl-card') || e.target.closest('.tilt-card')) {
+    if (!orbVisible) { orbVisible = true; orb.style.opacity = 1; orb.style.visibility = 'visible'; }
+    orb.style.left = e.clientX + 'px';
+    orb.style.top = e.clientY + 'px';
+  } else if (orbVisible) {
+    orbVisible = false;
+    orb.style.opacity = 0;
+    setTimeout(() => { if (!orbVisible) orb.style.visibility = 'hidden'; }, 350);
+  }
+});
+
+document.querySelectorAll('.tilt-card:not(.placeholder)').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    card.style.setProperty('--mx', ((nx + 0.5) * 100) + '%');
+    card.style.setProperty('--my', ((ny + 0.5) * 100) + '%');
+    card.style.transform = `perspective(900px) rotateX(${-ny * 8}deg) rotateY(${nx * 10}deg) translateY(-3px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+  });
+});
+
+document.querySelectorAll('.gl-card').forEach(card => {
+  const img = card.querySelector('img');
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(1200px) rotateX(${-ny * 7}deg) rotateY(${nx * 9}deg)`;
+    if (img) img.style.transform = `translate(${nx * -18}px, ${ny * -14}px) scale(1.08)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+    if (img) img.style.transform = 'translate(0,0) scale(1.02)';
+  });
+});
+</script>
 </body>
 </html>

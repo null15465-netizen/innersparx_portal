@@ -1,121 +1,161 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InnerSparx - 心理测量矩阵</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { background-color: #fcfcfc; font-family: 'STZhongsong', '华文中宋', 'Noto Serif SC', serif; color: #1e293b; }
-        .section-title { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
-        .portal-card {
-            background-color: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 24px;
-            transition: all 0.2s ease-in-out;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100%;
-        }
-        .portal-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
-            border-color: #cbd5e1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InnerSparx - 心理测量</title>
+<style>
+/* =========================================
+   基调：深墨绿黑 + 米白 + 鼠尾草绿，柔和、安静、不刺激
+========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0e0c;
+  color: #f1ede1;
+  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
+a { color: inherit; text-decoration: none; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
+}
+.page { position: relative; z-index: 1; }
+
+/* 导航 */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 2.2rem;
+  background: linear-gradient(to bottom, rgba(10,14,12,.9), transparent);
+}
+.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; }
+.nav-back { font-size: .92rem; letter-spacing: .18em; color: #a9b8ad; transition: color .2s; }
+.nav-back:hover { color: #f1ede1; }
+
+/* 页头 */
+header { padding: 8rem 6vw 3rem; max-width: 78rem; margin: 0 auto; }
+.eyebrow { font-size: .88rem; letter-spacing: .45em; color: #93a99b; }
+header h1 { margin-top: 1.2rem; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.2; }
+header .intro { margin-top: 1.6rem; max-width: 46rem; font-size: 1.02rem; line-height: 2; color: #b9b4a6; }
+header .intro strong { color: #d9d3c2; font-weight: 600; }
+
+/* 内容区 */
+main { max-width: 78rem; margin: 0 auto; padding: 2rem 4vw 4rem; }
+.category { margin-top: 3.4rem; }
+.category h2 {
+  font-size: 1.5rem; font-weight: 600; letter-spacing: .06em;
+  padding-bottom: .8rem; border-bottom: 1px solid rgba(241,237,225,.14);
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.8rem; }
+.scale-card {
+  position: relative; border-radius: 22px; padding: 2rem 1.8rem;
+  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.1);
+  transform-style: preserve-3d; transition: transform .18s ease-out, border-color .25s, background .25s;
+  overflow: hidden; display: flex; flex-direction: column; gap: .8rem;
+}
+.scale-card:hover { border-color: rgba(168,191,174,.4); background: rgba(241,237,225,.065); }
+.scale-card::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(168,191,174,.10), transparent 45%);
+}
+.scale-card:hover::before { opacity: 1; }
+.scale-card h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.35; transform: translateZ(26px); }
+.scale-card p { font-size: .92rem; line-height: 1.85; color: #a9b8ad; transform: translateZ(16px); }
+.scale-card .start {
+  margin-top: .6rem; display: inline-flex; align-items: center; justify-content: space-between;
+  padding: .85rem 1.3rem; border-radius: 999px;
+  background: rgba(168,191,174,.14); border: 1px solid rgba(168,191,174,.35);
+  color: #e8efe9; font-size: .92rem; letter-spacing: .16em;
+  transition: background .25s, color .25s; transform: translateZ(30px);
+}
+.scale-card .start::after { content: "→"; font-family: Arial, sans-serif; }
+.scale-card:hover .start { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }
+
+/* 页脚 */
+footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: #7f8d84; }
+
+@media (max-width: 640px) {
+  header { padding-top: 6.5rem; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
-<body class="antialiased">
+<body>
+<div class="page">
+  <nav>
+    <span class="brand">InnerSparx</span>
+    <a href="index.html" class="nav-back">返回主页</a>
+  </nav>
 
-    <!-- 导航栏 -->
-    <nav class="w-full bg-white border-b border-slate-100 sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
-            <span class="text-xl font-bold tracking-tight text-slate-800">InnerSparx</span>
-            <div class="space-x-8 text-sm font-medium text-slate-600">
-                <a href="index.html" class="hover:text-slate-900 transition">返回主页</a>
-            </div>
-        </div>
-    </nav>
+  <header>
+    <h1>专业心理测量矩阵</h1>
+    <p class="intro">提供严谨、无倾向、符合学术标准的临床级情绪与心理特质自评筛查。</p>
+  </header>
 
-    <main class="max-w-5xl mx-auto px-6 py-12 space-y-16">
-        
-        <div class="mb-10 text-center">
-            <h1 class="text-3xl font-bold text-slate-800 mb-3">专业心理测量矩阵</h1>
-            <p class="text-slate-500 text-sm">提供严谨、无倾向、符合学术标准的临床级情绪与心理特质自评筛查。</p>
-        </div>
+  <main>
+    <section class="category">
+      <h2>情绪状态评估</h2>
+      <div class="grid">
+        <a class="scale-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=phq-9" target="_blank">
+          <h3>PHQ-9 抑郁筛查量表</h3>
+          <p>基于世界卫生组织推荐标准的患者健康问卷，适用于过去两周内抑郁倾向的日常自我筛查与追踪。</p>
+          <span class="start">开始评估</span>
+        </a>
+        <a class="scale-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=gad-7" target="_blank">
+          <h3>GAD-7 广泛焦虑量表</h3>
+          <p>临床上广泛适用的焦虑快速筛查工具，用以评估个体在过去一周内经历的心理焦虑及身体紧张水平。</p>
+          <span class="start">开始评估</span>
+        </a>
+        <a class="scale-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sds" target="_blank">
+          <h3>SDS 抑郁自评量表</h3>
+          <p>由 William W. K. Zung 编制。包含 20 项自评陈述，具备 10 道正向题与 10 道反向计分题，能较好反映抑郁症状严重程度及演变。</p>
+          <span class="start">开始评估</span>
+        </a>
+        <a class="scale-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sas" target="_blank">
+          <h3>SAS 焦虑自评量表</h3>
+          <p>临床广泛使用的经典焦虑症状测量量表，包含 5 道反向题，标准分转换公式运算，准确区分焦虑情绪边界。</p>
+          <span class="start">开始评估</span>
+        </a>
+      </div>
+    </section>
 
-        <!-- 分类 1：情绪状态筛查 -->
-        <section>
-            <h2 class="text-2xl font-bold section-title text-slate-700">情绪状态评估</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- PHQ-9 -->
-                <div class="portal-card">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800 mb-3">PHQ-9 抑郁筛查量表</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">基于世界卫生组织推荐标准的患者健康问卷，适用于过去两周内抑郁倾向的日常自我筛查与追踪。</p>
-                    </div>
-                    <!-- 精准 URL 路由分流参数：?scale=phq-9 -->
-                    <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=phq-9" target="_blank" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white text-sm py-2 px-4 rounded transition-colors font-semibold mt-auto">开始评估</a>
-                </div>
+    <section class="category">
+      <h2>综合临床筛查</h2>
+      <div class="grid">
+        <a class="scale-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=scl-90" target="_blank">
+          <h3>SCL-90 症状自评量表</h3>
+          <p>包含 90 个评估项目，包含躯体化、强迫、人际敏感、抑郁、焦虑等 10 个核心因子，协助您对近期的综合心理健康水平进行全面临床盘点。</p>
+          <span class="start">开始评估</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-                <!-- GAD-7 -->
-                <div class="portal-card">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800 mb-3">GAD-7 广泛焦虑量表</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">临床上广泛适用的焦虑快速筛查工具，用以评估个体在过去一周内经历的心理焦虑及身体紧张水平。</p>
-                    </div>
-                    <!-- 精准 URL 路由分流参数：?scale=gad-7 -->
-                    <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=gad-7" target="_blank" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white text-sm py-2 px-4 rounded transition-colors font-semibold mt-auto">开始评估</a>
-                </div>
+  <footer>
+    <span>© 2026 InnerSparx. All rights reserved.</span>
+  </footer>
+</div>
 
-                <!-- SDS -->
-                <div class="portal-card">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800 mb-3">SDS 抑郁自评量表</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">由 William W. K. Zung 编制。包含 20 项自评陈述，具备 10 道正向题与 10 道反向计分题，能较好反映抑郁症状严重程度及演变。</p>
-                    </div>
-                    <!-- 精准 URL 路由分流参数：?scale=sds -->
-                    <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sds" target="_blank" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white text-sm py-2 px-4 rounded transition-colors font-semibold mt-auto">开始评估</a>
-                </div>
-
-                <!-- SAS -->
-                <div class="portal-card">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800 mb-3">SAS 焦虑自评量表</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">临床广泛使用的经典焦虑症状测量量表，包含 5 道反向题，标准分转换公式运算，准确区分焦虑情绪边界。</p>
-                    </div>
-                    <!-- 精准 URL 路由分流参数：?scale=sas -->
-                    <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sas" target="_blank" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white text-sm py-2 px-4 rounded transition-colors font-semibold mt-auto">开始评估</a>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- 分类 2：综合临床筛查 -->
-        <section>
-            <h2 class="text-2xl font-bold section-title text-slate-700">综合临床筛查</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <!-- SCL-90 -->
-                <div class="portal-card">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800 mb-3">SCL-90 症状自评量表</h3>
-                        <p class="text-slate-600 text-sm leading-relaxed text-justify mb-4">包含 90 个评估项目，包含躯体化、强迫、人际敏感、抑郁、焦虑等 10 个核心因子，协助您对近期的综合心理健康水平进行全面临床盘点。</p>
-                    </div>
-                    <!-- 精准 URL 路由分流参数：?scale=scl-90 -->
-                    <a href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=scl-90" target="_blank" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white text-sm py-2 px-4 rounded transition-colors font-semibold mt-auto">开始评估</a>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="border-t border-gray-200 mt-12 py-8 text-center text-sm text-gray-500">
-        &copy; 2026 InnerSparx. All rights reserved.
-    </footer>
-
+<script>
+document.querySelectorAll('.scale-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    card.style.setProperty('--mx', ((nx + 0.5) * 100) + '%');
+    card.style.setProperty('--my', ((ny + 0.5) * 100) + '%');
+    card.style.transform = `perspective(900px) rotateX(${-ny * 5}deg) rotateY(${nx * 6}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+  });
+});
+</script>
 </body>
 </html>
