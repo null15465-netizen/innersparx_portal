@@ -99,6 +99,30 @@ nav {
   font-size: .78rem; letter-spacing: .35em; color: rgba(255,255,255,.75);
 }
 
+/* 资料直达站：暗红行动入口 */
+.gl-card--red {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 70, 70, 0.55), transparent 46%),
+    linear-gradient(160deg, #a90f1a 0%, #6f0810 48%, #2f0307 100%);
+  box-shadow: 0 0 60px rgba(190, 20, 30, 0.35), inset 0 0 80px rgba(0, 0, 0, 0.35);
+  animation: redPulse 3.2s ease-in-out infinite;
+}
+.gl-card--red::after { box-shadow: inset 0 0 0 1px rgba(255, 120, 120, 0.45); }
+.gl-card--red .card-text h3 {
+  color: #fff;
+  font-size: clamp(2.1rem, 3.9vw, 3.3rem);
+  font-weight: 700;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 60, 60, .9), 0 0 48px rgba(255, 30, 30, .55);
+}
+.gl-card--red .card-text p { color: rgba(255, 235, 235, .92); letter-spacing: .28em; }
+.gl-card--red .tag { color: rgba(255, 210, 210, .9); letter-spacing: .3em; }
+@keyframes redPulse {
+  0%, 100% { box-shadow: 0 0 50px rgba(190, 20, 30, 0.30), inset 0 0 80px rgba(0, 0, 0, 0.35); }
+  50% { box-shadow: 0 0 90px rgba(230, 30, 40, 0.55), inset 0 0 80px rgba(0, 0, 0, 0.35); }
+}
+
 /* =========================================
    倾斜 3D 小卡片（量表与文章）
 ========================================= */
@@ -157,7 +181,7 @@ footer { border-top: 1px solid rgba(255,255,255,.08); padding: 2.4rem 2.2rem; di
     <div class="nav-links">
       <a href="#scales">量表聚合</a>
       <a href="#brumalspark">公众号特辑</a>
-      <a href="#resources">资料聚合</a>
+      <a href="resources.html">End gender apartheid</a>
       <a href="#notes">个人手记</a>
     </div>
   </nav>
@@ -180,11 +204,9 @@ footer { border-top: 1px solid rgba(255,255,255,.08); padding: 2.4rem 2.2rem; di
         <span class="tag">02 · 持续写作</span>
         <div class="card-text"><div><h3>公众号特辑</h3><p>BrumalSpark</p></div></div>
       </a>
-      <a class="gl-card" href="#resources">
-        <img src="img/card-3.jpg" alt="印度奇托加尔堡">
-        <div class="shade"></div>
-        <span class="tag">03 · 资料库</span>
-        <div class="card-text"><div><h3>资料聚合</h3><p>建设中</p></div></div>
+      <a class="gl-card gl-card--red" href="resources.html">
+        <span class="tag">03 · END GENDER APARTHEID</span>
+        <div class="card-text"><div><h3>End gender apartheid！！</h3><p>行动链接直达站</p></div></div>
       </a>
     </div>
   </section>
@@ -266,13 +288,19 @@ footer { border-top: 1px solid rgba(255,255,255,.08); padding: 2.4rem 2.2rem; di
     </div>
   </section>
 
-  <!-- 资料聚合 -->
+  <!-- End gender apartheid 资料直达站 -->
   <section id="resources" class="module">
     <div class="section-head">
-      <h2>资料聚合</h2>
+      <h2>End gender apartheid！！</h2>
+      <a href="resources.html" class="more">全部链接 →</a>
     </div>
     <div class="tilt-grid">
-      <div class="tilt-card placeholder">资料库建设中</div>
+      <div class="tilt-card">
+        <span class="num">行动链接汇总</span>
+        <h3>她们正在被从公共生活中抹去</h3>
+        <p>阿富汗妇女与女孩被系统性地剥夺教育、工作与行动自由。身为女性，我无法坐视不管。这里汇总了可以直接捐款、做志愿者、签署请愿的组织与渠道。</p>
+        <a class="go" href="resources.html">进入直达站</a>
+      </div>
     </div>
   </section>
 
