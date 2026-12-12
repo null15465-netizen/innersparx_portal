@@ -4,14 +4,15 @@
 
 ## 页面与目录结构
 
-- `index.html`：首页。三大入口卡（量表聚合、专栏文章、End gender apartheid），以及量表聚合、原创专栏、知识网络与诊断资源、行动直达站四大内容区。
+- `index.html`：首页。四大入口卡（量表聚合、专栏文章、End gender apartheid、尼泊尔灾后援助），以及对应内容区与知识整理入口。
 - `scales.html`：在线标准化心理测量工具列表，跳转至配套 Streamlit 量表平台（`?scale=...`）。
 - `articles.html` 与 `articles/`：站内原创长文专栏归档、独立阅读页与文章索引 `articles/articles.json`。
 - `knowledge.html`：心理学与精神医学个人知识网络（支持分板块筛选与关键词检索）。
 - `manuals.html`：DSM-5 / DSM-5-TR 与 ICD-11（CDDR）诊断标准官方出处、分类导读与开放评估资源索引。
 - `resources.html`：End gender apartheid 白底行动链接直达页，纯静态。
+- `nepal-aid.html`：2026 年 8·26 尼泊尔热索瓦—西藏吉隆泥石流中英双语白底援助导航页（聚合官方寻人、DNA 比对、领保、MHPSS、民间寻人站、维基百科科研数据源与开源协作链接，零隐私采集）。
 - `scripts/sync_wechat_article.py`：文章同步与归档重建工具。
-- `img/`：门户封面图与专栏文章本地化配图（`img/articles/`）。
+- `img/`：门户封面图（含 `card-4.jpg`，源自 BBC News 2026 年尼泊尔灾情直播报道并已标注出处）与专栏文章本地化配图（`img/articles/`）。
 - `favicon.svg`、`404.html`、`robots.txt`、`sitemap.xml`、`CNAME`：站点图标、自定义 404 页、搜索引擎配置与域名绑定文件（勿修改或删除 `CNAME`）。
 
 ## 部署
@@ -21,7 +22,7 @@
 
 ## 内容与安全约定
 
-- 全站中文、禁 emoji；深墨绿黑（`#0a0e0c`）+ 米白（`#f1ede1`）+ 鼠尾草绿（`#93a99b`/`#a8bfae`）+ 华文中宋（`resources.html` 保持白底极简）。
+- 全站中文、禁 emoji；深墨绿黑（`#0a0e0c`）+ 米白（`#f1ede1`）+ 鼠尾草绿（`#93a99b`/`#a8bfae`）+ 华文中宋（`resources.html` 与 `nepal-aid.html` 保持白底极简高可读排版）。
 - 所有 `target="_blank"` 外链必须包含 `rel="noopener noreferrer"`。
 - 全部公开页面严禁包含个人隐私信息（真实身份、学校、城市、个人医疗/用药记录等）。
 - 全部页面与原创文章版权归作者所有；本仓库为私有项目，未经作者许可不得复制或分发。

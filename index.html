@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InnerSparx - 个人工作站</title>
-<meta name="description" content="InnerSparx 个人工作站：在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理、DSM-5/ICD-11 诊断手册参考及公益行动链接。">
+<meta name="description" content="InnerSparx 个人工作站：在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理、DSM-5/ICD-11 诊断手册参考及公益援助导航。">
 <meta property="og:title" content="InnerSparx - 个人工作站">
 <meta property="og:description" content="在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理及诊断手册参考。">
 <meta property="og:type" content="website">
@@ -81,10 +81,10 @@ nav {
 
 .cards-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.8rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.4rem;
   width: 100%;
-  max-width: 82rem;
+  max-width: 88rem;
 }
 .gl-card {
   position: relative; width: 100%; height: clamp(24rem, 62vh, 36rem);
@@ -99,6 +99,11 @@ nav {
   object-fit: cover; display: block; pointer-events: none;
   transform: translateZ(0) scale(1.02);
   transition: transform .25s ease-out;
+}
+.gl-card--photo-tight img {
+  inset: -3%; width: 106%; height: 106%;
+  object-position: 30% 62%;
+  transform: translateZ(0) scale(1.0);
 }
 .gl-card .shade {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -190,8 +195,8 @@ footer {
 }
 .module { padding: 2vh 0 8vh; scroll-margin-top: 4.5rem; }
 
-@media (max-width: 1023px) {
-  .cards-row { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+@media (max-width: 1120px) {
+  .cards-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gl-card { height: clamp(22rem, 52vh, 30rem); }
 }
 @media (max-width: 768px) {
@@ -214,6 +219,7 @@ footer {
       <a href="knowledge.html">知识网络</a>
       <a href="manuals.html">诊断手册</a>
       <a href="#resources">End gender apartheid</a>
+      <a href="nepal-aid.html">尼泊尔灾后援助</a>
     </div>
   </nav>
 
@@ -235,6 +241,11 @@ footer {
       </a>
       <a class="gl-card gl-card--red" href="resources.html">
         <div class="card-text"><div><h2>End gender apartheid</h2><p>行动链接直达站</p></div></div>
+      </a>
+      <a class="gl-card gl-card--photo-tight" href="nepal-aid.html">
+        <img src="img/card-4.jpg" alt="2026年8月26日中尼边境泥石流灾害救援现场（图片来源：BBC News）">
+        <div class="shade"></div>
+        <div class="card-text"><div><h2>尼泊尔灾后援助</h2></div></div>
       </a>
     </div>
   </section>
@@ -344,6 +355,21 @@ footer {
     </div>
   </section>
 
+  <!-- 尼泊尔灾后援助 -->
+  <section id="nepal-aid" class="module">
+    <div class="section-head">
+      <h2>尼泊尔灾后援助</h2>
+      <a href="nepal-aid.html" class="more">全部链接 →</a>
+    </div>
+    <div class="tilt-grid">
+      <a class="tilt-card" href="nepal-aid.html">
+        <h3>2026 年 8·26 中尼边境泥石流援助导航</h3>
+        <p>汇总尼泊尔热索瓦—西藏吉隆泥石流官方寻人、跨国 DNA 比对、领保、心理支持热线、民间寻人站与开源协作入口（不采集任何隐私信息，封面图源自 BBC News）。</p>
+        <span class="go">进入导航</span>
+      </a>
+    </div>
+  </section>
+
   <footer>
     <span>© 2026 InnerSparx</span>
     <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
@@ -395,16 +421,21 @@ footer {
 
   document.querySelectorAll('.gl-card').forEach(card => {
     const img = card.querySelector('img');
+    const isTight = card.classList.contains('gl-card--photo-tight');
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
       card.style.transform = `perspective(1200px) rotateX(${-ny * 7}deg) rotateY(${nx * 9}deg)`;
-      if (img) img.style.transform = `translate(${nx * -18}px, ${ny * -14}px) scale(1.08)`;
+      if (img) {
+        img.style.transform = isTight
+          ? `translate(${nx * -8}px, ${ny * -6}px) scale(1.03)`
+          : `translate(${nx * -18}px, ${ny * -14}px) scale(1.08)`;
+      }
     });
     card.addEventListener('mouseleave', () => {
       card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-      if (img) img.style.transform = 'translate(0,0) scale(1.02)';
+      if (img) img.style.transform = isTight ? 'translate(0,0) scale(1.0)' : 'translate(0,0) scale(1.02)';
     });
   });
 })();
