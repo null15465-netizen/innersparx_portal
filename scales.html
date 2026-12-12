@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>心理测量矩阵 - InnerSparx</title>
-<meta name="description" content="InnerSparx 心理测量矩阵：涵盖情绪、焦虑、强迫、双相谱系、睡眠躯体、人格倾向与情绪智力等 33 项评估工具与官方授权通道，全部自评免费且严格保密。">
+<meta name="description" content="InnerSparx 心理测量矩阵：涵盖情绪、焦虑、强迫、双相谱系、睡眠躯体、人格倾向与情绪智力等 26 项完整可在线作答心理量表，全部免费且严格保密。">
 <meta property="og:title" content="心理测量矩阵 - InnerSparx">
-<meta property="og:description" content="严谨、客观、符合学术标准的 33 项心理情绪与特质测量入口。">
+<meta property="og:description" content="严谨、客观、符合学术标准的 26 项心理情绪与特质测量入口。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -119,7 +119,6 @@ main { max-width: 82rem; width: 100%; margin: 0 auto; padding: 1rem 6vw 5rem; fl
 }
 .badge-self { background: rgba(168,191,174,.16); color: #cde0d3; border: 1px solid rgba(168,191,174,.32); }
 .badge-clinician { background: rgba(224,184,107,.14); color: #ebd19a; border: 1px solid rgba(224,184,107,.35); }
-.badge-channel { background: rgba(143,161,150,.12); color: #b7c2bb; border: 1px solid rgba(143,161,150,.28); }
 .scale-code { font-size: .78rem; color: #7f8d84; letter-spacing: .08em; font-family: ui-monospace, Consolas, monospace; }
 
 .scale-card h3 { font-size: 1.24rem; font-weight: 600; line-height: 1.38; transform: translateZ(26px); }
@@ -166,21 +165,20 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
 
   <header>
     <h1>专业心理测量矩阵</h1>
-    <p class="intro">收录 33 项标准化心理测量工具与官方授权通道，覆盖情绪、焦虑社交、强迫创伤、双相谱系、睡眠躯体、人格与职业倾向、智商与情绪智力等八大领域。自评量表结果仅供科研参考与自我了解，他评量表须由专业人员结合临床访谈评定，所有结果均不构成临床诊断。</p>
+    <p class="intro">收录 26 项完整可在线作答的标准化心理测量工具，覆盖情绪、焦虑社交、强迫创伤、双相谱系、睡眠躯体、人格与职业倾向及情绪智力八大领域。自评量表结果仅供科研参考与自我了解，他评量表须由专业人员结合临床访谈评定，所有结果均不构成临床诊断。</p>
   </header>
 
   <section class="controls-panel" aria-label="量表分类与检索控制">
     <div class="search-row">
       <div class="search-box">
-        <input id="scaleSearch" type="search" placeholder="检索量表简称、中文名或评估维度（如 PHQ-9、失眠、强迫、MBTI）" aria-label="检索量表">
+        <input id="scaleSearch" type="search" placeholder="检索量表简称、中文名或评估维度（如 PHQ-9、失眠、强迫、大五人格、霍兰德）" aria-label="检索量表">
       </div>
       <div class="mode-filters" role="group" aria-label="按施测模式筛选">
         <button class="filter-btn active" type="button" data-mode="all">全部模式</button>
-        <button class="filter-btn" type="button" data-mode="self">自评量表 (23)</button>
+        <button class="filter-btn" type="button" data-mode="self">自评量表 (21)</button>
         <button class="filter-btn" type="button" data-mode="clinician">临床他评 (5)</button>
-        <button class="filter-btn" type="button" data-mode="channel_info">官方渠道 (5)</button>
       </div>
-      <span class="result-meta" id="resultMeta">当前显示 33 项</span>
+      <span class="result-meta" id="resultMeta">当前显示 26 项</span>
     </div>
     <div class="cat-filters" role="group" aria-label="按类别导航筛选">
       <button class="filter-btn active" type="button" data-cat="全部量表">全部类别</button>
@@ -190,7 +188,7 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
       <button class="filter-btn" type="button" data-cat="双相谱系">双相谱系</button>
       <button class="filter-btn" type="button" data-cat="睡眠与躯体">睡眠与躯体</button>
       <button class="filter-btn" type="button" data-cat="人格与职业倾向">人格与职业倾向</button>
-      <button class="filter-btn" type="button" data-cat="智商与情绪智力">智商与情绪智力</button>
+      <button class="filter-btn" type="button" data-cat="情绪智力">情绪智力</button>
       <button class="filter-btn" type="button" data-cat="综合与精神病性">综合与精神病性</button>
     </div>
   </section>
@@ -347,79 +345,37 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
     </section>
 
     <section class="category" data-category="人格与职业倾向">
-      <h2><span>人格与职业倾向</span><span class="cat-count">8 项</span></h2>
+      <h2><span>人格与职业倾向</span><span class="cat-count">3 项</span></h2>
       <div class="grid">
         <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="big-five bigfive ipip-50 大五人格 人格" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=Big-Five" target="_blank" rel="noopener noreferrer">
           <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">Big-Five</span></div>
-          <h3>大五人格测试 (IPIP-50 开放版)</h3>
+          <h3>大五人格量表 (Big Five)</h3>
           <p>Goldberg 公共领域 50 题大五人格因子标记问卷，提供外向性、宜人性、尽责性、情绪稳定性与开放性五维正反向校准剖面。</p>
           <span class="start">开始评估</span>
         </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="oejts mbti 荣格心理类型 十六型人格" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=OEJTS" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">OEJTS</span></div>
-          <h3>开放式荣格心理类型量表 (OEJTS 1.2，对应 MBTI)</h3>
-          <p>OpenPsychometrics 开发的 32 题开放域双极量表，测量 I/E、S/N、F/T、J/P 四轴连续倾向与清晰度，透明替代受商业版权限制的 MBTI。</p>
-          <span class="start">开始评估</span>
-        </a>
         <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="onet-ip holland riasec 霍兰德 职业兴趣" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=ONET-IP" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">ONET-IP</span></div>
-          <h3>霍兰德职业兴趣评估 (O*NET 30 题开放版)</h3>
-          <p>美国劳工部 O*NET Center 公共领域短版职业兴趣问卷（CC BY 4.0），精准测算 RIASEC 六维分数并生成三字母霍兰德职业代码。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="pid-5-bf pid5bf pdq-4+ pdq4+ 人格障碍 dsm-5" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=PID-5-BF" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">PID-5-BF</span></div>
-          <h3>DSM-5 人格障碍维度简版 (PID-5-BF，替代 PDQ-4+)</h3>
-          <p>美国精神医学学会（APA）公开发布的 25 题人格特质测量，评估负性情感、疏离、对抗、去抑制与精神病性五维，作为 PDQ-4+ 公开学术替代。</p>
+          <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">RIASEC</span></div>
+          <h3>霍兰德职业兴趣测验 (RIASEC)</h3>
+          <p>基于美国劳工部 O*NET 标准短版职业兴趣框架（CC BY 4.0），精准测算 RIASEC 六维得分并生成三字母霍兰德职业兴趣代码。</p>
           <span class="start">开始评估</span>
         </a>
         <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="enneagram enneagram-open 九型人格 翼型" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=Enneagram-Open" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">Enneagram-Open</span></div>
-          <h3>九型人格开放版评估 (Enneagram 36 题)</h3>
-          <p>依据 Riso-Hudson 核心恐惧与核心动机理论编制的 36 题开放版本，完整呈现 1–9 号得分分布、主型判定与相邻主导侧翼（Wing）。</p>
+          <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">Enneagram</span></div>
+          <h3>九型人格量表 (Enneagram)</h3>
+          <p>依据 Riso-Hudson 核心恐惧与核心动机理论编制的 36 题量表，完整呈现 1–9 号得分分布、主型判定与相邻主导侧翼（Wing）。</p>
           <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="channel_info" data-keywords="mmpi mmpi-2 567题 明尼苏达人格 版权渠道" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=MMPI-2" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-channel">官方渠道</span><span class="scale-code">MMPI-2</span></div>
-          <h3>明尼苏达多项人格测验第二版 (MMPI-2，567 题)</h3>
-          <p>国际精神医学与司法心理鉴定最权威的 567 题标准版本（含 10 项基本临床量表与多维效度量表），严格遵循版权保护提供结构索引与官方入口。</p>
-          <span class="start">查看官方渠道</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="channel_info" data-keywords="mmpi-2-rf mmpi2rf 338题 明尼苏达重组版 版权渠道" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=MMPI-2-RF" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-channel">官方渠道</span><span class="scale-code">MMPI-2-RF</span></div>
-          <h3>明尼苏达多项人格测验重组版 (MMPI-2-RF，338 题)</h3>
-          <p>由 Tellegen 与 Ben-Porath 开发的 338 题精简重组版本（3 项高阶维度 + 9 项 RC 重构量表），衔接当代精神病理学层次结构模型。</p>
-          <span class="start">查看官方渠道</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="channel_info" data-keywords="epq 艾森克人格 版权渠道" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=EPQ" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-channel">官方渠道</span><span class="scale-code">EPQ</span></div>
-          <h3>艾森克人格问卷 (EPQ / EPQ-RSC 说明)</h3>
-          <p>涵盖内外向 E、神经质 N、精神质 P 与掩饰 L 四维度之经典气质人格测验；遵守正规版权说明并引导配合使用 IPIP-50 开放替代。</p>
-          <span class="start">查看官方渠道</span>
         </a>
       </div>
     </section>
 
-    <section class="category" data-category="智商与情绪智力">
-      <h2><span>智商与情绪智力</span><span class="cat-count">3 项</span></h2>
+    <section class="category" data-category="情绪智力">
+      <h2><span>情绪智力</span><span class="cat-count">1 项</span></h2>
       <div class="grid">
-        <a class="scale-card" data-category="智商与情绪智力" data-mode="self" data-keywords="eis schutte 情绪智力 情商 eq" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=EIS" target="_blank" rel="noopener noreferrer">
+        <a class="scale-card" data-category="情绪智力" data-mode="self" data-keywords="eis schutte 情绪智力 情商 eq" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=EIS" target="_blank" rel="noopener noreferrer">
           <div class="badge-row"><span class="mode-badge badge-self">自评量表</span><span class="scale-code">EIS</span></div>
           <h3>情绪智力量表 (Schutte EIS 33 题)</h3>
-          <p>Schutte 等（1998）编制的开放科研用情绪智力自评量表，涵盖情绪知觉、自我调控、他人理解及情绪利用四个核心能力维度。</p>
+          <p>Schutte 等（1998）编制的情绪智力自评量表，涵盖情绪知觉、自我调控、他人理解及情绪利用四个核心能力维度。</p>
           <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="智商与情绪智力" data-mode="channel_info" data-keywords="baron eq-i 巴昂情商 情绪智力 版权渠道" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=BarOn-EQi" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-channel">官方渠道</span><span class="scale-code">BarOn-EQi</span></div>
-          <h3>巴昂情绪智力量表 (Bar-On EQ-i 2.0 说明)</h3>
-          <p>MHS 官方发行的混合模型 133 题商业情绪智力测评系统，介绍五大复合维度架构并提供正规认证施测入口（日常评估可选 EIS）。</p>
-          <span class="start">查看官方渠道</span>
-        </a>
-        <a class="scale-card" data-category="智商与情绪智力" data-mode="channel_info" data-keywords="raven spm 瑞文 智力 智商 流体智力 版权渠道" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=Raven-SPM" target="_blank" rel="noopener noreferrer">
-          <div class="badge-row"><span class="mode-badge badge-channel">官方渠道</span><span class="scale-code">Raven-SPM</span></div>
-          <h3>瑞文标准推理测验 (Raven's SPM 说明)</h3>
-          <p>跨文化非文字流体智力与图形矩阵推理测验（A–E 五组 60 题）；严格保护测试题本信效度，提供分组结构与 Pearson 官方渠道说明。</p>
-          <span class="start">查看官方渠道</span>
         </a>
       </div>
     </section>
