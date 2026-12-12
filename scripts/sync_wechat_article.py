@@ -970,17 +970,17 @@ def main() -> int:
         "slug": slug,
         "title": meta["title"],
         "summary": summary,
-        "tag": meta["tag"],
         "date": meta["date"],
         "author": meta["author"],
         "href": f"articles/{slug}.html",
-        "source_url": args.url,
         "mirrored": True,
     }
+    if args.include_source_link:
+        record["source_url"] = args.url
 
     replaced = False
     for i, existing in enumerate(articles):
-        if existing.get("source_url") == args.url or existing.get("slug") == slug:
+        if existing.get("slug") == slug or (existing.get("source_url") and existing.get("source_url") == args.url):
             articles[i] = record
             replaced = True
             break

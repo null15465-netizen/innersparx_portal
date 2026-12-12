@@ -16,7 +16,7 @@
    git push -u origin main
    ```
 4. 不修改 `CNAME` 文件；不删除 `img/` 目录下的图片。
-5. resources.html 是白底极简链接页，增删链接直接编辑其中列表即可，不引入前端框架。
+5. `resources.html` 与 `nepal-aid.html` 是白底极简链接页（后者为中英双语公益援助导航），增删链接直接编辑其中列表即可，不引入前端框架。
 
 6. 所有公开页面严禁出现个人真实姓名、学校、城市、个人病史、用药记录、日记等隐私信息；`target="_blank"` 外链必须包含 `rel="noopener noreferrer"`。
 

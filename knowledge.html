@@ -336,6 +336,7 @@ footer {
   const searchInput = document.getElementById('kwSearch');
   const countHint = document.getElementById('countHint');
   const emptyMsg = document.getElementById('emptyMsg');
+  const crossSection = document.querySelector('.cross-section');
   let activeDomain = 'all';
 
   function applyFilter() {
@@ -364,6 +365,9 @@ footer {
     });
 
     emptyMsg.style.display = visibleCards === 0 ? 'block' : 'none';
+    if (crossSection) {
+      crossSection.style.display = (visibleCards === 0 || query) ? 'none' : 'block';
+    }
     if (query || activeDomain !== 'all') {
       countHint.textContent = '当前显示 ' + visibleCards + ' / ' + cards.length + ' 条笔记';
     } else {

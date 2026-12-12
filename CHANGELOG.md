@@ -2,7 +2,12 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
-## [未推送工作区更新] - 2026-12-13
+## [2026-12-13] 文献核验与全站细节检修
+- **修正专栏文献引用**：经 CrossRef 核验，更正 `articles/apa2026-psychiatric-safety.html` 参考文献 `[7]` 的页码与 DOI（`23(1): 296`，`DOI: 10.1186/s12982-026-01577-y`）。
+- **清理遗留元数据与路由细节**：移除 `articles/articles.json` 中遗留的 `mp.weixin.qq.com` `source_url` 与旧版 `tag` 字段并同步调整 `scripts/sync_wechat_article.py`；将 `404.html` 改为根相对路径 `/...` 以兼容深层路径 404；统一 `index.html` 5 项量表入口的 `?scale=` 大写规范键名并将顶部导航折行/横滑断点放宽至 `960px`。
+- **修复交互与无障碍细节**：修复 `knowledge.html` 检索无结果时下方「跨领域关联笔记」未同步隐藏的问题；完善 `nepal-aid.html` 国内座机国际区号 `+86`、补充美国领保境外直拨专线 `+1-202-501-4444`、将 TPO Nepal 主链接指向官网 `https://tponepal.org/` 并明确 NDRRMA 7 日异议窗口表述；为 `nepal-aid.html`、`resources.html` 补齐 Open Graph 元标签，同步更新 `AGENTS.md`。
+
+## [fd41318] - 2026-12-13
 - **新增「尼泊尔灾后援助」板块与第 4 张首屏大卡**：新增高清处理封面图 `img/card-4.jpg`（标注源自 BBC News）、将首页扩充为 4 卡布局（第 4 卡仅保留主标题，无多余副标题与小字标签）、新增 `nepal-aid.html` 白底中英双语极简援助导航页（整合官方寻人/DNA/领保、维基百科及 USGS/GFZ/INGV 等数据源、MHPSS 心理热线、民间寻人站及开源协作渠道），并同步更新 `sitemap.xml` 与 `README.md`。
 
 ## [d66af96] - 2026-12-13
