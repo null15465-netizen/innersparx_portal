@@ -5,7 +5,7 @@
 ## 页面与目录结构
 
 - `index.html`：首页。三大入口卡（量表聚合、专栏文章、End gender apartheid），以及量表聚合、原创专栏、知识网络与诊断资源、行动直达站四大内容区。
-- `scales.html`：专业心理测量矩阵，跳转至配套 Streamlit 量表平台（`?scale=...`）。
+- `scales.html`：在线标准化心理测量工具列表，跳转至配套 Streamlit 量表平台（`?scale=...`）。
 - `articles.html` 与 `articles/`：站内原创长文专栏归档、独立阅读页与文章索引 `articles/articles.json`。
 - `knowledge.html`：心理学与精神医学个人知识网络（支持分板块筛选与关键词检索）。
 - `manuals.html`：DSM-5 / DSM-5-TR 与 ICD-11（CDDR）诊断标准官方出处、分类导读与开放评估资源索引。

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InnerSparx - 个人工作站</title>
-<meta name="description" content="InnerSparx 个人工作站：标准化心理学量表矩阵、原创科普专栏、心理学与精神医学知识网络、DSM-5/ICD-11 诊断标准资源及公益行动直达站。">
+<meta name="description" content="InnerSparx 个人工作站：在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理、DSM-5/ICD-11 诊断手册参考及公益行动链接。">
 <meta property="og:title" content="InnerSparx - 个人工作站">
-<meta property="og:description" content="心理学量表测评、原创长文专栏、个人知识网络与诊断标准资源整合站。">
+<meta property="og:description" content="在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理及诊断手册参考。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -71,13 +71,6 @@ nav {
   letter-spacing: .28em;
   color: #f1ede1;
 }
-.cards-intro .eyebrow {
-  display: block;
-  margin-top: .55rem;
-  font-size: .86rem;
-  letter-spacing: .45em;
-  color: #93a99b;
-}
 .section-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   margin-bottom: 2.4rem; padding: 0 2vw;
@@ -124,10 +117,6 @@ nav {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
 }
-.gl-card .tag {
-  position: absolute; top: 1.6rem; left: 1.8rem; z-index: 2; pointer-events: none;
-  font-size: .78rem; letter-spacing: .32em; color: rgba(255,255,255,.78);
-}
 
 /* 资料直达站：暗红行动入口 */
 .gl-card--red {
@@ -147,7 +136,6 @@ nav {
   text-shadow: 0 0 18px rgba(255, 60, 60, .9), 0 0 48px rgba(255, 30, 30, .55);
 }
 .gl-card--red .card-text p { color: rgba(255, 235, 235, .92); letter-spacing: .24em; }
-.gl-card--red .tag { color: rgba(255, 210, 210, .9); letter-spacing: .28em; }
 @keyframes redPulse {
   0%, 100% { box-shadow: 0 0 50px rgba(190, 20, 30, 0.30), inset 0 0 80px rgba(0, 0, 0, 0.35); }
   50% { box-shadow: 0 0 90px rgba(230, 30, 40, 0.55), inset 0 0 80px rgba(0, 0, 0, 0.35); }
@@ -233,23 +221,19 @@ footer {
   <section class="cards-section">
     <div class="cards-intro">
       <h1>InnerSparx 个人工作站</h1>
-      <span class="eyebrow">选择你的入口</span>
     </div>
     <div class="cards-row">
       <a class="gl-card" href="#scales">
         <img src="img/card-1.jpg" alt="罗马特雷维喷泉">
         <div class="shade"></div>
-        <span class="tag">01 · 专业测评</span>
-        <div class="card-text"><div><h2>量表聚合</h2><p>免费 · 保密 · 科研用途</p></div></div>
+        <div class="card-text"><div><h2>量表聚合</h2><p>免费、保密、仅供科研参考</p></div></div>
       </a>
       <a class="gl-card" href="#brumalspark">
         <img src="img/card-2.jpg" alt="捷克岩石大门">
         <div class="shade"></div>
-        <span class="tag">02 · 持续写作</span>
-        <div class="card-text"><div><h2>专栏文章</h2><p>原创专栏 · 站内阅读</p></div></div>
+        <div class="card-text"><div><h2>专栏文章</h2><p>站内阅读</p></div></div>
       </a>
       <a class="gl-card gl-card--red" href="resources.html">
-        <span class="tag">03 · END GENDER APARTHEID</span>
         <div class="card-text"><div><h2>End gender apartheid</h2><p>行动链接直达站</p></div></div>
       </a>
     </div>
@@ -263,66 +247,60 @@ footer {
     </div>
     <div class="tilt-grid">
       <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=phq-9" target="_blank" rel="noopener noreferrer">
-        <span class="num">01 · 情绪状态评估</span>
         <h3>PHQ-9 抑郁筛查量表</h3>
         <p>基于 DSM-IV 抑郁发作诊断标准编制的患者健康问卷，适用于过去两周内抑郁倾向的日常自我筛查与追踪。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=gad-7" target="_blank" rel="noopener noreferrer">
-        <span class="num">02 · 情绪状态评估</span>
         <h3>GAD-7 广泛性焦虑量表</h3>
         <p>临床上广泛适用的焦虑快速筛查工具，评估个体在过去两周内经历的心理焦虑及身体紧张水平。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sds" target="_blank" rel="noopener noreferrer">
-        <span class="num">03 · 情绪状态评估</span>
         <h3>SDS 抑郁自评量表</h3>
         <p>包含 20 项自评陈述，10 道正向题与 10 道反向计分题，反映抑郁症状严重程度及演变。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=sas" target="_blank" rel="noopener noreferrer">
-        <span class="num">04 · 情绪状态评估</span>
         <h3>SAS 焦虑自评量表</h3>
         <p>临床广泛使用的经典焦虑症状测量量表，含 5 道反向题，按标准分转换公式运算。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="https://psyscaletool-rekt3yytaamenvlzybnwma.streamlit.app/?scale=scl-90" target="_blank" rel="noopener noreferrer">
-        <span class="num">05 · 综合临床筛查</span>
         <h3>SCL-90 症状自评量表</h3>
         <p>包含 90 个评估项目与 10 个核心因子，协助您对近期综合心理健康水平进行全面盘点。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="scales.html">
-        <span class="num">分类矩阵</span>
-        <h3>浏览全部量表分类</h3>
-        <p>进入心理测量矩阵，按抑郁与情绪、焦虑与强迫、双相谱系、创伤睡眠与人格评估等维度快速直达。</p>
-        <span class="go">进入量表矩阵</span>
+        <h3>浏览全部量表</h3>
+        <p>查看全部 26 项在线标准化心理测量工具，按情绪、焦虑、强迫、双相、睡眠与人格分类查找。</p>
+        <span class="go">查看全部量表</span>
       </a>
     </div>
   </section>
 
-  <!-- 原创专栏文章 -->
+  <!-- 专栏文章 -->
   <section id="brumalspark" class="module">
     <div class="section-head">
-      <h2>原创专栏</h2>
+      <h2>专栏文章</h2>
       <a href="articles.html" class="more">全部文章 →</a>
     </div>
     <div class="tilt-grid">
       <!-- ARTICLES_START -->
       <a class="tilt-card" href="articles/acquaintance-rape-warning-signs.html">
-        <span class="num">01 · 原创专栏</span>
+        <span class="num">2026-07-28</span>
         <h3>熟人强奸：当“安全”信号沦为侵犯的前奏曲</h3>
         <p>超过八成的施暴者是受害者认识的人。请在感到不适时永远把直觉置于逻辑之上。</p>
         <span class="go">阅读全文</span>
       </a>
       <a class="tilt-card" href="articles/apa2026-psychiatric-safety.html">
-        <span class="num">02 · 原创专栏</span>
+        <span class="num">2026-06-09</span>
         <h3>APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境</h3>
         <p>照护者本身，也需要被照护；保护他人的人，也同样需要被保护。</p>
         <span class="go">阅读全文</span>
       </a>
       <a class="tilt-card" href="articles/vicarious-trauma-protection.html">
-        <span class="num">03 · 原创专栏</span>
+        <span class="num">2026-05-17</span>
         <h3>替代性创伤：围观者与援助者的心理防护</h3>
         <p>反复接触她人创伤叙述后，内在经验发生的负性转变，需要被看见。</p>
         <span class="go">阅读全文</span>
@@ -331,23 +309,21 @@ footer {
     </div>
   </section>
 
-  <!-- 知识网络与文献资源 -->
+  <!-- 知识整理与诊断资源 -->
   <section id="knowledge" class="module">
     <div class="section-head">
-      <h2>知识网络与诊断资源</h2>
-      <a href="knowledge.html" class="more">进入图谱 →</a>
+      <h2>知识整理与诊断手册</h2>
+      <a href="knowledge.html" class="more">查看全部 →</a>
     </div>
     <div class="tilt-grid">
       <a class="tilt-card" href="knowledge.html">
-        <span class="num">01 · 理论体系</span>
-        <h3>心理学与精神医学知识网络</h3>
-        <p>以心理动力学为主轴，系统整理防御机制、客体关系、解离谱系三维框架、自主神经与 HPA 轴及心理测量方法。</p>
-        <span class="go">浏览知识网络</span>
+        <h3>心理学与精神医学知识整理</h3>
+        <p>围绕心理动力学、治疗流派整合、创伤与解离、神经生物学机制与心理测量方法的笔记整理。</p>
+        <span class="go">查看知识整理</span>
       </a>
       <a class="tilt-card" href="manuals.html">
-        <span class="num">02 · 诊断标准</span>
         <h3>DSM-5 与 ICD-11 手册索引资源</h3>
-        <p>汇总 DSM-5 全 22 大类结构化导读、APA 官方免费评估工具以及 WHO 开放许可的 ICD-11 CDDR 完整资料出处。</p>
+        <p>汇总 DSM-5 全 22 大类导读、APA 官方免费评估工具以及 WHO 开放许可的 ICD-11 CDDR 资料出处。</p>
         <span class="go">查阅诊断手册</span>
       </a>
     </div>
@@ -361,7 +337,6 @@ footer {
     </div>
     <div class="tilt-grid">
       <a class="tilt-card" href="resources.html">
-        <span class="num">行动链接汇总</span>
         <h3>她们正在被从公共生活中抹去</h3>
         <p>此恨绵绵无绝期。阿富汗的妇女与女童正在被系统地剥夺教育、工作与行动自由。身为反性侵自媒体工作者，我没办法坐视不管。这里汇总了捐款、志愿、请愿等渠道，欢迎你来。</p>
         <span class="go">进入直达站</span>
@@ -371,9 +346,8 @@ footer {
 
   <footer>
     <span>© 2026 InnerSparx</span>
-    <span>免费 · 保密 · 数据仅用于科研统计分析</span>
-    <span>技术支持：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
-    <span>原创内容，未经许可不得复制或分发</span>
+    <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
+    <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 

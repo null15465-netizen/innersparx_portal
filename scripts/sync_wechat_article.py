@@ -541,13 +541,7 @@ article {{
   margin: 0 auto;
   padding: 8.5rem 1.8rem 5rem;
 }}
-.article-eyebrow {{
-  font-size: .84rem;
-  letter-spacing: .32em;
-  color: #93a99b;
-}}
 .article-title {{
-  margin-top: 1.1rem;
   font-size: clamp(1.8rem, 4.2vw, 2.75rem);
   font-weight: 500;
   line-height: 1.35;
@@ -685,7 +679,6 @@ footer {{
   </nav>
 
   <article>
-    <div class="article-eyebrow">{tag_esc}</div>
     <h1 class="article-title">{title_esc}</h1>
     <div class="article-meta">
       <span>作者：{author_esc}</span>
@@ -704,7 +697,7 @@ footer {{
 
   <footer>
     <span>© {year} InnerSparx</span>
-    <span>原创内容，版权归作者所有，未经许可不得复制或分发</span>
+    <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 </body>
@@ -720,7 +713,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
         is_ext = href.startswith("http://") or href.startswith("https://")
         target_attr = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
         date_str = item.get("date", "")
-        meta_line = f"{idx:02d} · {item.get('tag', '原创专栏')}" + (f" · {date_str}" if date_str else "")
+        meta_line = date_str
         cards.append(
             f'      <a class="article-card" href="{html.escape(href, quote=True)}"{target_attr}>\n'
             f'        <span class="meta">{html.escape(meta_line)}</span>\n'
@@ -736,9 +729,9 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>专栏文章 - InnerSparx</title>
-<meta name="description" content="InnerSparx 原创专栏归档，聚焦心理健康、创伤防护、临床安全与反性暴力科普。">
+<meta name="description" content="InnerSparx 专栏文章归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
 <meta property="og:title" content="专栏文章 - InnerSparx">
-<meta property="og:description" content="InnerSparx 原创专栏归档，聚焦心理健康、创伤防护、临床安全与反性暴力科普。">
+<meta property="og:description" content="InnerSparx 专栏文章归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -771,8 +764,7 @@ nav {{
 .nav-links a {{ transition: color .2s; white-space: nowrap; }}
 .nav-links a:hover {{ color: #f1ede1; }}
 header {{ padding: 8rem 6vw 3rem; max-width: 78rem; width: 100%; margin: 0 auto; }}
-.eyebrow {{ font-size: .88rem; letter-spacing: .45em; color: #93a99b; }}
-header h1 {{ margin-top: 1.2rem; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; line-height: 1.2; }}
+header h1 {{ font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; line-height: 1.2; }}
 header .intro {{ margin-top: 1.4rem; max-width: 46rem; font-size: 1.02rem; line-height: 2; color: #b9b4a6; }}
 main {{ max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 4vw 5rem; flex: 1; }}
 .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; }}
@@ -818,9 +810,8 @@ footer {{
   </nav>
 
   <header>
-    <div class="eyebrow">ORIGINAL COLUMN</div>
-    <h1>原创专栏文章</h1>
-    <p class="intro">聚焦临床心理、创伤神经机制、职场心理安全与反性暴力科普的站内长文专栏。</p>
+    <h1>专栏文章</h1>
+    <p class="intro">聚焦临床心理、创伤机制、职场安全与反性暴力科普的站内文章。</p>
   </header>
 
   <main>
@@ -831,7 +822,7 @@ footer {{
 
   <footer>
     <span>© {year} InnerSparx</span>
-    <span>原创内容，版权归作者所有，未经许可不得复制或分发</span>
+    <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 </body>
@@ -841,14 +832,14 @@ footer {{
 
 def render_index_cards(articles: list[dict[str, Any]]) -> str:
     lines: list[str] = []
-    for idx, item in enumerate(articles, start=1):
+    for item in articles:
         href = item["href"]
         is_ext = href.startswith("http://") or href.startswith("https://")
         target_attr = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
-        tag = item.get("tag", "原创专栏")
+        date_str = item.get("date", "")
+        meta_line = f'\n        <span class="num">{html.escape(date_str)}</span>' if date_str else ""
         lines.append(
-            f'      <a class="tilt-card" href="{html.escape(href, quote=True)}"{target_attr}>\n'
-            f'        <span class="num">{idx:02d} · {html.escape(tag)}</span>\n'
+            f'      <a class="tilt-card" href="{html.escape(href, quote=True)}"{target_attr}>{meta_line}\n'
             f'        <h3>{html.escape(item["title"])}</h3>\n'
             f'        <p>{html.escape(item["summary"])}</p>\n'
             f'        <span class="go">阅读全文</span>\n'
