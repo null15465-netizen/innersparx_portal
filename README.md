@@ -1,22 +1,28 @@
-# InnerSparx 个人网站
+# InnerSparx 个人工作站
 
 个人工作站网站，线上地址：[https://innersparx.xyz](https://innersparx.xyz)，由 GitHub Pages 托管，域名注册在阿里云。
 
-## 页面结构
+## 页面与目录结构
 
-- `index.html`：首页。三大门户卡：量表聚合、公众号特辑、End gender apartheid 行动直达站；下方为量表卡片、文章卡片与个人手记区块。
-- `scales.html`：量表聚合次级页，分类卡片跳转到量表平台的直达链接（`?scale=...`）。
-- `resources.html`：End gender apartheid 白底链接直达页，纯静态，增删链接直接编辑本文件。
-- `img/`：门户卡片图片。
-- `CNAME`：域名绑定文件（innersparx.xyz），勿删除。
+- `index.html`：首页。三大入口卡（量表聚合、专栏文章、End gender apartheid），以及量表聚合、原创专栏、知识网络与诊断资源、行动直达站四大内容区。
+- `scales.html`：专业心理测量矩阵，跳转至配套 Streamlit 量表平台（`?scale=...`）。
+- `articles.html` 与 `articles/`：站内原创长文专栏归档、独立阅读页与文章索引 `articles/articles.json`。
+- `knowledge.html`：心理学与精神医学个人知识网络（支持分板块筛选与关键词检索）。
+- `manuals.html`：DSM-5 / DSM-5-TR 与 ICD-11（CDDR）诊断标准官方出处、分类导读与开放评估资源索引。
+- `resources.html`：End gender apartheid 白底行动链接直达页，纯静态。
+- `scripts/sync_wechat_article.py`：文章同步与归档重建工具。
+- `img/`：门户封面图与专栏文章本地化配图（`img/articles/`）。
+- `favicon.svg`、`404.html`、`robots.txt`、`sitemap.xml`、`CNAME`：站点图标、自定义 404 页、搜索引擎配置与域名绑定文件（勿修改或删除 `CNAME`）。
 
 ## 部署
 
-- 推送到 `main` 分支后，GitHub Pages 自动发布，一般 1-3 分钟生效。
+- 推送到 `main` 分支后，GitHub Pages 自动发布，一般 1–3 分钟生效。
 - 本地看到旧页面时先硬刷新（Ctrl+Shift+R）或开无痕窗口验证。
 
-## 内容约定
+## 内容与安全约定
 
-- 全站中文、禁 emoji；深墨绿黑底 + 米白字 + 华文中宋。
-- 公众号文章与全部页面内容为作者原创，版权归作者；本仓库为私有项目，未经作者许可不得复制或分发。
-- 注：本仓库因使用 GitHub Pages（免费版）而保持公开可见；网站内容本身即公网可访问，若想彻底隐藏仓库，需迁移 Pages 托管或升级 GitHub Pro。
+- 全站中文、禁 emoji；深墨绿黑（`#0a0e0c`）+ 米白（`#f1ede1`）+ 鼠尾草绿（`#93a99b`/`#a8bfae`）+ 华文中宋（`resources.html` 保持白底极简）。
+- 所有 `target="_blank"` 外链必须包含 `rel="noopener noreferrer"`。
+- 全部公开页面严禁包含个人隐私信息（真实身份、学校、城市、个人医疗/用药记录等）。
+- 全部页面与原创文章版权归作者所有；本仓库为私有项目，未经作者许可不得复制或分发。
+- 注：本仓库因使用 GitHub Pages（免费版）而保持公开可见；若想隐藏源码，需迁移托管平台或升级 GitHub Pro。

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>心理学与精神医学知识网络 - InnerSparx</title>
+<meta name="description" content="系统梳理心理动力学、治疗流派整合、创伤与解离三维框架、精神医学与神经生物学、心理测量与实证方法的个人知识图谱。">
+<meta property="og:title" content="心理学与精神医学知识网络 - InnerSparx">
+<meta property="og:description" content="围绕心理动力学、创伤解离谱系、临床神经生物学与心理测量学构建的跨学科知识体系。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0e0c;
+  color: #f1ede1;
+  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
+}
+.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.4rem 2.2rem;
+  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
+}
+.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
+.nav-links { display: flex; gap: 1.6rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a { transition: color .2s; white-space: nowrap; }
+.nav-links a:hover { color: #f1ede1; }
+
+header { padding: 8rem 6vw 2.4rem; max-width: 78rem; width: 100%; margin: 0 auto; }
+.eyebrow { font-size: .88rem; letter-spacing: .42em; color: #93a99b; }
+header h1 { margin-top: 1.1rem; font-size: clamp(2.1rem, 4.8vw, 3.5rem); font-weight: 500; line-height: 1.22; }
+header .intro { margin-top: 1.3rem; max-width: 52rem; font-size: 1.02rem; line-height: 1.95; color: #b9b4a6; }
+
+.controls {
+  max-width: 78rem; width: 100%; margin: 0 auto; padding: 0 6vw 1.8rem;
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.search-row { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; }
+.search-input {
+  flex: 1; min-width: 240px; max-width: 440px;
+  padding: .75rem 1.1rem; border-radius: 999px;
+  background: rgba(241,237,225,.05); border: 1px solid rgba(241,237,225,.16);
+  color: #f1ede1; font-family: inherit; font-size: .95rem;
+}
+.search-input::placeholder { color: #7f8d84; }
+.count-hint { font-size: .86rem; color: #8f9e94; letter-spacing: .1em; }
+.tabs { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tab-btn {
+  padding: .5rem 1.05rem; border-radius: 999px;
+  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.12);
+  color: #b9b4a6; font-family: inherit; font-size: .86rem; letter-spacing: .08em;
+  cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.tab-btn:hover { border-color: rgba(168,191,174,.45); color: #f1ede1; }
+.tab-btn.active { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; font-weight: 600; }
+
+main { max-width: 78rem; width: 100%; margin: 0 auto; padding: .5rem 6vw 5rem; flex: 1; }
+.domain-section { margin-top: 2.8rem; }
+.domain-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding-bottom: .75rem; border-bottom: 1px solid rgba(241,237,225,.14);
+}
+.domain-head h2 { font-size: 1.48rem; font-weight: 600; color: #f5f2e9; }
+.domain-code { font-size: .82rem; letter-spacing: .24em; color: #93a99b; }
+.domain-desc { margin-top: .85rem; color: #a9b8ad; font-size: .94rem; line-height: 1.85; max-width: 56rem; }
+
+.node-grid {
+  margin-top: 1.4rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.35rem;
+}
+.node-card {
+  border-radius: 20px; padding: 1.65rem 1.55rem;
+  background: rgba(241,237,225,.042); border: 1px solid rgba(241,237,225,.1);
+  display: flex; flex-direction: column; gap: .75rem;
+  transition: border-color .22s, background .22s, transform .18s;
+}
+.node-card:hover { border-color: rgba(168,191,174,.38); background: rgba(241,237,225,.065); transform: translateY(-2px); }
+.node-tag { font-size: .78rem; letter-spacing: .2em; color: #93a99b; }
+.node-card h3 { font-size: 1.18rem; font-weight: 600; line-height: 1.4; color: #f5f2e9; }
+.node-card p { font-size: .9rem; line-height: 1.82; color: #b7c2ba; }
+.kw-row { margin-top: auto; padding-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.kw {
+  font-size: .76rem; padding: .2rem .58rem; border-radius: 999px;
+  background: rgba(168,191,174,.1); border: 1px solid rgba(168,191,174,.22);
+  color: #cfe0d4;
+}
+
+.cross-section { margin-top: 4rem; }
+.cross-grid {
+  margin-top: 1.4rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.35rem;
+}
+.cross-card {
+  border-radius: 18px; padding: 1.5rem;
+  background: rgba(168,191,174,.06); border: 1px solid rgba(168,191,174,.22);
+  display: flex; flex-direction: column; gap: .6rem;
+}
+.cross-card h3 { font-size: 1.08rem; color: #e8efe9; }
+.cross-card p { font-size: .89rem; line-height: 1.8; color: #b7c2ba; }
+.empty-msg {
+  display: none; margin-top: 2rem; padding: 2rem; text-align: center;
+  border-radius: 16px; background: rgba(241,237,225,.035); color: #8f9e94;
+}
+
+footer {
+  border-top: 1px solid rgba(241,237,225,.1);
+  padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-size: .85rem; color: #7f8d84;
+}
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.1rem; }
+  .nav-links { gap: .9rem; font-size: .84rem; letter-spacing: .06em; }
+  header { padding: 6.5rem 5vw 1.8rem; }
+  .controls, main { padding-left: 5vw; padding-right: 5vw; }
+  .node-grid, .cross-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav>
+    <a href="index.html" class="brand">InnerSparx</a>
+    <div class="nav-links">
+      <a href="scales.html">心理测量</a>
+      <a href="articles.html">专栏文章</a>
+      <a href="manuals.html">诊断手册</a>
+      <a href="index.html">返回主页</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="eyebrow">KNOWLEDGE NETWORK</div>
+    <h1>心理学与精神医学知识网络</h1>
+    <p class="intro">以心理动力学与存在—人本视角为主轴，串联创伤与解离谱系、临床神经生物学、精神药理框架以及心理测量与实证方法，构建客观、结构化的跨学科理论地图。</p>
+  </header>
+
+  <section class="controls" aria-label="知识网络筛选">
+    <div class="search-row">
+      <input type="search" id="kwSearch" class="search-input" placeholder="检索概念或关键词，例如：客体关系、解离、HPA轴、DBT、常模……" aria-label="检索知识节点">
+      <span class="count-hint" id="countHint">共 5 大板块 · 24 个核心节点</span>
+    </div>
+    <div class="tabs" role="tablist" aria-label="知识板块筛选">
+      <button class="tab-btn active" data-domain="all" type="button">全部板块</button>
+      <button class="tab-btn" data-domain="psychodynamic" type="button">01 心理动力学与精神分析</button>
+      <button class="tab-btn" data-domain="therapy" type="button">02 治疗流派与临床伦理</button>
+      <button class="tab-btn" data-domain="trauma" type="button">03 创伤与解离三维框架</button>
+      <button class="tab-btn" data-domain="neuro" type="button">04 精神医学与神经生物</button>
+      <button class="tab-btn" data-domain="methods" type="button">05 心理测量与实证方法</button>
+    </div>
+  </section>
+
+  <main>
+    <!-- 01 -->
+    <section class="domain-section" data-domain="psychodynamic">
+      <div class="domain-head">
+        <h2>01 · 心理动力学与精神分析谱系</h2>
+        <span class="domain-code">PSYCHODYNAMIC &amp; PSYCHOANALYSIS</span>
+      </div>
+      <p class="domain-desc">将症状视为个体在早年关系与处境中为维持生存而建立的防御语言，关注无意识冲突、内在客体表征、防御结构以及咨访现场的移情—反移情互动。</p>
+      <div class="node-grid">
+        <article class="node-card" data-domain="psychodynamic">
+          <span class="node-tag">结构与边界对比</span>
+          <h3>经典精神分析 vs 心理动力学治疗</h3>
+          <p>二者共享无意识、防御与移情底座，但在设置频次（高频 3–5 次躺椅自由联想 vs 低中频 1–2 次面对面）、中立节制程度以及“深层人格重构 vs 此时此地适应与修通”的目标光谱上存在明确差异。</p>
+          <div class="kw-row"><span class="kw">自由联想</span><span class="kw">表达—支持光谱</span><span class="kw">咨询框架</span></div>
+        </article>
+        <article class="node-card" data-domain="psychodynamic">
+          <span class="node-tag">自我心理学</span>
+          <h3>防御机制与惩罚性超我</h3>
+          <p>梳理高频适应性防御与代偿防御：理智化、情感隔离、攻击转向自身、反向形成、幽默防御、压抑与否认；理解苛刻超我如何将外部受挫转化为自我审判。</p>
+          <div class="kw-row"><span class="kw">理智化</span><span class="kw">情感隔离</span><span class="kw">攻击转向自身</span><span class="kw">反向形成</span></div>
+        </article>
+        <article class="node-card" data-domain="psychodynamic">
+          <span class="node-tag">客体关系理论</span>
+          <h3>真假自体、抱持性环境与容器</h3>
+          <p>涵盖温尼科特（足够好的母亲、真假自体、抱持性环境、客体使用）、克莱因与比昂（分裂、投射性认同、容器/被容纳者 α 功能），解释早期关系断裂如何塑形内在秩序与防御外壳。</p>
+          <div class="kw-row"><span class="kw">真假自体</span><span class="kw">投射性认同</span><span class="kw">容器功能</span><span class="kw">去理想化</span></div>
+        </article>
+        <article class="node-card" data-domain="psychodynamic">
+          <span class="node-tag">自体与关系取向</span>
+          <h3>自体心理学、主体间性与拉康符号视角</h3>
+          <p>科胡特自体客体需求（镜映、理想化、孪生移情与恰到好处的挫折）；当代关系/主体间学派（双人心理学、躯体反移情、破裂与修复）；拉康想象界、符号界、实在界与能指结构。</p>
+          <div class="kw-row"><span class="kw">自体客体</span><span class="kw">双人心理学</span><span class="kw">躯体反移情</span><span class="kw">破裂修复</span></div>
+        </article>
+        <article class="node-card" data-domain="psychodynamic">
+          <span class="node-tag">临床技术序列</span>
+          <h3>揭露性干预与双重领悟路径</h3>
+          <p>区分仅停留在概念层的“理智领悟”与真正松动防御的“情感领悟”；掌握动力学干预经典序列：对质 → 澄清 → 试探性解释 → 叙事重构与长期修通（Working Through）。</p>
+          <div class="kw-row"><span class="kw">理智 vs 情感领悟</span><span class="kw">对质澄清</span><span class="kw">修通</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="domain-section" data-domain="therapy">
+      <div class="domain-head">
+        <h2>02 · 心理治疗流派比较与临床伦理</h2>
+        <span class="domain-code">THERAPEUTIC MODALITIES &amp; ETHICS</span>
+      </div>
+      <p class="domain-desc">比较不同治疗流派的核心哲学假设、技术适应边界与同化式整合张力，并建立严格的临床设置、双重关系与保密例外伦理坐标。</p>
+      <div class="node-grid">
+        <article class="node-card" data-domain="therapy">
+          <span class="node-tag">存在—人本取向</span>
+          <h3>存在议题与非评判性在场</h3>
+          <p>立足罗杰斯核心三要素（真诚一致、共情理解、无条件积极关注）与欧文·亚隆存在主义终极关怀（死亡、自由、孤独、无意义），强调来访者作为完整主体而非待修故障系统存在。</p>
+          <div class="kw-row"><span class="kw">真诚在场</span><span class="kw">无条件积极关注</span><span class="kw">存在焦虑</span></div>
+        </article>
+        <article class="node-card" data-domain="therapy">
+          <span class="node-tag">CBT 代际演进</span>
+          <h3>传统认知矫正 vs 第三代接纳转向</h3>
+          <p>辨析传统一二代 CBT（聚焦认知扭曲矫正、家庭作业与症状消除）在高理智化与情感无效化人群中的局限性；对照第三代流派（DBT 辩证确认、ACT 接纳承诺、MBT 心智化）向情绪确认与心理灵活性的转向。</p>
+          <div class="kw-row"><span class="kw">DBT</span><span class="kw">ACT</span><span class="kw">MBT</span><span class="kw">认知矫正边界</span></div>
+        </article>
+        <article class="node-card" data-domain="therapy">
+          <span class="node-tag">整合实务</span>
+          <h3>同化式整合与技术冲突评估</h3>
+          <p>在以心理动力学为主干的整合工作中，评估外部工具（如阿德勒课题分离、积极心理学记录、表达性 OH 卡）切入特定防御结构时，是松动防御还是被苛刻超我征用为新的自我考核工具。</p>
+          <div class="kw-row"><span class="kw">同化式整合</span><span class="kw">课题分离</span><span class="kw">表达性工具</span></div>
+        </article>
+        <article class="node-card" data-domain="therapy">
+          <span class="node-tag">创伤专项疗法</span>
+          <h3>躯体体验（SE）、EMDR 与临床催眠</h3>
+          <p>对比三类专项路径：SE 通过微剂量滴定（Titration）与摆荡（Pendulation）释放冻结能量；EMDR 以双侧刺激再加工创伤网络但需以稳定化为前提；临床催眠在解离高易感群体中的边界与记忆污染风险。</p>
+          <div class="kw-row"><span class="kw">滴定与摆荡</span><span class="kw">EMDR 稳定化</span><span class="kw">辅助治疗</span></div>
+        </article>
+        <article class="node-card" data-domain="therapy">
+          <span class="node-tag">临床伦理与督导</span>
+          <h3>框架边界、自我暴露与双重关系</h3>
+          <p>理解咨询室“沙箱”隔离边界、高校机构行政防风险与临床慢节奏之间的结构张力；区分功能性自我暴露与焦虑驱动型自我暴露的判断铁律；掌握保密例外边界、转介伦理与督导耗竭防护。</p>
+          <div class="kw-row"><span class="kw">保密例外</span><span class="kw">自我暴露判据</span><span class="kw">双重关系禁止</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="domain-section" data-domain="trauma">
+      <div class="domain-head">
+        <h2>03 · 创伤心理学与解离谱系三维框架</h2>
+        <span class="domain-code">TRAUMA &amp; DISSOCIATION TAXONOMY</span>
+      </div>
+      <p class="domain-desc">将长期混用的解离概念拆分为“症状现象—理论模型—临床诊断”三个正交维度，并覆盖复杂性创伤、急性神经防御与替代性创伤机制。</p>
+      <div class="node-grid">
+        <article class="node-card" data-domain="trauma">
+          <span class="node-tag">维度一 · 症状现象层</span>
+          <h3>解离现象四象限</h3>
+          <p>严格区分跨诊断症状体验：人格解体（自我感与旁观抽离）、现实解体（外部世界隔膜/失真）、躯体解离（痛觉迟钝麻木等阴性症状 vs 游走痛与僵直等阳性症状）以及解离性遗忘/漫游。</p>
+          <div class="kw-row"><span class="kw">人格解体</span><span class="kw">现实解体</span><span class="kw">躯体解离</span></div>
+        </article>
+        <article class="node-card" data-domain="trauma">
+          <span class="node-tag">维度二 · 理论解释层</span>
+          <h3>人格结构性解离模型（ANP / EP）</h3>
+          <p>van der Hart 结构性解离理论：在慢性不可逃离创伤中，人格分化为看似正常部分（ANP）与创伤情绪部分（EP），区分为一级（单纯 PTSD）、二级（C-PTSD/BPD）与三级（DID）结构层级。</p>
+          <div class="kw-row"><span class="kw">ANP / EP</span><span class="kw">二级结构性解离</span><span class="kw">状态依赖</span></div>
+        </article>
+        <article class="node-card" data-domain="trauma">
+          <span class="node-tag">维度三 · 临床诊断层</span>
+          <h3>解离障碍谱系与跨诊断鉴别</h3>
+          <p>区分原发性解离障碍（DID / OSDD / DPDR）与伴发于 C-PTSD、重度抑郁或边缘特质中的继发解离；明确解离体验与精神病性症状在“现实检验能力是否完整”上的关键临床鉴别。</p>
+          <div class="kw-row"><span class="kw">DID / OSDD</span><span class="kw">DPDR</span><span class="kw">现实检验完好</span></div>
+        </article>
+        <article class="node-card" data-domain="trauma">
+          <span class="node-tag">急性创伤反应</span>
+          <h3>强直性不动、冻结与记忆碎片化</h3>
+          <p>当威胁超过反抗阈值时，杏仁核接管神经系统引发强直性不动（Tonic Immobility）与冻结/讨好（Freeze/Fawn）防御，同时高应激激素抑制海马体整合，导致叙事记忆碎片化而非完整线性回放。</p>
+          <div class="kw-row"><span class="kw">强直性不动</span><span class="kw">记忆碎片化</span><span class="kw">冻结讨好</span></div>
+        </article>
+        <article class="node-card" data-domain="trauma">
+          <span class="node-tag">间接暴露与防侵害</span>
+          <h3>替代性创伤、神经互惠与熟人侵害动力学</h3>
+          <p>区分继发性创伤应激（STS）与重塑“安全/信任/控制/自尊/亲密”五大信念支柱的替代性创伤（VT）；理解前脑岛/前扣带皮层共情激活、神经互惠与替代性韧性；解析暗黑三人格与互惠规范操纵。</p>
+          <div class="kw-row"><span class="kw">VT vs STS</span><span class="kw">神经互惠</span><span class="kw">替代性韧性</span><span class="kw">暗黑三人格</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="domain-section" data-domain="neuro">
+      <div class="domain-head">
+        <h2>04 · 精神医学、诊断分类与临床神经生物学</h2>
+        <span class="domain-code">PSYCHIATRY &amp; NEUROBIOLOGY</span>
+      </div>
+      <p class="domain-desc">整合现代精神障碍诊断标准、自主神经系统与应激内分泌环路、视觉空间神经解剖以及精神药物药代/药效学基础框架。</p>
+      <div class="node-grid">
+        <article class="node-card" data-domain="neuro">
+          <span class="node-tag">诊断系统对照</span>
+          <h3>DSM-5 与 ICD-11 CDDR 分类体系</h3>
+          <p>理解分类学（Categorical）向维度化（Dimensional）评估的演进：如 ICD-11 单独设立复杂性创伤后应激障碍（C-PTSD）、将人格障碍重构为严重程度与核心特质维度、区分双相 I/II 型与焦虑障碍谱系。</p>
+          <div class="kw-row"><span class="kw">DSM-5</span><span class="kw">ICD-11 CDDR</span><span class="kw">共病与鉴别</span></div>
+        </article>
+        <article class="node-card" data-domain="neuro">
+          <span class="node-tag">自主神经与内分泌</span>
+          <h3>交感—副交感平衡、背侧迷走与 HPA 轴</h3>
+          <p>多迷走神经理论（腹侧迷走社会参与、交感战斗逃跑、背侧迷走关闭麻木）；下丘脑—垂体—肾上腺轴（HPA 轴）慢性失调导致的皮质醇昼夜节律紊乱、早搏心悸及过度换气性呼吸性碱中毒。</p>
+          <div class="kw-row"><span class="kw">多迷走神经</span><span class="kw">HPA 轴</span><span class="kw">耐受窗</span></div>
+        </article>
+        <article class="node-card" data-domain="neuro">
+          <span class="node-tag">神经解剖与认知</span>
+          <h3>面孔失认、拓扑定向障碍与神经多样性</h3>
+          <p>颞枕叶腹侧视觉通路中梭状回面孔区（FFA）与海马旁回位置区（PPA）/压后皮层（RSC）的毗邻共病机制（发育性面孔失认与先天拓扑定向障碍）；高敏感（HSP）、感官过载与神经多样性认知补偿策略。</p>
+          <div class="kw-row"><span class="kw">FFA / PPA</span><span class="kw">神经多样性</span><span class="kw">感官过载</span></div>
+        </article>
+        <article class="node-card" data-domain="neuro">
+          <span class="node-tag">精神药理学框架</span>
+          <h3>心境稳定剂、非典型抗精神病药与神经递质</h3>
+          <p>理解锂盐（治疗窗监测与血药浓度毒性边界）、非典型抗精神病药（如多巴胺 D2/5-HT 受体拮抗与镇静效应）、γ-氨基丁酸（GABA）能抗焦虑药与苯二氮卓类药物的药理作用、代谢副作用与睡眠节律耦合。</p>
+          <div class="kw-row"><span class="kw">治疗窗</span><span class="kw">5-HT / 多巴胺</span><span class="kw">昼夜节律</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="domain-section" data-domain="methods">
+      <div class="domain-head">
+        <h2>05 · 心理测量学与实证研究方法</h2>
+        <span class="domain-code">PSYCHOMETRICS &amp; EMPIRICAL METHODS</span>
+      </div>
+      <p class="domain-desc">以工程化与统计学思维审视心理学测验的信度、效度、常模误差与反证逻辑，探索自然语言处理与计算心理学交叉应用。</p>
+      <div class="node-grid">
+        <article class="node-card" data-domain="methods">
+          <span class="node-tag">测量理论基础</span>
+          <h3>信效度、常模临界与自评/他评边界</h3>
+          <p>区分筛查量表（自评如 PHQ-9、GAD-7、SCL-90）与临床他评访谈（如 HAMD、HAMA、Y-BOCS、BPRS）；重视反向计分校验、粗分转标准分、本土常模边界与假阳性控制。</p>
+          <div class="kw-row"><span class="kw">信度与效度</span><span class="kw">常模划界</span><span class="kw">自评 vs 他评</span></div>
+        </article>
+        <article class="node-card" data-domain="methods">
+          <span class="node-tag">人格评估辨析</span>
+          <h3>类型论局限 vs 大五维度与状态—特质区分</h3>
+          <p>理解类型论测验（如 MBTI）在重测信度与二分法截断上的统计局限，将其视为动态自我叙事侧影；对照大五人格（OCEAN）与 PID-5 等连续维度模型对长期稳定性与状态波动的解释力。</p>
+          <div class="kw-row"><span class="kw">连续维度</span><span class="kw">大五人格</span><span class="kw">状态 vs 特质</span></div>
+        </article>
+        <article class="node-card" data-domain="methods">
+          <span class="node-tag">实证与反证</span>
+          <h3>全量语料统计、时间序列与反证检索</h3>
+          <p>拒绝仅凭孤立片段下结论的确认偏误：通过全量语料词频分布、分期趋势追踪（Early/Mid/Late）以及同步设置“反证指标”（如情绪在场率、现实检验完好率）检验临床假设的统计权重。</p>
+          <div class="kw-row"><span class="kw">反证设计</span><span class="kw">时间序列</span><span class="kw">避免确认偏误</span></div>
+        </article>
+        <article class="node-card" data-domain="methods">
+          <span class="node-tag">工程与计算交叉</span>
+          <h3>NLP 计算心理学与自动化测评架构</h3>
+          <p>结合自动化工程背景与自然语言处理（NLP）研究视角，探索文本情感/认知模式挖掘、结构化心理测评引擎设计（题库与计分算法物理隔离）与科研数据合规采集。</p>
+          <div class="kw-row"><span class="kw">计算心理学</span><span class="kw">NLP 语料</span><span class="kw">解耦架构</span></div>
+        </article>
+        <article class="node-card" data-domain="methods">
+          <span class="node-tag">学术检索与安全</span>
+          <h3>循证文献溯源与隐私边界意识</h3>
+          <p>遵循学术引用规范与 DOI 溯源；结合信息安全思维（社会工程学、OSINT 风险与数字暴力防护）维护研究数据匿名化与临床执业数字安全。</p>
+          <div class="kw-row"><span class="kw">循证检索</span><span class="kw">OSINT 防护</span><span class="kw">匿名化伦理</span></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="empty-msg" id="emptyMsg">当前检索条件未匹配到知识节点，可以尝试更换关键词或切换回“全部板块”。</div>
+
+    <section class="cross-section" aria-label="跨领域核心联结脉络">
+      <div class="domain-head">
+        <h2>跨领域核心联结脉络</h2>
+        <span class="domain-code">CROSS-DOMAIN LINKS</span>
+      </div>
+      <div class="cross-grid">
+        <div class="cross-card">
+          <h3>动力学防御 × 神经生物与解离</h3>
+          <p>心理层面的“情感隔离与理智化”在生理层往往对应交感过度唤醒后的背侧迷走关闭与躯体解离——同一套求生程序在精神分析语言与神经科学语言中的双重映射。</p>
+        </div>
+        <div class="cross-card">
+          <h3>流派整合 × 临床设置伦理</h3>
+          <p>任何跨流派技术（CBT 作业、SE 躯体介入或自我暴露）都必须在稳定的咨询框架与清晰的职业边界内运作；脱离“沙箱”保护与动力学评估的技法叠加往往适得其反。</p>
+        </div>
+        <div class="cross-card">
+          <h3>心理测量 × 诊断分类与 NLP</h3>
+          <p>将 DSM-5 / ICD-11 维度化评估思想与标准化量表数据、自然语言语料的时间序列反证相结合，构成从定性临床个案概念化走向定量实证验证的桥梁。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 InnerSparx</span>
+    <span>个人学术整理 · 仅作理论梳理与学习交流，不替代专业临床诊断</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const buttons = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.domain-section');
+  const cards = document.querySelectorAll('.node-card');
+  const searchInput = document.getElementById('kwSearch');
+  const countHint = document.getElementById('countHint');
+  const emptyMsg = document.getElementById('emptyMsg');
+  let activeDomain = 'all';
+
+  function applyFilter() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCards = 0;
+
+    sections.forEach(sec => {
+      const secDomain = sec.getAttribute('data-domain');
+      const domainMatch = activeDomain === 'all' || secDomain === activeDomain;
+      if (!domainMatch) {
+        sec.style.display = 'none';
+        return;
+      }
+
+      let secVisible = 0;
+      sec.querySelectorAll('.node-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const match = !query || text.includes(query);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) {
+          secVisible += 1;
+          visibleCards += 1;
+        }
+      });
+      sec.style.display = secVisible > 0 ? 'block' : 'none';
+    });
+
+    emptyMsg.style.display = visibleCards === 0 ? 'block' : 'none';
+    if (query || activeDomain !== 'all') {
+      countHint.textContent = '当前显示 ' + visibleCards + ' / ' + cards.length + ' 个知识节点';
+    } else {
+      countHint.textContent = '共 5 大板块 · ' + cards.length + ' 个核心节点';
+    }
+  }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeDomain = btn.getAttribute('data-domain');
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+})();
+</script>
+</body>
+</html>

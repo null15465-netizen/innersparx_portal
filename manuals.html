@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>诊断标准与手册资源 - InnerSparx</title>
+<meta name="description" content="整理 DSM-5（22 大类结构化导读、APA 官方出版与免费评估量表）与 ICD-11（WHO 官方浏览器与 CC BY-NC-SA 3.0 IGO 完整 CDDR 手册资源）及核心差异对照。">
+<meta property="og:title" content="诊断标准与手册资源 - InnerSparx">
+<meta property="og:description" content="DSM-5 与 ICD-11 精神障碍诊断体系官方出处、完整目录导读与开放评估工具索引。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0e0c;
+  color: #f1ede1;
+  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
+}
+.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.4rem 2.2rem;
+  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
+}
+.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
+.nav-links { display: flex; gap: 1.6rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a { transition: color .2s; white-space: nowrap; }
+.nav-links a:hover { color: #f1ede1; }
+
+header { padding: 8rem 6vw 2.4rem; max-width: 78rem; width: 100%; margin: 0 auto; }
+.eyebrow { font-size: .88rem; letter-spacing: .42em; color: #93a99b; }
+header h1 { margin-top: 1.1rem; font-size: clamp(2.1rem, 4.8vw, 3.5rem); font-weight: 500; line-height: 1.22; }
+header .intro { margin-top: 1.3rem; max-width: 54rem; font-size: 1.02rem; line-height: 1.95; color: #b9b4a6; }
+
+main { max-width: 78rem; width: 100%; margin: 0 auto; padding: .5rem 6vw 5rem; flex: 1; }
+.notice-card {
+  border-radius: 16px; padding: 1.3rem 1.5rem;
+  background: rgba(168,191,174,.07); border: 1px solid rgba(168,191,174,.25);
+  border-left: 4px solid #a8bfae;
+  color: #d4ddd6; font-size: .94rem; line-height: 1.85;
+}
+.manual-section { margin-top: 3.2rem; }
+.sec-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  padding-bottom: .8rem; border-bottom: 1px solid rgba(241,237,225,.14);
+}
+.sec-head h2 { font-size: 1.55rem; font-weight: 600; color: #f5f2e9; }
+.sec-badge { font-size: .8rem; letter-spacing: .22em; color: #93a99b; }
+
+.meta-grid {
+  margin-top: 1.4rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
+}
+.meta-card {
+  border-radius: 18px; padding: 1.5rem;
+  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.12);
+  display: flex; flex-direction: column; gap: .65rem;
+}
+.meta-card h3 { font-size: 1.12rem; color: #f5f2e9; }
+.meta-card p { font-size: .9rem; line-height: 1.8; color: #b7c2ba; }
+.ext-link {
+  margin-top: auto; padding-top: .4rem;
+  display: inline-flex; align-items: center; justify-content: space-between;
+  color: #a8bfae; font-size: .88rem; letter-spacing: .08em;
+  border-top: 1px solid rgba(241,237,225,.08);
+  transition: color .2s;
+}
+.ext-link:hover { color: #f1ede1; }
+.ext-link::after { content: "→"; font-family: Arial, sans-serif; margin-left: .5rem; }
+
+details.chapter-box {
+  margin-top: 1.6rem;
+  border-radius: 18px;
+  background: rgba(241,237,225,.035);
+  border: 1px solid rgba(241,237,225,.12);
+  overflow: hidden;
+}
+details.chapter-box summary {
+  cursor: pointer; padding: 1.15rem 1.4rem;
+  font-size: 1.05rem; font-weight: 600; color: #e8efe9;
+  list-style: none; display: flex; justify-content: space-between; align-items: center;
+}
+details.chapter-box summary::-webkit-details-marker { display: none; }
+details.chapter-box summary::after { content: "展开 / 收起"; font-size: .82rem; color: #93a99b; font-weight: 400; letter-spacing: .12em; }
+.chapter-grid {
+  padding: 0 1.4rem 1.4rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .85rem;
+}
+.chapter-item {
+  padding: .95rem 1rem; border-radius: 12px;
+  background: rgba(10,14,12,.55); border: 1px solid rgba(241,237,225,.08);
+}
+.chapter-num { font-size: .76rem; letter-spacing: .18em; color: #93a99b; }
+.chapter-item h4 { margin-top: .3rem; font-size: .98rem; color: #f5f2e9; }
+.chapter-en { margin-top: .2rem; font-size: .8rem; color: #8f9e94; }
+.chapter-item p { margin-top: .45rem; font-size: .85rem; line-height: 1.68; color: #b7c2ba; }
+
+.diff-wrap { margin-top: 1.4rem; overflow-x: auto; border-radius: 16px; border: 1px solid rgba(241,237,225,.12); }
+table.diff-table { width: 100%; border-collapse: collapse; min-width: 620px; background: rgba(241,237,225,.03); }
+table.diff-table th, table.diff-table td {
+  padding: 1rem 1.15rem; text-align: left; vertical-align: top;
+  border-bottom: 1px solid rgba(241,237,225,.09); font-size: .9rem; line-height: 1.75;
+}
+table.diff-table th { background: rgba(168,191,174,.12); color: #f5f2e9; font-weight: 600; }
+table.diff-table td { color: #c7d1ca; }
+
+footer {
+  border-top: 1px solid rgba(241,237,225,.1);
+  padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  font-size: .85rem; color: #7f8d84;
+}
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.1rem; }
+  .nav-links { gap: .9rem; font-size: .84rem; letter-spacing: .06em; }
+  header { padding: 6.5rem 5vw 1.8rem; }
+  main { padding-left: 5vw; padding-right: 5vw; }
+  .meta-grid, .chapter-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav>
+    <a href="index.html" class="brand">InnerSparx</a>
+    <div class="nav-links">
+      <a href="scales.html">心理测量</a>
+      <a href="knowledge.html">知识网络</a>
+      <a href="articles.html">专栏文章</a>
+      <a href="index.html">返回主页</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="eyebrow">DIAGNOSTIC MANUALS</div>
+    <h1>精神医学诊断标准与手册资源</h1>
+    <p class="intro">汇集 DSM-5 / DSM-5-TR 与 ICD-11 精神、行为和神经发育障碍官方出处、完整分类章目导读、开放许可电子手册与跨体系核心差异对照。</p>
+  </header>
+
+  <main>
+    <div class="notice-card">
+      <strong>版权与学术合规声明：</strong>本页面尊重国际与国内出版版权，不托管受商业版权限制的 DSM-5 完整扫描版 PDF。DSM-5 部分提供官方及中文权威译本出版信息、全 22 大类结构化索引以及 APA 官方免费开放评估工具；ICD-11 部分完整链接世界卫生组织（WHO）官方在线浏览器与遵循 <strong>CC BY-NC-SA 3.0 IGO</strong> 协议公开发布的 2024 版 CDDR 完整诊断需求手册，所有资源均清晰标注出处。
+    </div>
+
+    <!-- DSM-5 -->
+    <section class="manual-section" id="dsm5">
+      <div class="sec-head">
+        <h2>一、DSM-5 / DSM-5-TR（精神障碍诊断与统计手册第 5 版）</h2>
+        <span class="sec-badge">AMERICAN PSYCHIATRIC ASSOCIATION</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <h3>APA 官方出版与修订信息</h3>
+          <p>由美国精神医学学会（American Psychiatric Association, APA）编撰出版，2013 年发布第五版（DSM-5），2022 年发布文本修订版（DSM-5-TR），是全球精神医学科研与临床实践的核心分类参考之一。</p>
+          <a class="ext-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm" target="_blank" rel="noopener noreferrer">访问 APA DSM 官方页面</a>
+        </div>
+        <div class="meta-card">
+          <h3>中文权威译本出处</h3>
+          <p>书名：《精神障碍诊断与统计手册（第5版）》<br>主译：张道龙 等 · 出版：北京大学出版社（2015）<br>ISBN：978-7-301-25812-5（建议通过正规图书馆或官方出版渠道查阅完整条文）。</p>
+          <a class="ext-link" href="https://www.pup.cn/" target="_blank" rel="noopener noreferrer">北京大学出版社官网</a>
+        </div>
+        <div class="meta-card">
+          <h3>APA 官方免费开放评估量表</h3>
+          <p>APA 在官网向临床医师与科研人员免费开放部分第 3 部分评估工具，包括成人/儿童横断面症状量表（Level 1 / Level 2）、WHODAS 2.0 残疾评估及 DSM-5 人格问卷（PID-5）等。</p>
+          <a class="ext-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures" target="_blank" rel="noopener noreferrer">获取 APA 免费评估量表</a>
+        </div>
+      </div>
+
+      <details class="chapter-box" open>
+        <summary>DSM-5 第二部分：全部 22 大类诊断章目结构化导读索引</summary>
+        <div class="chapter-grid">
+          <div class="chapter-item"><div class="chapter-num">01</div><h4>神经发育障碍</h4><div class="chapter-en">Neurodevelopmental Disorders</div><p>涵盖智力发育障碍、交流障碍、孤独症谱系障碍（ASD）、注意缺陷/多动障碍（ADHD）、特定学习障碍及运动障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">02</div><h4>精神分裂症谱系及其他精神病性障碍</h4><div class="chapter-en">Schizophrenia Spectrum and Other Psychotic Disorders</div><p>妄想、幻觉、言语紊乱、紧张症与阴性症状谱系，含妄想障碍、短暂精神病性障碍、分裂情感性障碍等。</p></div>
+          <div class="chapter-item"><div class="chapter-num">03</div><h4>双相及相关障碍</h4><div class="chapter-en">Bipolar and Related Disorders</div><p>独立成章衔接精神病性障碍与抑郁障碍，含双相 I 型、双相 II 型、环性心境障碍等。</p></div>
+          <div class="chapter-item"><div class="chapter-num">04</div><h4>抑郁障碍</h4><div class="chapter-en">Depressive Disorders</div><p>含重性抑郁障碍（MDD）、持续性抑郁障碍（恶劣心境）、经前烦躁障碍与破坏性心境失调障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">05</div><h4>焦虑障碍</h4><div class="chapter-en">Anxiety Disorders</div><p>含分离焦虑障碍、特定恐惧症、社交焦虑障碍、惊恐障碍、场所恐惧症及广泛性焦虑障碍（GAD）。</p></div>
+          <div class="chapter-item"><div class="chapter-num">06</div><h4>强迫及相关障碍</h4><div class="chapter-en">Obsessive-Compulsive and Related Disorders</div><p>含强迫症（OCD）、躯体变形障碍、囤积障碍、拔毛癖与抓痕障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">07</div><h4>创伤及应激源相关障碍</h4><div class="chapter-en">Trauma- and Stressor-Related Disorders</div><p>从焦虑障碍独立分出，含创伤后应激障碍（PTSD）、急性应激障碍（ASD）、适应障碍与依恋障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">08</div><h4>解离障碍</h4><div class="chapter-en">Dissociative Disorders</div><p>含解离性身份障碍（DID）、解离性遗忘症、人格解体/现实解体障碍（DPDR）及其他特定解离障碍（OSDD）。</p></div>
+          <div class="chapter-item"><div class="chapter-num">09</div><h4>躯体症状及相关障碍</h4><div class="chapter-en">Somatic Symptom and Related Disorders</div><p>以不成比例的躯体关注与痛苦为核心，含躯体症状障碍、疾病焦虑障碍、转换障碍（功能性神经症状）。</p></div>
+          <div class="chapter-item"><div class="chapter-num">10</div><h4>喂食及进食障碍</h4><div class="chapter-en">Feeding and Eating Disorders</div><p>含神经性厌食症、神经性贪食症、暴食障碍、回避性/限制性摄食障碍等。</p></div>
+          <div class="chapter-item"><div class="chapter-num">11</div><h4>排泄障碍</h4><div class="chapter-en">Elimination Disorders</div><p>遗尿症与遗粪症的发育年龄界定及器质性排除标准。</p></div>
+          <div class="chapter-item"><div class="chapter-num">12</div><h4>睡眠—觉醒障碍</h4><div class="chapter-en">Sleep-Wake Disorders</div><p>含失眠障碍、嗜睡障碍、发作性睡病、呼吸相关睡眠障碍、昼夜节律障碍与异态睡眠。</p></div>
+          <div class="chapter-item"><div class="chapter-num">13</div><h4>性功能失调</h4><div class="chapter-en">Sexual Dysfunctions</div><p>涵盖性欲、性唤起、性高潮及性交疼痛障碍，强调持续病程与排除人际/物质因素。</p></div>
+          <div class="chapter-item"><div class="chapter-num">14</div><h4>性别不安</h4><div class="chapter-en">Gender Dysphoria</div><p>聚焦体验/表达的性别与出生指派性别不一致所伴随的临床显著痛苦。</p></div>
+          <div class="chapter-item"><div class="chapter-num">15</div><h4>破坏性、冲动控制及品行障碍</h4><div class="chapter-en">Disruptive, Impulse-Control, and Conduct Disorders</div><p>含对立违抗障碍、间歇性暴怒障碍、品行障碍、纵火癖与偷窃癖。</p></div>
+          <div class="chapter-item"><div class="chapter-num">16</div><h4>物质相关及成瘾障碍</h4><div class="chapter-en">Substance-Related and Addictive Disorders</div><p>统一 10 类物质使用与戒断障碍，并首次将赌博障碍纳入非物质成瘾分类。</p></div>
+          <div class="chapter-item"><div class="chapter-num">17</div><h4>神经认知障碍</h4><div class="chapter-en">Neurocognitive Disorders</div><p>含谵妄、重度与轻度神经认知障碍（阿尔茨海默病、血管性、路易体等亚型）。</p></div>
+          <div class="chapter-item"><div class="chapter-num">18</div><h4>人格障碍</h4><div class="chapter-en">Personality Disorders</div><p>A/B/C 三大类群 10 种经典人格障碍（第 3 部分另设维度化的替代人格障碍模型 AMPD）。</p></div>
+          <div class="chapter-item"><div class="chapter-num">19</div><h4>性欲倒错障碍</h4><div class="chapter-en">Paraphilic Disorders</div><p>严格区分“非典型性兴趣”与造成他人伤害或自身痛苦的“性欲倒错障碍”。</p></div>
+          <div class="chapter-item"><div class="chapter-num">20</div><h4>其他精神障碍</h4><div class="chapter-en">Other Mental Disorders</div><p>用于符合精神障碍通用标准但未完全满足上述任一特定类别的情况。</p></div>
+          <div class="chapter-item"><div class="chapter-num">21</div><h4>药物所致运动障碍及其他不良反应</h4><div class="chapter-en">Medication-Induced Movement Disorders</div><p>含抗精神病药所致帕金森综合征、迟发性运动障碍、静坐不能与神经阻滞剂恶性综合征等。</p></div>
+          <div class="chapter-item"><div class="chapter-num">22</div><h4>可能成为临床关注焦点的其他状况</h4><div class="chapter-en">Other Conditions That May Be a Focus of Clinical Attention</div><p>涵盖关系问题、虐待与忽视、职业与学业困境、住房与社会环境风险等心理社会情境代码。</p></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ICD-11 -->
+    <section class="manual-section" id="icd11">
+      <div class="sec-head">
+        <h2>二、ICD-11（第 06 章：精神、行为和神经发育障碍）</h2>
+        <span class="sec-badge">WORLD HEALTH ORGANIZATION · CC BY-NC-SA 3.0 IGO</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <h3>WHO ICD-11 官方在线浏览器（中文 / 英文）</h3>
+          <p>世界卫生组织官方维护的国际疾病分类第 11 次修订本实时编码浏览平台，可直接检索第 06 章（6A00–6E8Z）完整中英文条目与诊断层级。</p>
+          <a class="ext-link" href="https://icd.who.int/browse/2024-01/mms/zh" target="_blank" rel="noopener noreferrer">打开 ICD-11 官方中文浏览器</a>
+        </div>
+        <div class="meta-card">
+          <h3>WHO 2024 完整临床指南（CDDR 官方出版页）</h3>
+          <p>《Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders》（ISBN 978-92-4-007726-3）。由 WHO 于 2024 年 3 月正式发布，含全部临床描述与诊断要求。</p>
+          <a class="ext-link" href="https://www.who.int/publications/i/item/9789240077263" target="_blank" rel="noopener noreferrer">访问 WHO 官方出版页面</a>
+        </div>
+        <div class="meta-card">
+          <h3>WHO IRIS 完整版 PDF 官方下载（开放许可）</h3>
+          <p>授权协议：<strong>CC BY-NC-SA 3.0 IGO</strong>（署名—非商业性使用—相同方式共享）。可通过世界卫生组织机构知识库（IRIS）免费获取完整英文原版 PDF。</p>
+          <a class="ext-link" href="https://iris.who.int/handle/10665/375767" target="_blank" rel="noopener noreferrer">前往 WHO IRIS 下载完整 PDF</a>
+        </div>
+      </div>
+
+      <details class="chapter-box" open>
+        <summary>ICD-11 第 06 章核心诊断群组导读（6A00 – 6E8Z）</summary>
+        <div class="chapter-grid">
+          <div class="chapter-item"><div class="chapter-num">6A00 – 6A0Z</div><h4>神经发育障碍</h4><div class="chapter-en">Neurodevelopmental disorders</div><p>含智力发育障碍、发育性语言/学习/协调障碍（DCD）、孤独症谱系与多动障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6A20 – 6A2Z</div><h4>精神分裂症或其他原发性精神病性障碍</h4><div class="chapter-en">Schizophrenia or other primary psychotic disorders</div><p>取消旧版亚型，改用六维度症状标尺与病程修饰符评估。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6A40 – 6A4Z</div><h4>紧张症</h4><div class="chapter-en">Catatonia</div><p>首次作为独立大组列出，可独立诊断或附随于情绪、精神病性及躯体疾病。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6A60 – 6A8Z</div><h4>心境障碍</h4><div class="chapter-en">Mood disorders</div><p>分双相及相关障碍（含混合发作）与抑郁障碍（单次、复发、恶劣心境等）。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6B00 – 6B0Z</div><h4>焦虑或恐惧相关障碍</h4><div class="chapter-en">Anxiety or fear-related disorders</div><p>含广泛性焦虑、惊恐障碍、广场恐惧、特定恐惧与社交焦虑障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6B20 – 6B2Z</div><h4>强迫及相关障碍</h4><div class="chapter-en">Obsessive-compulsive or related disorders</div><p>含强迫症、躯体变形障碍、嗅觉牵连障碍、疑病症与以身体为中心的重复行为。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6B40 – 6B4Z</div><h4>特异性应激相关障碍</h4><div class="chapter-en">Disorders specifically associated with stress</div><p>正式确立复杂性创伤后应激障碍（C-PTSD，6B41）与延长哀伤障碍（6B42）独立编码。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6B60 – 6B6Z</div><h4>解离障碍</h4><div class="chapter-en">Dissociative disorders</div><p>含解离性神经症状障碍、解离性遗忘、恍惚/附体障碍、解离性身份障碍与部分性解离性身份障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6B80 – 6B8Z</div><h4>喂食或进食障碍</h4><div class="chapter-en">Feeding or eating disorders</div><p>取消低体重硬性闭经门槛，纳入暴食障碍与回避性/限制性摄食障碍。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6C20 – 6C2Z</div><h4>躯体痛苦或躯体体验障碍</h4><div class="chapter-en">Disorders of bodily distress or bodily experience</div><p>含躯体痛苦障碍（Bodily distress disorder）与躯体完整性烦躁。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6C40 – 6C5Z</div><h4>物质使用或成瘾行为所致障碍</h4><div class="chapter-en">Disorders due to substance use or addictive behaviours</div><p>除各类物质使用外，正式将游戏障碍（Gaming disorder，6C51）与赌博障碍纳入行为成瘾。</p></div>
+          <div class="chapter-item"><div class="chapter-num">6D10 – 6D11</div><h4>人格障碍及相关特质</h4><div class="chapter-en">Personality disorders and related traits</div><p>彻底废除 10 种孤立类别，改为按轻/中/重度定级并匹配五类突出特质（另设边缘模式标注）。</p></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- 差异对比 -->
+    <section class="manual-section" id="compare">
+      <div class="sec-head">
+        <h2>三、DSM-5 与 ICD-11 核心差异速查</h2>
+        <span class="sec-badge">CROSS-SYSTEM COMPARISON</span>
+      </div>
+      <div class="diff-wrap">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>核心议题</th>
+              <th>DSM-5 / DSM-5-TR</th>
+              <th>ICD-11（CDDR）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>复杂性创伤后应激障碍（C-PTSD）</strong></td>
+              <td>未单列独立诊断，相关表现通常并入 PTSD（如分离亚型）或共病边缘性人格障碍。</td>
+              <td>单列独立诊断编码（6B41），在 PTSD 核心症状之外明确纳入自我组织障碍（DSO：情绪调节困难、负性自我概念、人际关系障碍）。</td>
+            </tr>
+            <tr>
+              <td><strong>人格障碍分类范式</strong></td>
+              <td>正文保留 10 种类别诊断（A/B/C 群）；维度化替代模型（AMPD）列于第 3 部分供研究使用。</td>
+              <td>全面转向维度化架构：先评定功能受损严重度（轻/中/重），再标注 5 项特质领域及可选“边缘模式”限定符。</td>
+            </tr>
+            <tr>
+              <td><strong>解离障碍与部分性解离</strong></td>
+              <td>将 DID 与无显著遗忘的亚阈值表现归入 OSDD（其他特定解离障碍）。</td>
+              <td>单列“部分性解离性身份障碍”（6B65）与“恍惚/附体障碍”，且整合解离性神经症状（含功能性神经症状）。</td>
+            </tr>
+            <tr>
+              <td><strong>延长哀伤障碍时间标准</strong></td>
+              <td>DSM-5-TR 要求成人丧亲至少 12 个月后仍持续显著痛苦（儿童青少年 6 个月）。</td>
+              <td>要求丧亲至少 6 个月以上，且强调必须显著超出所属文化与社会情境的预期哀悼周期。</td>
+            </tr>
+            <tr>
+              <td><strong>游戏障碍（Gaming Disorder）</strong></td>
+              <td>在 DSM-5 第 3 部分作为“尚需进一步研究的状况”（网络游戏障碍）列出。</td>
+              <td>在“成瘾行为所致障碍”下作为正式临床诊断条目（6C51）确立。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 InnerSparx</span>
+    <span>诊断标准仅供科研学习与索引导航，临床诊断须由执业精神科医师或临床心理学专业人员完成</span>
+  </footer>
+</div>
+</body>
+</html>

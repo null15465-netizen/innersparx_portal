@@ -18,7 +18,25 @@
 4. 不修改 `CNAME` 文件；不删除 `img/` 目录下的图片。
 5. resources.html 是白底极简链接页，增删链接直接编辑其中列表即可，不引入前端框架。
 
+6. 所有公开页面严禁出现个人真实姓名、学校、城市、个人病史、用药记录、日记等隐私信息；`target="_blank"` 外链必须包含 `rel="noopener noreferrer"`。
+
 ## 提醒
 
-- 公众号文章链接指向 mp.weixin.qq.com，保持原样。
-- 量表卡片链接指向 Streamlit 云端应用，带 `?scale=` 参数直达对应量表。
+- 专栏文章已完全独立于公众号排版与域名：不再保留指向 `mp.weixin.qq.com` 的跳转链接，所有文章均以深墨绿黑 + 米白 + 华文中宋风格存于 `articles/<slug>.html`，配图存于 `img/articles/<slug>/`。
+- 量表卡片链接指向 Streamlit 云端应用，带 `?scale=` 参数直达对应量表（`pss` 问卷已下线）。
+
+## 公众号文章同步规范
+
+当用户提供微信公众号文章链接（`https://mp.weixin.qq.com/s/...`）要求同步到个站时，执行：
+
+```bash
+python scripts/sync_wechat_article.py --url "<文章链接>"
+```
+
+脚本会自动：
+1. 抓取文章标题、发布日期、摘要与正文，剔除 emoji 与微信冗余内联样式；
+2. 将正文图片下载到 `img/articles/<slug>/` 并改写为本地相对路径（防盗链与防失效）；
+3. 按深墨绿黑 + 米白 + 华文中宋书香风格生成独立站内阅读页 `articles/<slug>.html`；
+4. 更新 `articles/articles.json`、`articles.html` 归档页与 `index.html` 的 `#brumalspark` 卡片区。
+
+同步完成并检查无误后，按上方固定 Git 提交流程推送到 `main` 上线。
