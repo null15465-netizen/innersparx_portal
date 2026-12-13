@@ -1,0 +1,185 @@
+{
+  "key": "FOCI-B",
+  "name": "重复思维与行为严重度量表 (FOCI Part B)",
+  "category": "强迫相关",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "下面的 5 道问题改编自佛罗里达强迫问卷严重度量表（FOCI Part B），用于评估在过去 7 天内，不必要的重复想法、冲动、图像或强迫行为对你的时间占用、痛苦程度、控制难度及生活干扰。",
+  "official_url": "https://pubmed.ncbi.nlm.nih.gov/17638513/",
+  "source_note": "Storch, E. A., et al. (2007). Florida Obsessive-Compulsive Inventory (FOCI); APA DSM-5-TR Level 2—Repetitive Thoughts and Behaviors—Adult。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/a451f9f0-40b7-4262-8ef2-e7be2ea004f2/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2RepetitiveThoughtsAndBehaviorsAdult?language=en",
+  "vertical_options": true,
+  "questions": [
+    {
+      "text": "通常情况下，每天这些想法或行为占多少时间？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "轻度 （每天不到1小时）",
+          "score": 1
+        },
+        {
+          "label": "中度 （每天1到3小时）",
+          "score": 2
+        },
+        {
+          "label": "重度 （每天3到8小时）",
+          "score": 3
+        },
+        {
+          "label": "极重 （每天8小时以上）",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "这些想法或行为带给你多大的痛苦？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "轻度 （轻微痛苦）",
+          "score": 1
+        },
+        {
+          "label": "中度 （感到痛苦，但仍然可控）",
+          "score": 2
+        },
+        {
+          "label": "重度 （非常痛苦）",
+          "score": 3
+        },
+        {
+          "label": "极重 （极度痛苦）",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "控制这些想法和行为对你来说有多困难？",
+      "options": [
+        {
+          "label": "无 （完全可控）",
+          "score": 0
+        },
+        {
+          "label": "轻度 （通常能够控制这些思维或行为）",
+          "score": 1
+        },
+        {
+          "label": "中度 （有时候能够控制这些思维或行为）",
+          "score": 2
+        },
+        {
+          "label": "重度 （很少能控制这些思维或行为）",
+          "score": 3
+        },
+        {
+          "label": "极重 （无法控制这些思维或行为）",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "这些想法和行为多大程度上使得/导致/引起你回避做一些事，去一些场所或与某些人在一起？",
+      "options": [
+        {
+          "label": "无 （没有回避）",
+          "score": 0
+        },
+        {
+          "label": "轻度 （偶尔回避）",
+          "score": 1
+        },
+        {
+          "label": "中度 （经常回避做这些事情）",
+          "score": 2
+        },
+        {
+          "label": "重度 （频繁而密集地回避）",
+          "score": 3
+        },
+        {
+          "label": "极重（几乎完全回避；宅在家里）",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "这些想法和行为在多大程度上干扰了你的学习、工作、社交或家庭生活？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "轻度 （轻度干扰）",
+          "score": 1
+        },
+        {
+          "label": "中度 （一定程度地干扰，但仍然可控）",
+          "score": 2
+        },
+        {
+          "label": "重度 （重大干扰）",
+          "score": 3
+        },
+        {
+          "label": "极重 （几乎完全干扰；丧失能力）",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_average_severity",
+    "max_score": 20,
+    "clinical_cutoff": 8,
+    "clinical_cutoff_note": "依据 APA DSM-5-TR 计分手册，总分 >= 8 分提示需考虑针对强迫症（OCD）开展更详细的临床评估。",
+    "average_cutoffs": [
+      {
+        "max": 0.49,
+        "severity": "无明显重复思维与行为症状（0 级）",
+        "level": "normal",
+        "description": "平均分处于 0 级（无）区间，提示过去 7 天内未表现出明显重复思维与行为症状。"
+      },
+      {
+        "max": 1.49,
+        "severity": "轻度重复思维与行为症状（1 级）",
+        "level": "mild",
+        "description": "平均分处于 1 级（轻度）区间，提示过去 7 天内存在轻度重复思维与行为相关困扰，建议持续自我观察。"
+      },
+      {
+        "max": 2.49,
+        "severity": "中度重复思维与行为症状（2 级）",
+        "level": "moderate",
+        "description": "平均分处于 2 级（中度）区间，提示过去 7 天内重复思维与行为症状已造成一定程度困扰，建议结合临床访谈进一步评估。"
+      },
+      {
+        "max": 3.49,
+        "severity": "重度重复思维与行为症状（3 级）",
+        "level": "severe",
+        "description": "平均分处于 3 级（重度）区间，提示过去 7 天内重复思维与行为症状较为显著，建议及时寻求精神科或临床心理专业支持。"
+      },
+      {
+        "max": 4.0,
+        "severity": "极重度重复思维与行为症状（4 级）",
+        "level": "severe",
+        "description": "平均分处于 4 级（极重度）区间，提示过去 7 天内重复思维与行为症状高度严重且持续，强烈建议尽快接受专业临床评估与干预。"
+      }
+    ],
+    "note": "总分范围 0–20 分（总分 >= 8 分为强迫进一步评估阈值），同时输出 0–4 五级平均总分（总分 / 5）。"
+  }
+}

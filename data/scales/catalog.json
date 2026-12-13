@@ -1,16 +1,52 @@
 {
   "categories": [
     "全部量表",
+    "综合与跨诊断筛查",
     "抑郁与情绪",
-    "焦虑与社交",
-    "强迫与创伤",
+    "焦虑、惊恐与恐惧",
+    "社交焦虑",
+    "强迫相关",
+    "创伤、应激与解离",
     "双相谱系",
     "睡眠与躯体",
+    "物质使用",
     "人格与职业倾向",
-    "情绪智力",
-    "综合与精神病性"
+    "情绪智力"
   ],
   "scales": [
+    {
+      "key": "DSM5-L1-Adult",
+      "name": "DSM-5-TR 一级跨诊断症状自评量表 (成人版)",
+      "category": "综合与跨诊断筛查",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/e0b4b299-95b3-407b-b8c2-caa871ca218d/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level1MeasureAdult?language=en",
+      "data_file": "data/scales/dsm5_l1_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "American Psychiatric Association (2013/2022). DSM-5-TR Self-Rated Level 1 Cross-Cutting Symptom Measure—Adult（23 题，13 领域）。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "SCL-90",
+      "name": "症状自评量表 (SCL-90)",
+      "category": "综合与跨诊断筛查",
+      "mode": "self",
+      "data_file": "data/scales/scl90.json",
+      "module": "logic.scales.scl90",
+      "questions_per_page": 10,
+      "official_url": "https://www.pearsonassessments.com/store/usassessments/en/Store/Professional-Assessments/Personality-%26-Biopsychosocial/Symptom-Checklist-90-Revised/p/100000645.html",
+      "source_note": "出处：Derogatis L R (1975/1977) SCL-90 症状自评量表；常模参考金华等（1986）中国正常人 SCL-90 评定结果（N=1388）。"
+    },
+    {
+      "key": "BPRS",
+      "name": "简明精神病评定量表 (BPRS)",
+      "category": "综合与跨诊断筛查",
+      "mode": "clinician",
+      "data_file": "data/scales/bprs.json",
+      "questions_per_page": 6,
+      "official_url": "https://journals.sagepub.com/doi/10.2466/pr0.1962.10.3.799",
+      "source_note": "出处：Overall J E, Gorham D R (1962). The Brief Psychiatric Rating Scale. Psychological Reports, 10(3): 799-812.（他评量表）"
+    },
     {
       "key": "PHQ-9",
       "name": "患者健康问卷抑郁量表 (PHQ-9)",
@@ -20,7 +56,10 @@
       "module": "logic.scales.phq9",
       "questions_per_page": 5,
       "official_url": "https://www.phqscreeners.com/",
-      "source_note": "出处：Kroenke K, Spitzer R L, Williams J B W (2001). The PHQ-9: validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9): 606-613. 基于 DSM-IV 抑郁发作诊断标准编制。"
+      "source_note": "出处：Kroenke K, Spitzer R L, Williams J B W (2001). The PHQ-9: validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9): 606-613. 基于 DSM-IV 抑郁发作诊断标准编制。",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/a3986be5-94af-42e7-afce-19234c2f4998/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForDepressionAdult?language=en"
     },
     {
       "key": "SDS",
@@ -44,9 +83,33 @@
       "source_note": "出处：Hamilton M (1960). A rating scale for depression. Journal of Neurology, Neurosurgery & Psychiatry, 23(1): 56-62.（他评量表）"
     },
     {
+      "key": "PROMIS-Dep-8a",
+      "name": "PROMIS 情绪痛苦—抑郁简表 (8 题成人版)",
+      "category": "抑郁与情绪",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/4326c940-f414-4f2c-acec-bd8299a3cf14/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2DepressionAdult?language=en",
+      "data_file": "data/scales/promis_dep_8a.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Depression—Adult (Short Form 8b)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "PROMIS-Ang-5a",
+      "name": "PROMIS 情绪痛苦—愤怒简表 (5 题成人版)",
+      "category": "抑郁与情绪",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/a56cc2a0-3818-4975-bbcb-4a047e1ffbea/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2AngerAdult?language=en",
+      "data_file": "data/scales/promis_ang_5a.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Anger—Adult (Short Form 5a)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
       "key": "GAD-7",
       "name": "广泛性焦虑障碍量表 (GAD-7)",
-      "category": "焦虑与社交",
+      "category": "焦虑、惊恐与恐惧",
       "mode": "self",
       "data_file": "data/scales/gad7.json",
       "module": "logic.scales.gad7",
@@ -57,7 +120,7 @@
     {
       "key": "SAS",
       "name": "焦虑自评量表 (SAS)",
-      "category": "焦虑与社交",
+      "category": "焦虑、惊恐与恐惧",
       "mode": "self",
       "data_file": "data/scales/sas.json",
       "module": "logic.scales.sas",
@@ -68,7 +131,7 @@
     {
       "key": "HAMA",
       "name": "汉密尔顿焦虑量表 (HAMA)",
-      "category": "焦虑与社交",
+      "category": "焦虑、惊恐与恐惧",
       "mode": "clinician",
       "data_file": "data/scales/hama.json",
       "questions_per_page": 7,
@@ -76,9 +139,81 @@
       "source_note": "出处：Hamilton M (1959). The assessment of anxiety states by rating. British Journal of Medical Psychology, 32(1): 50-55.（他评量表）"
     },
     {
+      "key": "PROMIS-Anx-7a",
+      "name": "PROMIS 情绪痛苦—焦虑简表 (7 题成人版)",
+      "category": "焦虑、惊恐与恐惧",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/f284f967-ed9e-4754-99fc-b32765b1c4a0/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2AnxietyAdult?language=en",
+      "data_file": "data/scales/promis_anx_7a.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Anxiety—Adult (Short Form 7a)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "DSM5-GAD-Adult",
+      "name": "广泛性焦虑障碍严重程度量表 (DSM-5 10 题版)",
+      "category": "焦虑、惊恐与恐惧",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/b1a256c4-1304-4610-8aca-0cc70b46ff53/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForGeneralizedAnxietyDisorderAdult?language=en",
+      "data_file": "data/scales/dsm5_gad_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Generalized Anxiety Disorder—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "DSM5-PD-Adult",
+      "name": "惊恐障碍严重程度量表 (DSM-5 成人版)",
+      "category": "焦虑、惊恐与恐惧",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/6ab8ea4f-e810-4c0c-b41c-16838293506d/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForPanicDisorderAdult?language=en",
+      "data_file": "data/scales/dsm5_pd_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Panic Disorder—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "DSM5-AG-Adult",
+      "name": "场所恐惧症严重程度量表 (DSM-5 成人版)",
+      "category": "焦虑、惊恐与恐惧",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/3345c156-1aac-4e29-ac61-1c6541cb39be/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForAgoraphobiaAdult?language=en",
+      "data_file": "data/scales/dsm5_ag_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Agoraphobia—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "DSM5-SP-Adult",
+      "name": "特定恐惧症严重程度量表 (DSM-5 成人版)",
+      "category": "焦虑、惊恐与恐惧",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/b281daed-b8a9-4d45-8d6f-6315ce8f784b/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForSpecificPhobiaAdult?language=en",
+      "data_file": "data/scales/dsm5_sp_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Specific Phobia—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "DSM5-SAD-Adult",
+      "name": "分离焦虑障碍严重程度量表 (DSM-5 成人版)",
+      "category": "焦虑、惊恐与恐惧",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/538a62c3-2e1e-4bc3-bafd-7a02efad4937/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForSeparationAnxietyDisorderAdult?language=en",
+      "data_file": "data/scales/dsm5_sad_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Separation Anxiety Disorder—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
       "key": "SAD",
       "name": "社交回避及苦恼量表 (SAD)",
-      "category": "焦虑与社交",
+      "category": "社交焦虑",
       "mode": "self",
       "data_file": "data/scales/sad.json",
       "questions_per_page": 7,
@@ -88,7 +223,7 @@
     {
       "key": "SIAS",
       "name": "社交互动焦虑量表 (SIAS)",
-      "category": "焦虑与社交",
+      "category": "社交焦虑",
       "mode": "self",
       "data_file": "data/scales/sias.json",
       "questions_per_page": 5,
@@ -98,7 +233,7 @@
     {
       "key": "SPS",
       "name": "社交恐惧量表 (SPS)",
-      "category": "焦虑与社交",
+      "category": "社交焦虑",
       "mode": "self",
       "data_file": "data/scales/sps.json",
       "questions_per_page": 5,
@@ -106,9 +241,21 @@
       "source_note": "出处：Mattick R P, Clarke J C (1998). Development and validation of measures of social phobia scrutiny fear and social interaction anxiety. Behaviour Research and Therapy, 36(4): 455-470."
     },
     {
+      "key": "DSM5-SocAD-Adult",
+      "name": "社交焦虑障碍严重程度量表 (DSM-5 成人版)",
+      "category": "社交焦虑",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/69c11866-906c-4262-bfe3-753ac4ad2780/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForSocialAnxietyDisorderAdult?language=en",
+      "data_file": "data/scales/dsm5_socad_adult.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Social Anxiety Disorder (Social Phobia)—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
       "key": "Y-BOCS",
       "name": "耶鲁—布朗强迫量表 (Y-BOCS)",
-      "category": "强迫与创伤",
+      "category": "强迫相关",
       "mode": "clinician",
       "data_file": "data/scales/ybocs.json",
       "questions_per_page": 5,
@@ -118,7 +265,7 @@
     {
       "key": "OCI-R",
       "name": "强迫症状问卷修订版 (OCI-R)",
-      "category": "强迫与创伤",
+      "category": "强迫相关",
       "mode": "self",
       "data_file": "data/scales/ocir.json",
       "questions_per_page": 6,
@@ -128,7 +275,7 @@
     {
       "key": "OBQ-44",
       "name": "强迫信念问卷 44 项版 (OBQ-44)",
-      "category": "强迫与创伤",
+      "category": "强迫相关",
       "mode": "self",
       "data_file": "data/scales/obq44.json",
       "questions_per_page": 11,
@@ -136,14 +283,62 @@
       "source_note": "出处：OCCWG (2005). Psychometric validation of the obsessive belief questionnaire. Behaviour Research and Therapy, 43(11): 1527-1542."
     },
     {
+      "key": "FOCI-B",
+      "name": "重复思维与行为严重度量表 (FOCI Part B)",
+      "category": "强迫相关",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/a451f9f0-40b7-4262-8ef2-e7be2ea004f2/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2RepetitiveThoughtsAndBehaviorsAdult?language=en",
+      "data_file": "data/scales/foci_b.json",
+      "official_url": "https://pubmed.ncbi.nlm.nih.gov/17638513/",
+      "source_note": "Storch, E. A., et al. (2007). Florida Obsessive-Compulsive Inventory (FOCI); APA DSM-5-TR Level 2—Repetitive Thoughts and Behaviors—Adult。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
       "key": "PCL-5",
       "name": "DSM-5 创伤后应激障碍检查表 (PCL-5)",
-      "category": "强迫与创伤",
+      "category": "创伤、应激与解离",
       "mode": "self",
       "data_file": "data/scales/pcl5.json",
       "questions_per_page": 5,
       "official_url": "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp",
       "source_note": "出处：Weathers F W, et al. (2013). The PTSD Checklist for DSM-5 (PCL-5). National Center for PTSD（美国国家 PTSD 中心公有领域量表）。"
+    },
+    {
+      "key": "NSESSS-PTSD",
+      "name": "创伤后应激症状严重程度量表 (NSESSS-PTSD)",
+      "category": "创伤、应激与解离",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/1af5dc37-6370-4e72-94d8-e0224d8495f8/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityOfPosttraumaticStressSymptomsAdult?language=en",
+      "data_file": "data/scales/nsesss_ptsd.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Kilpatrick, D. G., Resnick, H. S., & Friedman, M. J. (2013). National Stressful Events Survey PTSD Short Scale (NSESSS)—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "NSESSS-ASD",
+      "name": "急性应激症状严重程度量表 (NSESSS-ASD)",
+      "category": "创伤、应激与解离",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/364c20fa-25a5-43cb-b6ad-a4b230ef5b70/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityOfAcuteStressSymptomsAdult?language=en",
+      "data_file": "data/scales/nsesss_asd.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Kilpatrick, D. G., Resnick, H. S., & Friedman, M. J. (2013). National Stressful Events Survey Acute Stress Disorder Short Scale (NSESSS)—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "DES-B",
+      "name": "简明解离体验量表 (DES-B 修订版)",
+      "category": "创伤、应激与解离",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/40a74f7f-d18c-4088-8464-653073c74452/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityOfDissociativeSymptomsAdult?language=en",
+      "data_file": "data/scales/des_b.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Dalenberg, C., & Carlson, E. (2010). Brief Dissociative Experiences Scale (DES-B)—Modified for DSM-5 (U.S. federal public-domain basis; APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
     },
     {
       "key": "YMRS",
@@ -187,6 +382,18 @@
       "source_note": "出处：Ghaemi S N, Miller C J, Berv D A, et al. (2005). The Bipolar Spectrum Diagnostic Scale. Journal of Affective Disorders, 84(2-3): 273-277."
     },
     {
+      "key": "ASRM",
+      "name": "Altman 自评躁狂量表 (ASRM)",
+      "category": "双相谱系",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/c1783d55-268a-47b2-9932-a549b21c8d64/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2ManiaAdult?language=en",
+      "data_file": "data/scales/asrm.json",
+      "official_url": "https://pubmed.ncbi.nlm.nih.gov/9359982/",
+      "source_note": "Altman, E. G., Hedeker, D., Peterson, J. L., & Davis, J. M. (1997). The Altman Self-Rating Mania Scale. Biological Psychiatry, 42(10), 948–955. 收入 APA DSM-5-TR Level 2—Mania—Adult。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
       "key": "AIS",
       "name": "阿森斯失眠量表 (AIS)",
       "category": "睡眠与躯体",
@@ -208,6 +415,18 @@
       "source_note": "出处：Buysse D J, Reynolds C F, Monk T H, et al. (1989). The Pittsburgh Sleep Quality Index. Psychiatry Research, 28(2): 193-213."
     },
     {
+      "key": "PROMIS-Sleep-8b",
+      "name": "PROMIS 睡眠障碍简表 (8 题成人版)",
+      "category": "睡眠与躯体",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/c606b335-f087-4358-9c8d-f233313d9d04/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2SleepDisturbanceAdult?language=en",
+      "data_file": "data/scales/promis_sleep_8b.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Sleep Disturbance—Adult (Short Form 8b)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
       "key": "SSS",
       "name": "躯体化症状自评量表 (SSS)",
       "category": "睡眠与躯体",
@@ -218,25 +437,52 @@
       "source_note": "出处：庄琦, 毛家亮, 李春波 等（2010）. 躯体化症状自评量表的初步编制及信度和效度研究. 中华行为医学与脑科学杂志, 19(9): 847-849; Jiang M, Zhang W, Su X, et al. (2019). Identifying and measuring the severity of somatic symptom disorder using the Self-reported Somatic Symptom Scale-China (SSS-CN). BMJ Open, 9: e024290."
     },
     {
-      "key": "SCL-90",
-      "name": "症状自评量表 (SCL-90)",
-      "category": "综合与精神病性",
+      "key": "PHQ-15",
+      "name": "患者健康问卷躯体症状量表 (PHQ-15)",
+      "category": "睡眠与躯体",
       "mode": "self",
-      "data_file": "data/scales/scl90.json",
-      "module": "logic.scales.scl90",
-      "questions_per_page": 10,
-      "official_url": "https://www.pearsonassessments.com/store/usassessments/en/Store/Professional-Assessments/Personality-%26-Biopsychosocial/Symptom-Checklist-90-Revised/p/100000645.html",
-      "source_note": "出处：Derogatis L R (1975/1977) SCL-90 症状自评量表；常模参考金华等（1986）中国正常人 SCL-90 评定结果（N=1388）。"
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/843c7fa5-9a40-4795-a25e-70208903d88c/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2SomaticSymptomAdult?language=en",
+      "data_file": "data/scales/phq15.json",
+      "official_url": "https://pubmed.ncbi.nlm.nih.gov/11914441/",
+      "source_note": "Kroenke, K., Spitzer, R. L., & Williams, J. B. (2002). The PHQ-15: Validity of a new measure for evaluating the severity of somatic symptoms. Psychosomatic Medicine, 64(2), 258–266. 收入 APA DSM-5-TR Level 2—Somatic Symptom—Adult。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
     },
     {
-      "key": "BPRS",
-      "name": "简明精神病评定量表 (BPRS)",
-      "category": "综合与精神病性",
-      "mode": "clinician",
-      "data_file": "data/scales/bprs.json",
-      "questions_per_page": 6,
-      "official_url": "https://journals.sagepub.com/doi/10.2466/pr0.1962.10.3.799",
-      "source_note": "出处：Overall J E, Gorham D R (1962). The Brief Psychiatric Rating Scale. Psychological Reports, 10(3): 799-812.（他评量表）"
+      "key": "NIDA-ASSIST",
+      "name": "物质与处方药非医疗使用筛查量表 (NIDA-Modified ASSIST)",
+      "category": "物质使用",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/cf5e60dd-6452-4b1b-a42f-40a7d46b410b/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2SubstanceUseAdult?language=en",
+      "data_file": "data/scales/nida_assist.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "National Institute on Drug Abuse (NIDA); APA DSM-5-TR Level 2—Substance Use—Adult (Adapted from NIDA-Modified ASSIST)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "PID-5-BF",
+      "name": "DSM-5 人格特质量表简版 (PID-5-BF, 25 题)",
+      "category": "人格与职业倾向",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/f65c4386-b2bc-44a5-9ace-d6fea2211506/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-ThePersonalityInventoryForDSM5BriefFormAdult?language=en",
+      "data_file": "data/scales/pid5_bf.json",
+      "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "source_note": "Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2013). The Personality Inventory for DSM-5—Brief Form (PID-5-BF)—Adult (APA DSM-5-TR); 中文版信效度参见 Zhang et al. (2021, BMC Psychiatry) 与胡婵婵等 (2020)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
+    },
+    {
+      "key": "PID-5-Full",
+      "name": "DSM-5 人格特质量表完整版 (PID-5, 220 题)",
+      "category": "人格与职业倾向",
+      "mode": "self",
+      "dsm5tr": true,
+      "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+      "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/594673a6-1b9b-4298-8b52-c4c652c4a4e2/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-ThePersonalityInventoryForDSM5FullVersionAdult?language=en",
+      "data_file": "data/scales/pid5_full.json",
+      "official_url": "https://pubmed.ncbi.nlm.nih.gov/22153087/",
+      "source_note": "Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2012). Initial construction of a maladaptive personality trait model and inventory for DSM-5. Psychological Medicine, 42(9), 1879–1890 (APA DSM-5-TR)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
     },
     {
       "key": "Big-Five",

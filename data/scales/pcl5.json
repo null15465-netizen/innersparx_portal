@@ -1,7 +1,7 @@
 {
   "key": "PCL-5",
   "name": "DSM-5 创伤后应激障碍检查表 (PCL-5)",
-  "category": "强迫与创伤",
+  "category": "创伤、应激与解离",
   "mode": "self",
   "scoring_type": "subscales",
   "questions_per_page": 5,

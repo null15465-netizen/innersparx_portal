@@ -2,6 +2,12 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
+## [2026-12-13] 收录 20 项 DSM-5-TR 授权中文成人自评量表与全站 46 项统一重分类
+- **归档全部 68 份 APA DSM-5-TR 官方 PDF**：从 APA 官方评估页面完整下载 7 大类 68 份 PDF 至 `docs/dsm5tr-measures/` 并生成元数据索引 `manifest.json` 与 `README.md`。
+- **录入 20 项成人自评量表（严格采用 APA 官方授权中文成品译本）**：采用北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」APA 官方授权中文译本，零自译录入 20 项去重成人自评量表（`DSM5-L1-Adult`、`PROMIS-Dep-8a`、`PROMIS-Ang-5a`、`ASRM`、`PROMIS-Anx-7a`、`PHQ-15`、`PROMIS-Sleep-8b`、`FOCI-B`、`NIDA-ASSIST`、6 项成人焦虑/恐惧障碍严重度量表、`NSESSS-PTSD`、`NSESSS-ASD`、`DES-B`、`PID-5-BF`、`PID-5-Full` 220 题）；`WHODAS 2.0` 因 WHO 明确限制电子化且无公开免费官方简体中文完整文本，按原版 PDF 留存于 `docs/dsm5tr-measures/04-disability-whodas/`。
+- **扩展 5 类专用前端计分引擎**：在 `js/scale-scorers.js` 新增 DSM-5 Level 1 13 领域最高分与二级跳转指引、PROMIS 4 套官方 T 分查表、DSM-5 0–4 五级均分严重度、NIDA-ASSIST 10 类物质逐项独立筛查以及 PID-5 完整版 16 反向题 + 25 特质面 + APA 三元组 5 维度计分。
+- **46 项量表统一重分类与 DSM-5-TR 标签/源地址**：打破 DSM 独立分区，将全部 46 项量表重整为 11 个临床与人格维度分类；为全部 21 项来自 DSM-5-TR 官网的量表（含既有 `PHQ-9`）统一添加「DSM-5-TR 收录」徽标、`scales.html` 一键筛选按钮，以及 `scale.html` 顶部与报告页脚的 APA 官方源地址与原版 PDF 链接。
+
 ## [2026-12-13] 26 项心理量表原生迁入主站与数据库安全加固
 - **彻底告别 Streamlit 休眠与跨站跳转**：在主站新增原生测评页 `scale.html`、题库目录 `data/scales/`（`catalog.json` + 26 份量表 JSON）、零依赖 ES Module 计分引擎 `js/scale-scorers.js` 与只写数据库客户端 `js/scale-db.js`；将 `index.html` 与 `scales.html` 全部 26 项入口切换为站内直达 `scale.html?scale=<KEY>`。
 - **核心作答体验升级**：全部量表采用单页展开配吸顶实时进度条；点击「提交问卷」存在漏答时自动平滑滚动至第一道未答题并脉冲高亮，同时提供「定位下一道未答题」快捷按钮；被试编号改为选填，留空自动记为「匿名」。

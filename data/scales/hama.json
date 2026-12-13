@@ -1,7 +1,7 @@
 {
   "key": "HAMA",
   "name": "汉密尔顿焦虑量表 (HAMA)",
-  "category": "焦虑与社交",
+  "category": "焦虑、惊恐与恐惧",
   "mode": "clinician",
   "scoring_type": "subscales",
   "questions_per_page": 7,

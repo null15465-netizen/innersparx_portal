@@ -106,8 +106,34 @@ main {
   font-weight: 600;
   line-height: 1.32;
   color: #f5f2e9;
-  margin-bottom: 1.4rem;
+  margin-bottom: .75rem;
 }
+.dsm-meta-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .7rem;
+  margin-bottom: 1.25rem;
+  font-size: .86rem;
+}
+.dsm-meta-bar.visible { display: flex; }
+.dsm-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: .24rem .78rem;
+  border-radius: 999px;
+  background: rgba(201,168,106,.16);
+  border: 1px solid rgba(201,168,106,.45);
+  color: #e8cfa0;
+  letter-spacing: .06em;
+  font-weight: 600;
+}
+.dsm-src-link {
+  color: #a8bfae;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dsm-src-link:hover { color: #f1ede1; }
 
 .clinician-banner {
   background: rgba(224, 184, 107, 0.12);
@@ -658,6 +684,10 @@ footer {
 
     <section id="quizView" style="display: none;">
       <h1 id="scaleTitle" class="main-title"></h1>
+      <div id="dsmMetaBar" class="dsm-meta-bar">
+        <span class="dsm-tag-pill">DSM-5-TR 收录</span>
+        <a id="dsmSourceLink" class="dsm-src-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures" target="_blank" rel="noopener noreferrer">查看 APA DSM-5-TR 官方源地址</a>
+      </div>
       <div id="clinicianBanner" class="clinician-banner" style="display: none;">
         <strong>他评 / 临床访谈模式：</strong>本量表需由具备临床资质的精神科医师或受训心理评估人员结合半结构化访谈与观察进行评定；当前结果仅供科研与学习参考，不替代临床诊断。
       </div>
@@ -748,6 +778,8 @@ const loadingState = document.getElementById("loadingState");
 const quizView = document.getElementById("quizView");
 const reportView = document.getElementById("reportView");
 const scaleTitle = document.getElementById("scaleTitle");
+const dsmMetaBar = document.getElementById("dsmMetaBar");
+const dsmSourceLink = document.getElementById("dsmSourceLink");
 const clinicianBanner = document.getElementById("clinicianBanner");
 const metaDesc = document.getElementById("metaDesc");
 const scaleDesc = document.getElementById("scaleDesc");
@@ -972,6 +1004,9 @@ async function loadScale(scaleKey, pushHistory = false) {
     cfg.category = entry.category || cfg.category || "";
     cfg.mode = entry.mode || cfg.mode || "self";
     cfg.name = entry.name || cfg.name || entry.key;
+    cfg.dsm5tr = Boolean(entry.dsm5tr || cfg.dsm5tr);
+    cfg.dsm5tr_source_url = entry.dsm5tr_source_url || cfg.dsm5tr_source_url || "";
+    cfg.dsm5tr_pdf_url = entry.dsm5tr_pdf_url || cfg.dsm5tr_pdf_url || "";
 
     currentScaleConfig = cfg;
     answers = new Array(cfg.questions.length).fill(null);
@@ -986,6 +1021,12 @@ async function loadScale(scaleKey, pushHistory = false) {
       });
     }
     scaleTitle.textContent = cfg.name;
+    if (cfg.dsm5tr && cfg.dsm5tr_source_url) {
+      dsmSourceLink.href = cfg.dsm5tr_source_url;
+      dsmMetaBar.classList.add("visible");
+    } else {
+      dsmMetaBar.classList.remove("visible");
+    }
     clinicianBanner.style.display = cfg.mode === "clinician" ? "block" : "none";
     const dur = cfg.duration || (entry.key === "SCL-90" ? "10-15" : "2-5");
     metaDesc.textContent = `本量表共 ${cfg.questions.length} 道题，单页展示，预计耗时 ${dur} 分钟。`;

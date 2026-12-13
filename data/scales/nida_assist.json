@@ -1,0 +1,72 @@
+{
+  "key": "NIDA-ASSIST",
+  "name": "物质与处方药非医疗使用筛查量表 (NIDA-Modified ASSIST)",
+  "category": "物质使用",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "在过去的两周内，你有多经常在没有医生处方的情况下私自使用以下药物（或使用多于处方要求的剂量或更长的时间），或使用以下非医疗物质？请如实选择每项的频率。注：吸入剂/溶剂中的「强力胶」指挥发性滥用物质，非日常普通文具胶。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "National Institute on Drug Abuse (NIDA); APA DSM-5-TR Level 2—Substance Use—Adult (Adapted from NIDA-Modified ASSIST)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/cf5e60dd-6452-4b1b-a42f-40a7d46b410b/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2SubstanceUseAdult?language=en",
+  "options": [
+    {
+      "label": "完全没有",
+      "score": 0
+    },
+    {
+      "label": "一两天",
+      "score": 1
+    },
+    {
+      "label": "几天",
+      "score": 2
+    },
+    {
+      "label": "超过一周",
+      "score": 3
+    },
+    {
+      "label": "几乎每天",
+      "score": 4
+    }
+  ],
+  "questions": [
+    {
+      "text": "止痛药（如维柯丁）"
+    },
+    {
+      "text": "兴奋剂（如利他林、阿德拉）"
+    },
+    {
+      "text": "镇静剂（如安眠药、安定）"
+    },
+    {
+      "text": "大麻"
+    },
+    {
+      "text": "可卡因或强效纯可卡因"
+    },
+    {
+      "text": "俱乐部毒品（如摇头丸）"
+    },
+    {
+      "text": "致幻剂（如LSD）"
+    },
+    {
+      "text": "海洛因"
+    },
+    {
+      "text": "吸入剂或溶剂（如强力胶）"
+    },
+    {
+      "text": "甲基苯丙胺（如快速丸）"
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_nida_assist",
+    "max_score": 40,
+    "note": "依据 APA / NIDA 计分说明，本量表每一条目对应独立物质类别，应逐项解读；任意条目得分 > 0 均提示存在近期非医疗用药或物质使用风险，多项阳性提示严重度与复杂性更高。"
+  }
+}

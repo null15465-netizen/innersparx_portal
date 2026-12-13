@@ -1,0 +1,164 @@
+{
+  "key": "ASRM",
+  "name": "Altman 自评躁狂量表 (ASRM)",
+  "category": "双相谱系",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "请认真阅读以下 5 组陈述，并在每组内选择最能描述你过去一周内实际感受的一项。注：“偶尔”指一两次；“经常/时常”指几次及以上；“频繁”指大多数时间。",
+  "official_url": "https://pubmed.ncbi.nlm.nih.gov/9359982/",
+  "source_note": "Altman, E. G., Hedeker, D., Peterson, J. L., & Davis, J. M. (1997). The Altman Self-Rating Mania Scale. Biological Psychiatry, 42(10), 948–955. 收入 APA DSM-5-TR Level 2—Mania—Adult。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/c1783d55-268a-47b2-9932-a549b21c8d64/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2ManiaAdult?language=en",
+  "vertical_options": true,
+  "questions": [
+    {
+      "text": "情绪高涨与愉快感（过去一周内）",
+      "options": [
+        {
+          "label": "我没有感到比平时更高兴或愉快。",
+          "score": 0
+        },
+        {
+          "label": "我偶尔感到比平时更加高兴或愉快。",
+          "score": 1
+        },
+        {
+          "label": "我经常感到比平时更加高兴或愉快。",
+          "score": 2
+        },
+        {
+          "label": "我大多数时间感到比平时更高兴或愉快。",
+          "score": 3
+        },
+        {
+          "label": "我所有时间都感到比平时更高兴或愉快。",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "自信心水平（过去一周内）",
+      "options": [
+        {
+          "label": "我没有感到比平时更自信。",
+          "score": 0
+        },
+        {
+          "label": "我偶尔感到比平时更自信。",
+          "score": 1
+        },
+        {
+          "label": "我经常感到比平时更自信。",
+          "score": 2
+        },
+        {
+          "label": "我频繁感到比平时更自信。",
+          "score": 3
+        },
+        {
+          "label": "我所有时间都感到极其自信。",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "睡眠需求变化（过去一周内）",
+      "options": [
+        {
+          "label": "我不需要比平时睡得更少。",
+          "score": 0
+        },
+        {
+          "label": "我偶尔需要比平时睡得更少。",
+          "score": 1
+        },
+        {
+          "label": "我时常比平时需要更少的睡眠。",
+          "score": 2
+        },
+        {
+          "label": "我频繁需要比平时睡得更少。",
+          "score": 3
+        },
+        {
+          "label": "我可以整日整夜活动，不睡觉，依旧不感到累。",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "言语数量变化（过去一周内）",
+      "options": [
+        {
+          "label": "我不比平时说话多。",
+          "score": 0
+        },
+        {
+          "label": "我偶尔比平时说话多。",
+          "score": 1
+        },
+        {
+          "label": "我时常比平时说话多。",
+          "score": 2
+        },
+        {
+          "label": "我频繁地比平时说话多。",
+          "score": 3
+        },
+        {
+          "label": "我不停说话且不能被打断。",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    },
+    {
+      "text": "日常活动与精力水平（过去一周内）",
+      "options": [
+        {
+          "label": "我没有比平时更活跃（社交、性关系、在工作中、家里或在学校）。",
+          "score": 0
+        },
+        {
+          "label": "我偶尔比平时更活跃。",
+          "score": 1
+        },
+        {
+          "label": "我时常比平时更活跃。",
+          "score": 2
+        },
+        {
+          "label": "我频繁地比平时更活跃。",
+          "score": 3
+        },
+        {
+          "label": "我一直比平时更活跃或所有时间都在忙个不停。",
+          "score": 4
+        }
+      ],
+      "vertical": true
+    }
+  ],
+  "scoring": {
+    "max_score": 20,
+    "cutoffs": [
+      {
+        "max": 5,
+        "severity": "躁狂症状风险较低（阴性）",
+        "level": "normal",
+        "description": "总分 <= 5 分（量程 0–20），提示过去一周内出现显著轻躁狂或躁狂发作的可能性较低。"
+      },
+      {
+        "max": 20,
+        "severity": "轻躁狂 / 躁狂高概率（筛查阳性，>= 6 分）",
+        "level": "severe",
+        "description": "总分 >= 6 分（APA / Altman 官方临界值），提示存在较高的轻躁狂或躁狂状态可能性，建议尽快结合临床访谈进一步评估与明确诊断。"
+      }
+    ],
+    "note": "依据 APA DSM-5-TR 官方 ASRM 计分手册，每题按 0–4 分计分（总分 0–20 分），>= 6 分为临床筛查阳性临界值。"
+  }
+}

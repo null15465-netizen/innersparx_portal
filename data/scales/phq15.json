@@ -1,0 +1,104 @@
+{
+  "key": "PHQ-15",
+  "name": "患者健康问卷躯体症状量表 (PHQ-15)",
+  "category": "睡眠与躯体",
+  "mode": "self",
+  "duration": "3-5",
+  "description": "在过去 7 天内，你在多大程度上受到下述躯体问题困扰？注：第 4 题「痛经或月经期间的其他问题」仅限女性按实际情况作答，男性或不适用者请选择「完全不困扰」。",
+  "official_url": "https://pubmed.ncbi.nlm.nih.gov/11914441/",
+  "source_note": "Kroenke, K., Spitzer, R. L., & Williams, J. B. (2002). The PHQ-15: Validity of a new measure for evaluating the severity of somatic symptoms. Psychosomatic Medicine, 64(2), 258–266. 收入 APA DSM-5-TR Level 2—Somatic Symptom—Adult。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/843c7fa5-9a40-4795-a25e-70208903d88c/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2SomaticSymptomAdult?language=en",
+  "options": [
+    {
+      "label": "完全不困扰",
+      "score": 0
+    },
+    {
+      "label": "有一点困扰",
+      "score": 1
+    },
+    {
+      "label": "非常困扰",
+      "score": 2
+    }
+  ],
+  "questions": [
+    {
+      "text": "腹痛"
+    },
+    {
+      "text": "背痛"
+    },
+    {
+      "text": "手臂、腿或关节痛（膝盖、臀部等）"
+    },
+    {
+      "text": "痛经或月经期间的其他问题（仅限女性）"
+    },
+    {
+      "text": "头痛"
+    },
+    {
+      "text": "胸痛"
+    },
+    {
+      "text": "头晕"
+    },
+    {
+      "text": "昏厥"
+    },
+    {
+      "text": "感到心脏剧烈跳动或心跳加速"
+    },
+    {
+      "text": "气短"
+    },
+    {
+      "text": "性交疼痛或性交问题"
+    },
+    {
+      "text": "便秘、腹泻或痢疾"
+    },
+    {
+      "text": "恶心、胃胀气或消化不良"
+    },
+    {
+      "text": "感到疲倦或精力不足"
+    },
+    {
+      "text": "睡眠困难"
+    }
+  ],
+  "scoring": {
+    "max_score": 30,
+    "cutoffs": [
+      {
+        "max": 4,
+        "severity": "极轻微或无躯体症状（0–4 分）",
+        "level": "normal",
+        "description": "躯体症状负荷极低，当前未提示明显多发性躯体化困扰。"
+      },
+      {
+        "max": 9,
+        "severity": "轻度躯体症状（5–9 分）",
+        "level": "mild",
+        "description": "存在轻度躯体不适负担，建议关注作息、压力管理与常规体检随访。"
+      },
+      {
+        "max": 14,
+        "severity": "中度躯体症状（10–14 分）",
+        "level": "moderate",
+        "description": "达到临床中度躯体症状筛查阈值（>= 10 分），建议在排除器质性疾病的同时，进一步评估共病情绪或心身因素。"
+      },
+      {
+        "max": 30,
+        "severity": "重度躯体症状（15–30 分）",
+        "level": "severe",
+        "description": "躯体症状负荷较高，对日常生活影响明显，建议结合综合医院临床检查与精神心理专业评估。"
+      }
+    ],
+    "note": "依据 Kroenke 等（2002）与 APA DSM-5-TR 计分手册，PHQ-15 总分范围 0–30 分，5/10/15 分分别为轻、中、重度划界值。"
+  }
+}

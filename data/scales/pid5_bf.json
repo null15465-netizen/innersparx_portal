@@ -1,0 +1,195 @@
+{
+  "key": "PID-5-BF",
+  "name": "DSM-5 人格特质量表简版 (PID-5-BF, 25 题)",
+  "category": "人格与职业倾向",
+  "mode": "self",
+  "duration": "5-8",
+  "description": "下面是一些人们可能用来描述自己的语句。答案没有「正确」或「错误」之分，请根据你平时的一贯情况，仔细阅读每个陈述并选择最能够形容你的选项。本量表评估 DSM-5 替代人格模型（AMPD）的五大病理性人格特质维度。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "Krueger, R. F., Derringer, J., Markon, K. E., Watson, D., & Skodol, A. E. (2013). The Personality Inventory for DSM-5—Brief Form (PID-5-BF)—Adult (APA DSM-5-TR); 中文版信效度参见 Zhang et al. (2021, BMC Psychiatry) 与胡婵婵等 (2020)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/f65c4386-b2bc-44a5-9ace-d6fea2211506/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-ThePersonalityInventoryForDSM5BriefFormAdult?language=en",
+  "options": [
+    {
+      "label": "非常或经常不符合",
+      "score": 0
+    },
+    {
+      "label": "有时或有点不符合",
+      "score": 1
+    },
+    {
+      "label": "有时或有点符合",
+      "score": 2
+    },
+    {
+      "label": "非常或经常符合",
+      "score": 3
+    }
+  ],
+  "questions": [
+    {
+      "text": "人们会用“鲁莽”来描述我。"
+    },
+    {
+      "text": "我感觉我完全凭冲动去行动。"
+    },
+    {
+      "text": "尽管我心里清楚是怎么回事，仍然会忍不住做出草率的决定。"
+    },
+    {
+      "text": "我经常感到我所做的事都是不重要的。"
+    },
+    {
+      "text": "别人认为我是不负责任的。"
+    },
+    {
+      "text": "我不擅长提前做计划。"
+    },
+    {
+      "text": "我的想法常不被别人理解。"
+    },
+    {
+      "text": "几乎每一件事情我都会担心。"
+    },
+    {
+      "text": "我很容易情绪化，而且时常是因为一些很小的事情。"
+    },
+    {
+      "text": "跟其他事情相比，生活中我更害怕孤单。"
+    },
+    {
+      "text": "我局限于某一种做事的方式，即便这种方式显然是行不通的。"
+    },
+    {
+      "text": "我曾看到过实际不存在的事物。"
+    },
+    {
+      "text": "我不想和别人建立恋爱关系。"
+    },
+    {
+      "text": "我对交朋友不感兴趣。"
+    },
+    {
+      "text": "各种事情都容易惹恼我。"
+    },
+    {
+      "text": "我不喜欢与人太亲近。"
+    },
+    {
+      "text": "如果我伤害了别人的感情，对我来说没有什么大不了的。"
+    },
+    {
+      "text": "我极少对一些事情有热情。"
+    },
+    {
+      "text": "我渴望被关注。"
+    },
+    {
+      "text": "我经常不得不跟那些不如我重要的人打交道。"
+    },
+    {
+      "text": "我常有些想法对我来说是讲得通的，但别人会说是奇怪的。"
+    },
+    {
+      "text": "我利用他人得到我想要的。"
+    },
+    {
+      "text": "我常“走神”，然后突然回过神来，意识到已经过去很长时间了。"
+    },
+    {
+      "text": "我周围的事情常常显得不真实或者过于真实。"
+    },
+    {
+      "text": "对我来说，说谎是轻而易举的。"
+    }
+  ],
+  "scoring": {
+    "max_score": 75,
+    "cutoffs": [
+      {
+        "max": 18,
+        "severity": "整体病理性人格特质负荷较低（均分 < 0.75）",
+        "level": "normal",
+        "description": "整体特质总分与均分偏低，各维度总体处于较平稳区间。"
+      },
+      {
+        "max": 37,
+        "severity": "轻至中度特质负荷（均分 0.75–1.50）",
+        "level": "mild",
+        "description": "部分人格特质维度有一定显现，建议结合下方 5 大维度均分剖面观察主要特征。"
+      },
+      {
+        "max": 56,
+        "severity": "中至较高特质负荷（均分 1.51–2.25）",
+        "level": "moderate",
+        "description": "多项非适应性人格特质表现较为突出，建议重点关注均分 >= 1.50 的维度并结合临床情境综合理解。"
+      },
+      {
+        "max": 75,
+        "severity": "高度病理性人格特质负荷（均分 > 2.25）",
+        "level": "severe",
+        "description": "总体得分处于高位区间，提示可能存在较广泛的人格功能困扰，建议结合完整版 PID-5 或专业临床结构化访谈进一步评估。"
+      }
+    ],
+    "subscales": [
+      {
+        "name": "负性情绪 (Negative Affect)",
+        "items": [
+          8,
+          9,
+          10,
+          11,
+          15
+        ],
+        "description": "频繁且强烈地体验负性情绪（如焦虑、情绪不稳定、分离不安全感与易怒）。"
+      },
+      {
+        "name": "疏离 / 超脱 (Detachment)",
+        "items": [
+          4,
+          13,
+          14,
+          16,
+          18
+        ],
+        "description": "回避人际情感联结、亲密关系与社交体验，快感体验受限。"
+      },
+      {
+        "name": "对抗 / 敌对 (Antagonism)",
+        "items": [
+          17,
+          19,
+          20,
+          22,
+          25
+        ],
+        "description": "以自我为中心、寻求关注、操纵/欺骗或缺乏对他人感受的共情。"
+      },
+      {
+        "name": "去抑制 (Disinhibition)",
+        "items": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "description": "冲动行事、追求即时满足、缺乏长远计划与责任感。"
+      },
+      {
+        "name": "精神病性 (Psychoticism)",
+        "items": [
+          7,
+          12,
+          21,
+          23,
+          24
+        ],
+        "description": "古怪或不寻常的思维信念、知觉异常或脱离现实感体验。"
+      }
+    ],
+    "note": "依据 APA DSM-5-TR 官方计分手册，总分范围 0–75 分（总体均分 0–3 分），5 个特质维度各含 5 题（维度分 0–15 分，维度均分 0–3 分），分值越高提示该非适应性特质越突出。"
+  }
+}

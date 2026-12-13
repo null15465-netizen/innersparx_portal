@@ -1,0 +1,101 @@
+{
+  "key": "NSESSS-PTSD",
+  "name": "创伤后应激症状严重程度量表 (NSESSS-PTSD)",
+  "category": "创伤、应激与解离",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "有时，人们在经历过极端压力性事件或创伤经历之后会受到困扰。请回忆对你影响最大的压力/创伤事件，评估在过去 7 天内，你在多大程度上受到以下问题的困扰。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "Kilpatrick, D. G., Resnick, H. S., & Friedman, M. J. (2013). National Stressful Events Survey PTSD Short Scale (NSESSS)—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/1af5dc37-6370-4e72-94d8-e0224d8495f8/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityOfPosttraumaticStressSymptomsAdult?language=en",
+  "options": [
+    {
+      "label": "完全没有",
+      "score": 0
+    },
+    {
+      "label": "有一点",
+      "score": 1
+    },
+    {
+      "label": "中等",
+      "score": 2
+    },
+    {
+      "label": "相当多",
+      "score": 3
+    },
+    {
+      "label": "极多",
+      "score": 4
+    }
+  ],
+  "questions": [
+    {
+      "text": "有“闪回”的经历，也就是说，你突然表现出或感觉到好像过去一种让你紧张的经历整个又发生了一遍（举例来说，你可能通过看、听、闻或者身体感觉的方式，重新体验了这次压力经历的一些片段）？"
+    },
+    {
+      "text": "当有些事情让你想起某次充满压力的经历时，你会非常沮丧。"
+    },
+    {
+      "text": "你会试图回避那些使你想起压力经历的想法，感受或者躯体感觉吗？"
+    },
+    {
+      "text": "你认为压力事件的发生是因为自己或其他人（没有直接伤害你的人）做错了什么，或者没有尽一切可能阻止它的发生吗？或者是因为一些与你有关的事情？"
+    },
+    {
+      "text": "你在压力经历之后有非常负面的情绪状态吗（例如，你会持续感到害怕，愤怒，愧疚，羞耻或者恐惧）？"
+    },
+    {
+      "text": "在压力体验之后，你对之前喜欢的活动不再感兴趣？"
+    },
+    {
+      "text": "你会“非常警觉”，或者持续地留意是否有危险吗？"
+    },
+    {
+      "text": "当听到意外响声时，你会一惊一乍，或容易感到心惊肉跳吗？"
+    },
+    {
+      "text": "你会极度烦躁或愤怒，以致于对别人大吼大叫、跟人打架或破坏物品？"
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_average_severity",
+    "max_score": 36,
+    "average_cutoffs": [
+      {
+        "max": 0.49,
+        "severity": "无明显创伤后应激症状（0 级）",
+        "level": "normal",
+        "description": "平均分处于 0 级（无）区间，提示过去 7 天内未表现出明显创伤后应激症状。"
+      },
+      {
+        "max": 1.49,
+        "severity": "轻度创伤后应激症状（1 级）",
+        "level": "mild",
+        "description": "平均分处于 1 级（轻度）区间，提示过去 7 天内存在轻度创伤后应激相关困扰，建议持续自我观察。"
+      },
+      {
+        "max": 2.49,
+        "severity": "中度创伤后应激症状（2 级）",
+        "level": "moderate",
+        "description": "平均分处于 2 级（中度）区间，提示过去 7 天内创伤后应激症状已造成一定程度困扰，建议结合临床访谈进一步评估。"
+      },
+      {
+        "max": 3.49,
+        "severity": "重度创伤后应激症状（3 级）",
+        "level": "severe",
+        "description": "平均分处于 3 级（重度）区间，提示过去 7 天内创伤后应激症状较为显著，建议及时寻求精神科或临床心理专业支持。"
+      },
+      {
+        "max": 4.0,
+        "severity": "极重度创伤后应激症状（4 级）",
+        "level": "severe",
+        "description": "平均分处于 4 级（极重度）区间，提示过去 7 天内创伤后应激症状高度严重且持续，强烈建议尽快接受专业临床评估与干预。"
+      }
+    ],
+    "note": "按 APA DSM-5-TR 官方计分手册，总分范围 0–36，同时换算为 0–4 五级平均总分（总分 / 9），对应无（0）、轻度（1）、中度（2）、重度（3）、极重度（4）五个严重度锚点。"
+  }
+}

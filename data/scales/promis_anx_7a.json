@@ -1,0 +1,182 @@
+{
+  "key": "PROMIS-Anx-7a",
+  "name": "PROMIS 情绪痛苦—焦虑简表 (7 题成人版)",
+  "category": "焦虑、惊恐与恐惧",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "下列问题用于细致评估你在过去 7 天内受紧张、担忧、害怕等焦虑症状困扰的频率。请根据实际情况选择每题最符合的选项。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Anxiety—Adult (Short Form 7a)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/f284f967-ed9e-4754-99fc-b32765b1c4a0/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2AnxietyAdult?language=en",
+  "options": [
+    {
+      "label": "从不",
+      "score": 1
+    },
+    {
+      "label": "很少",
+      "score": 2
+    },
+    {
+      "label": "有时",
+      "score": 3
+    },
+    {
+      "label": "经常",
+      "score": 4
+    },
+    {
+      "label": "几乎总是",
+      "score": 5
+    }
+  ],
+  "questions": [
+    {
+      "text": "我感到害怕。"
+    },
+    {
+      "text": "我感到焦虑。"
+    },
+    {
+      "text": "我感到担心。"
+    },
+    {
+      "text": "我很难集中精力在我的焦虑以外的其他事情。"
+    },
+    {
+      "text": "我感到紧张。"
+    },
+    {
+      "text": "我感到心神不宁。"
+    },
+    {
+      "text": "我感到紧绷。"
+    }
+  ],
+  "scoring": {
+    "type": "promis_tscore",
+    "domain_label": "焦虑困扰",
+    "min_raw": 7,
+    "max_raw": 35,
+    "t_table": {
+      "7": [
+        36.3,
+        5.4
+      ],
+      "8": [
+        42.1,
+        3.4
+      ],
+      "9": [
+        44.7,
+        2.9
+      ],
+      "10": [
+        46.7,
+        2.6
+      ],
+      "11": [
+        48.4,
+        2.4
+      ],
+      "12": [
+        49.9,
+        2.3
+      ],
+      "13": [
+        51.3,
+        2.3
+      ],
+      "14": [
+        52.6,
+        2.2
+      ],
+      "15": [
+        53.8,
+        2.2
+      ],
+      "16": [
+        55.1,
+        2.2
+      ],
+      "17": [
+        56.3,
+        2.2
+      ],
+      "18": [
+        57.6,
+        2.2
+      ],
+      "19": [
+        58.8,
+        2.2
+      ],
+      "20": [
+        60.0,
+        2.2
+      ],
+      "21": [
+        61.3,
+        2.2
+      ],
+      "22": [
+        62.6,
+        2.2
+      ],
+      "23": [
+        63.8,
+        2.2
+      ],
+      "24": [
+        65.1,
+        2.2
+      ],
+      "25": [
+        66.4,
+        2.2
+      ],
+      "26": [
+        67.7,
+        2.2
+      ],
+      "27": [
+        68.9,
+        2.2
+      ],
+      "28": [
+        70.2,
+        2.2
+      ],
+      "29": [
+        71.5,
+        2.2
+      ],
+      "30": [
+        72.9,
+        2.2
+      ],
+      "31": [
+        74.3,
+        2.2
+      ],
+      "32": [
+        75.8,
+        2.3
+      ],
+      "33": [
+        77.4,
+        2.4
+      ],
+      "34": [
+        79.5,
+        2.7
+      ],
+      "35": [
+        82.7,
+        3.5
+      ]
+    }
+  }
+}

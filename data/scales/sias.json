@@ -1,7 +1,7 @@
 {
   "key": "SIAS",
   "name": "社交互动焦虑量表 (SIAS)",
-  "category": "焦虑与社交",
+  "category": "社交焦虑",
   "mode": "self",
   "scoring_type": "sum",
   "reverse_items": [

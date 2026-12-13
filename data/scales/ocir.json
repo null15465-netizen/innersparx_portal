@@ -1,7 +1,7 @@
 {
   "key": "OCI-R",
   "name": "强迫症状问卷修订版 (OCI-R)",
-  "category": "强迫与创伤",
+  "category": "强迫相关",
   "mode": "self",
   "scoring_type": "subscales",
   "questions_per_page": 6,

@@ -1,0 +1,201 @@
+{
+  "key": "PROMIS-Dep-8a",
+  "name": "PROMIS 情绪痛苦—抑郁简表 (8 题成人版)",
+  "category": "抑郁与情绪",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "下面的问题用于更细致地评估你在过去 7 天内受抑郁相关感受困扰的频率。请根据实际情况选择每题最符合的选项。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Depression—Adult (Short Form 8b)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/4326c940-f414-4f2c-acec-bd8299a3cf14/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2DepressionAdult?language=en",
+  "options": [
+    {
+      "label": "从未",
+      "score": 1
+    },
+    {
+      "label": "很少",
+      "score": 2
+    },
+    {
+      "label": "有时",
+      "score": 3
+    },
+    {
+      "label": "经常",
+      "score": 4
+    },
+    {
+      "label": "总是",
+      "score": 5
+    }
+  ],
+  "questions": [
+    {
+      "text": "我感到没有价值。"
+    },
+    {
+      "text": "我没有什么可期待的。"
+    },
+    {
+      "text": "我感到无助。"
+    },
+    {
+      "text": "我感到悲伤。"
+    },
+    {
+      "text": "我感到很失败。"
+    },
+    {
+      "text": "我感到抑郁。"
+    },
+    {
+      "text": "我感到不高兴。"
+    },
+    {
+      "text": "我感到没有希望。"
+    }
+  ],
+  "scoring": {
+    "type": "promis_tscore",
+    "domain_label": "抑郁困扰",
+    "min_raw": 8,
+    "max_raw": 40,
+    "t_table": {
+      "8": [
+        37.1,
+        5.5
+      ],
+      "9": [
+        43.3,
+        3.4
+      ],
+      "10": [
+        46.2,
+        2.8
+      ],
+      "11": [
+        48.2,
+        2.4
+      ],
+      "12": [
+        49.8,
+        2.2
+      ],
+      "13": [
+        51.2,
+        2.0
+      ],
+      "14": [
+        52.3,
+        1.9
+      ],
+      "15": [
+        53.4,
+        1.8
+      ],
+      "16": [
+        54.3,
+        1.8
+      ],
+      "17": [
+        55.3,
+        1.7
+      ],
+      "18": [
+        56.2,
+        1.7
+      ],
+      "19": [
+        57.1,
+        1.7
+      ],
+      "20": [
+        57.9,
+        1.7
+      ],
+      "21": [
+        58.8,
+        1.7
+      ],
+      "22": [
+        59.7,
+        1.8
+      ],
+      "23": [
+        60.7,
+        1.8
+      ],
+      "24": [
+        61.6,
+        1.8
+      ],
+      "25": [
+        62.5,
+        1.8
+      ],
+      "26": [
+        63.5,
+        1.8
+      ],
+      "27": [
+        64.4,
+        1.8
+      ],
+      "28": [
+        65.4,
+        1.8
+      ],
+      "29": [
+        66.4,
+        1.8
+      ],
+      "30": [
+        67.4,
+        1.8
+      ],
+      "31": [
+        68.3,
+        1.8
+      ],
+      "32": [
+        69.3,
+        1.8
+      ],
+      "33": [
+        70.4,
+        1.8
+      ],
+      "34": [
+        71.4,
+        1.8
+      ],
+      "35": [
+        72.5,
+        1.8
+      ],
+      "36": [
+        73.6,
+        1.8
+      ],
+      "37": [
+        74.8,
+        1.9
+      ],
+      "38": [
+        76.2,
+        2.0
+      ],
+      "39": [
+        77.9,
+        2.4
+      ],
+      "40": [
+        81.1,
+        3.4
+      ]
+    }
+  }
+}

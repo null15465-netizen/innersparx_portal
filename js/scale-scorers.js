@@ -29,17 +29,28 @@ function round2(num) {
   return Math.round((num + Number.EPSILON) * 100) / 100;
 }
 
-export function renderOfficialFooter(officialUrl = "", sourceNote = "") {
-  if (!officialUrl && !sourceNote) return "";
+export function renderOfficialFooter(officialUrl = "", sourceNote = "", dsmMeta = null) {
+  const hasDsm = Boolean(dsmMeta && dsmMeta.dsm5tr && dsmMeta.dsm5tr_source_url);
+  if (!officialUrl && !sourceNote && !hasDsm) return "";
   const parts = ['<div class="official-footer">'];
   if (sourceNote) {
     parts.push(`<p style="margin: 0 0 8px 0;">${escapeHtml(sourceNote)}</p>`);
   }
-  if (officialUrl) {
+  if (officialUrl && (!hasDsm || officialUrl !== dsmMeta.dsm5tr_source_url)) {
     const safeUrl = escapeHtml(officialUrl);
     parts.push(
-      `<p style="margin: 0;">参考与官方渠道：` +
+      `<p style="margin: 0 0 ${hasDsm ? "6px" : "0"} 0;">参考与官方渠道：` +
         `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer">${safeUrl}</a></p>`
+    );
+  }
+  if (hasDsm) {
+    const safeSrc = escapeHtml(dsmMeta.dsm5tr_source_url);
+    const pdfPart = dsmMeta.dsm5tr_pdf_url
+      ? ` · <a href="${escapeHtml(dsmMeta.dsm5tr_pdf_url)}" target="_blank" rel="noopener noreferrer">APA 官方英文原版 PDF</a>`
+      : "";
+    parts.push(
+      `<p style="margin: 0;"><strong>DSM-5-TR 收录源地址：</strong>` +
+        `<a href="${safeSrc}" target="_blank" rel="noopener noreferrer">${safeSrc}</a>${pdfPart}</p>`
     );
   }
   parts.push("</div>");
@@ -205,11 +216,16 @@ export function calculateFromConfig(scores, scaleConfig) {
     ? scores.map((val, idx) => (reverseSet.has(idx + 1) ? reverseBase - val : val))
     : scores.slice();
 
-  const scoringType = scaleConfig.scoring_type || "sum";
+  const scoringObj = scaleConfig.scoring || {};
+  const subscalesCfg = scaleConfig.subscales || scoringObj.subscales || [];
+  const bandsCfg = scaleConfig.bands || scoringObj.cutoffs || [];
+  const scoringType =
+    scaleConfig.scoring_type || (subscalesCfg.length > 0 ? "subscales" : "sum");
   const multiplier = Number(scaleConfig.multiplier ?? 1.0);
   const mode = scaleConfig.mode || "self";
   const officialUrl = scaleConfig.official_url || "";
   const sourceNote = scaleConfig.source_note || "";
+  const scoringNote = scoringObj.note || "";
 
   const clinicianNote =
     mode === "clinician"
@@ -224,7 +240,6 @@ export function calculateFromConfig(scores, scaleConfig) {
   const rawSum = adjusted.reduce((a, b) => a + b, 0);
 
   if (scoringType === "subscales") {
-    const subscalesCfg = scaleConfig.subscales || [];
     const rowsHtml = [];
     for (const sub of subscalesCfg) {
       const subName = String(sub.name);
@@ -236,6 +251,8 @@ export function calculateFromConfig(scores, scaleConfig) {
         subSev = String(pickBand(subSum, sub.bands).severity);
       } else if (sub.cutoff !== undefined && sub.cutoff !== null) {
         subSev = subSum >= Number(sub.cutoff) ? `超出参考阈值 (>=${sub.cutoff})` : "参考范围内";
+      } else if (sub.description) {
+        subSev = String(sub.description);
       }
       rowsHtml.push(
         `<tr><td>${escapeHtml(subName)}</td><td>${subSum}</td><td>${subMean.toFixed(2)}</td><td>${escapeHtml(subSev)}</td></tr>`
@@ -244,7 +261,7 @@ export function calculateFromConfig(scores, scaleConfig) {
     }
 
     totalScore = Math.round(rawSum * multiplier);
-    picked = pickBand(totalScore, scaleConfig.bands || []);
+    picked = pickBand(totalScore, bandsCfg);
     subscaleRowsHtml = `
       <div class="report-section">
         <div class="report-section-title">各维度得分详情</div>
@@ -255,7 +272,7 @@ export function calculateFromConfig(scores, scaleConfig) {
                 <th>维度</th>
                 <th>维度总分</th>
                 <th>题均分</th>
-                <th>参考状态</th>
+                <th>参考说明</th>
               </tr>
             </thead>
             <tbody>${rowsHtml.join("")}</tbody>
@@ -265,13 +282,16 @@ export function calculateFromConfig(scores, scaleConfig) {
     `;
   } else {
     totalScore = multiplier !== 1.0 ? Math.round(rawSum * multiplier) : rawSum;
-    picked = pickBand(totalScore, scaleConfig.bands || []);
+    picked = pickBand(totalScore, bandsCfg);
   }
 
   const severity = String(picked.severity);
-  const suggestion = String(picked.suggestion);
+  const suggestion = String(picked.suggestion || picked.description || "");
   const accent = severityColor(String(picked.level || "normal"));
-  const footerHtml = renderOfficialFooter(officialUrl, sourceNote);
+  const footerHtml = renderOfficialFooter(officialUrl, sourceNote, scaleConfig);
+  const noteHtml = scoringNote
+    ? `<p class="report-note"><strong>计分规则说明：</strong>${escapeHtml(scoringNote)}</p>`
+    : "";
 
   const htmlReport = `
     <div class="clinical-report-container">
@@ -284,6 +304,7 @@ export function calculateFromConfig(scores, scaleConfig) {
         </div>
         <div class="report-desc">
           <p><strong>详细说明：</strong>${escapeHtml(suggestion)}</p>
+          ${noteHtml}
         </div>
       </div>
       ${subscaleRowsHtml}
@@ -339,7 +360,8 @@ function calculatePHQ9(scores, cfg = {}) {
   const accent = severityColor(level);
   const footerHtml = renderOfficialFooter(
     cfg.official_url || "https://www.phqscreeners.com/",
-    cfg.source_note || "出处：Kroenke K, Spitzer R L, Williams J B W (2001). The PHQ-9: validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9): 606-613. 基于 DSM-IV 抑郁发作诊断标准编制。"
+    cfg.source_note || "出处：Kroenke K, Spitzer R L, Williams J B W (2001). The PHQ-9: validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9): 606-613. 基于 DSM-IV 抑郁发作诊断标准编制。",
+    cfg
   );
 
   const htmlReport = `
@@ -1100,6 +1122,440 @@ function calculateEnneagram(scores, cfg = {}) {
   };
 }
 
+// ==========================================
+// DSM-5-TR 专用计分模块（5 类）
+// ==========================================
+
+function calculateDsm5Level1Adult(scores, cfg = {}) {
+  const scaleName = cfg.name || "DSM-5-TR 一级跨诊断症状自评量表 (成人版)";
+  assertIntScores(scores, 23, scaleName, 0, 4);
+  const domains = (cfg.scoring && cfg.scoring.domains) || [];
+  const totalScore = scores.reduce((a, b) => a + b, 0);
+
+  const domainResults = domains.map((d) => {
+    const itemScores = d.items.map((qNum) => scores[qNum - 1]);
+    const highest = Math.max(...itemScores);
+    const triggered = highest >= Number(d.threshold);
+    return { ...d, highest, triggered };
+  });
+
+  const triggeredList = domainResults.filter((d) => d.triggered);
+  const suicideFlag = domainResults.some((d) => d.code === "VI" && d.triggered);
+
+  let level = "normal";
+  let severity = "全部 13 个领域均未达进一步评估阈值";
+  if (suicideFlag) {
+    level = "severe";
+    severity = `共 ${triggeredList.length} / 13 个领域达进一步评估阈值（含自杀意念警示）`;
+  } else if (triggeredList.length >= 5) {
+    level = "severe";
+    severity = `共 ${triggeredList.length} / 13 个领域达进一步评估阈值`;
+  } else if (triggeredList.length >= 2) {
+    level = "moderate";
+    severity = `共 ${triggeredList.length} / 13 个领域达进一步评估阈值`;
+  } else if (triggeredList.length === 1) {
+    level = "mild";
+    severity = `共 1 / 13 个领域达进一步评估阈值（${triggeredList[0].name}）`;
+  }
+
+  const accent = severityColor(level);
+  const safetyHtml = suicideFlag
+    ? `<div class="clinician-banner"><strong>安全优先提示：</strong>您在「VI. 自杀意念」条目（第 11 题）得分 >= 1 分。依据 APA DSM-5-TR 临床指引，任何程度的自伤/自杀意念均应优先寻求专业精神科医师或心理危机干预热线支持。</div>`
+    : "";
+
+  const rowsHtml = domainResults
+    .map((d) => {
+      const statusCell = d.triggered
+        ? `<span class="highlight-red">达到进一步评估阈值 (>=${d.threshold})</span>`
+        : `<span class="highlight-green">未达阈值</span>`;
+      let followupHtml = escapeHtml(d.level2_name || "结合临床访谈评估");
+      if (d.triggered && d.level2_key) {
+        followupHtml = `<a href="scale.html?scale=${encodeURIComponent(d.level2_key)}" style="color:#a8bfae;text-decoration:underline;">前往 ${escapeHtml(d.level2_name)}</a>`;
+      }
+      return `<tr><td>${escapeHtml(d.code)}. ${escapeHtml(d.name)}</td><td>${d.highest} / 4</td><td>>= ${d.threshold}</td><td>${statusCell}</td><td>${followupHtml}</td></tr>`;
+    })
+    .join("");
+
+  const footerHtml = renderOfficialFooter(cfg.official_url || "", cfg.source_note || "", cfg);
+  const htmlReport = `
+    <div class="clinical-report-container">
+      ${safetyHtml}
+      <div class="report-section">
+        <div class="report-section-title">跨诊断一级筛查总览</div>
+        <div class="report-hero">
+          <span class="report-score" style="color: ${accent};">${triggeredList.length} / 13</span>
+          <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
+        </div>
+        <div class="report-desc">
+          <p><strong>计分说明：</strong>依据 APA DSM-5-TR 一级跨诊断量表手册，每个领域取该领域内各题的<strong>最高得分（0–4）</strong>进行判定。自杀意念（VI）、精神病性症状（VII）与物质使用（XIII）的阈值为 &gt;= 1 分（轻微及以上），其余 10 个领域阈值为 &gt;= 2 分（轻度及以上）。原始累计分：${totalScore} / 92。</p>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-section-title">13 领域最高分与二级追踪建议</div>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>跨诊断领域</th>
+                <th>领域最高分</th>
+                <th>触发阈值</th>
+                <th>筛查状态</th>
+                <th>对应二级 / 追踪量表</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+      ${footerHtml}
+    </div>
+  `;
+
+  const csvHeader = "评估量表,领域编号与名称,领域最高分,触发阈值,筛查状态\n";
+  const csvRows =
+    domainResults
+      .map(
+        (d) =>
+          `${csvCell(scaleName)},${csvCell(`${d.code}. ${d.name}`)},${d.highest},${d.threshold},${csvCell(d.triggered ? "达到进一步评估阈值" : "未达阈值")}`
+      )
+      .join("\n") + "\n";
+
+  return {
+    total_score: totalScore,
+    severity,
+    html_report: htmlReport,
+    csv_header: csvHeader,
+    csv_rows: csvRows,
+  };
+}
+
+function calculatePromisTScore(scores, cfg = {}) {
+  const scaleName = cfg.name || "PROMIS 简表";
+  const questions = cfg.questions || [];
+  assertIntScores(scores, questions.length, scaleName, 1, 5);
+  const scoring = cfg.scoring || {};
+  const rawSum = scores.reduce((a, b) => a + b, 0);
+  const tTable = scoring.t_table || {};
+  const entry = tTable[String(rawSum)];
+  if (!entry) {
+    throw new Error(`${scaleName} 原始总分 ${rawSum} 超出 PROMIS T 分换算表范围`);
+  }
+  const [tScore, se] = entry;
+  const domainLabel = scoring.domain_label || "症状";
+
+  let severity;
+  let level;
+  let desc;
+  if (tScore < 55.0) {
+    severity = `无至轻微${domainLabel}（T = ${tScore.toFixed(1)}）`;
+    level = "normal";
+    desc = `PROMIS 标准化 T 分为 ${tScore.toFixed(1)}（低于 55.0，标准误 SE = ${se.toFixed(1)}），处于无至轻微区间，提示过去 7 天内该维度症状总体平稳。`;
+  } else if (tScore < 60.0) {
+    severity = `轻度${domainLabel}（T = ${tScore.toFixed(1)}）`;
+    level = "mild";
+    desc = `PROMIS 标准化 T 分为 ${tScore.toFixed(1)}（55.0–59.9 区间，标准误 SE = ${se.toFixed(1)}），处于轻度区间，建议关注近一周情绪或睡眠节律变化并适度调节。`;
+  } else if (tScore < 70.0) {
+    severity = `中度${domainLabel}（T = ${tScore.toFixed(1)}）`;
+    level = "moderate";
+    desc = `PROMIS 标准化 T 分为 ${tScore.toFixed(1)}（60.0–69.9 区间，标准误 SE = ${se.toFixed(1)}），处于中度区间，提示症状已造成明显困扰，建议结合临床访谈进一步评估。`;
+  } else {
+    severity = `重度${domainLabel}（T = ${tScore.toFixed(1)}）`;
+    level = "severe";
+    desc = `PROMIS 标准化 T 分为 ${tScore.toFixed(1)}（>= 70.0 区间，标准误 SE = ${se.toFixed(1)}），处于重度区间，建议尽快寻求精神科医师或临床心理专业支持。`;
+  }
+
+  const accent = severityColor(level);
+  const footerHtml = renderOfficialFooter(cfg.official_url || "", cfg.source_note || "", cfg);
+  const htmlReport = `
+    <div class="clinical-report-container">
+      <div class="report-section">
+        <div class="report-section-title">PROMIS 标准化 T 分评估报告</div>
+        <div class="report-hero">
+          <span class="report-score" style="color: ${accent};">T = ${tScore.toFixed(1)}</span>
+          <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>原始总分（范围 ${scoring.min_raw}–${scoring.max_raw}）</th>
+                <th>标准化 T 分</th>
+                <th>标准误 (SE)</th>
+                <th>APA DSM-5-TR 分级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${rawSum}</td>
+                <td>${tScore.toFixed(1)}</td>
+                <td>${se.toFixed(1)}</td>
+                <td>${escapeHtml(severity)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="report-desc">
+          <p><strong>详细说明：</strong>${escapeHtml(desc)}</p>
+          <p class="report-note"><strong>换算标准：</strong>采用 PROMIS 官方常模 T 分换算表（常模均值 50，标准差 10）；APA DSM-5-TR 划界：&lt; 55 无至轻微，55.0–59.9 轻度，60.0–69.9 中度，&gt;= 70.0 重度。</p>
+        </div>
+      </div>
+      ${footerHtml}
+    </div>
+  `;
+
+  return {
+    total_score: rawSum,
+    severity,
+    html_report: htmlReport,
+    csv_header: "评估量表,原始总分,PROMIS_T分,标准误SE,严重度分级\n",
+    csv_rows: `${csvCell(scaleName)},${rawSum},${tScore.toFixed(1)},${se.toFixed(1)},${csvCell(severity)}\n`,
+  };
+}
+
+function calculateDsm5AverageSeverity(scores, cfg = {}) {
+  const scaleName = cfg.name || "DSM-5 严重程度量表";
+  const questions = cfg.questions || [];
+  assertIntScores(scores, questions.length, scaleName, 0, 4);
+  const scoring = cfg.scoring || {};
+  const totalScore = scores.reduce((a, b) => a + b, 0);
+  const avgScore = questions.length > 0 ? round2(totalScore / questions.length) : 0;
+  const picked = pickBand(avgScore, scoring.average_cutoffs || []);
+  const severity = `${picked.severity}（均分 ${avgScore.toFixed(2)}）`;
+  const accent = severityColor(String(picked.level || "normal"));
+
+  let cutoffBanner = "";
+  if (scoring.clinical_cutoff !== undefined && totalScore >= Number(scoring.clinical_cutoff)) {
+    cutoffBanner = `<div class="clinician-banner"><strong>临床评估提示：</strong>${escapeHtml(scoring.clinical_cutoff_note || `总分已达到参考阈值 (>= ${scoring.clinical_cutoff} 分)。`)}</div>`;
+  }
+
+  const footerHtml = renderOfficialFooter(cfg.official_url || "", cfg.source_note || "", cfg);
+  const htmlReport = `
+    <div class="clinical-report-container">
+      ${cutoffBanner}
+      <div class="report-section">
+        <div class="report-section-title">严重程度评估报告</div>
+        <div class="report-hero">
+          <span class="report-score" style="color: ${accent};">${avgScore.toFixed(2)} / 4.00</span>
+          <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
+        </div>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr>
+                <th>原始总分（范围 0–${scoring.max_score || questions.length * 4}）</th>
+                <th>五级平均总分（0–4）</th>
+                <th>严重度分级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>${totalScore}</td>
+                <td>${avgScore.toFixed(2)}</td>
+                <td>${escapeHtml(picked.severity)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="report-desc">
+          <p><strong>详细说明：</strong>${escapeHtml(picked.description || "")}</p>
+          ${scoring.note ? `<p class="report-note"><strong>计分规则：</strong>${escapeHtml(scoring.note)}</p>` : ""}
+        </div>
+      </div>
+      ${footerHtml}
+    </div>
+  `;
+
+  return {
+    total_score: totalScore,
+    severity,
+    html_report: htmlReport,
+    csv_header: "评估量表,原始总分,五级平均分,严重度分级\n",
+    csv_rows: `${csvCell(scaleName)},${totalScore},${avgScore.toFixed(2)},${csvCell(severity)}\n`,
+  };
+}
+
+function calculateDsm5NidaAssist(scores, cfg = {}) {
+  const scaleName = cfg.name || "物质与处方药非医疗使用筛查量表 (NIDA-Modified ASSIST)";
+  const questions = cfg.questions || [];
+  assertIntScores(scores, questions.length, scaleName, 0, 4);
+  const freqLabels = ["完全没有", "一两天", "几天", "超过一周", "几乎每天"];
+  const totalScore = scores.reduce((a, b) => a + b, 0);
+  const positiveItems = [];
+
+  const rowsHtml = questions
+    .map((q, idx) => {
+      const sc = scores[idx];
+      if (sc > 0) positiveItems.push({ idx: idx + 1, text: q.text, score: sc, label: freqLabels[sc] });
+      const statusHtml =
+        sc > 0
+          ? `<span class="highlight-red">阳性（${escapeHtml(freqLabels[sc])}）</span>`
+          : `<span class="highlight-green">阴性（完全没有）</span>`;
+      return `<tr><td>${idx + 1}. ${escapeHtml(q.text)}</td><td>${sc} / 4</td><td>${statusHtml}</td></tr>`;
+    })
+    .join("");
+
+  let level = "normal";
+  let severity = "近两周无非医疗处方药或违禁物质使用报告（0 项阳性）";
+  let desc = "所有 10 类物质条目均为 0 分，提示过去两周内未报告非医疗用药或违禁物质使用。";
+  if (positiveItems.length === 1) {
+    level = "moderate";
+    severity = `检出 1 类物质近期使用阳性（${positiveItems[0].text}）`;
+    desc = `依据 APA / NIDA 计分说明，每一物质类别须独立解读；您有 1 项物质得分 > 0，建议在临床访谈中进一步了解使用情境、耐受与停药风险。`;
+  } else if (positiveItems.length >= 2) {
+    level = "severe";
+    severity = `检出 ${positiveItems.length} 类物质近期使用阳性（多重物质风险）`;
+    desc = `依据 APA / NIDA 计分说明，多项物质得分 > 0 提示更高的使用严重度与临床复杂性，建议尽快结合专业成瘾医学或精神科临床评估。`;
+  }
+
+  const accent = severityColor(level);
+  const footerHtml = renderOfficialFooter(cfg.official_url || "", cfg.source_note || "", cfg);
+  const htmlReport = `
+    <div class="clinical-report-container">
+      <div class="report-section">
+        <div class="report-section-title">物质使用筛查结果总览</div>
+        <div class="report-hero">
+          <span class="report-score" style="color: ${accent};">${positiveItems.length} / ${questions.length}</span>
+          <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
+        </div>
+        <div class="report-desc">
+          <p><strong>详细说明：</strong>${escapeHtml(desc)}</p>
+          <p class="report-note"><strong>计分规则：</strong>${escapeHtml((cfg.scoring && cfg.scoring.note) || "")}（累计频次分：${totalScore} / 40）</p>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-section-title">10 类物质逐项独立筛查明细</div>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr><th>物质类别</th><th>得分 (0–4)</th><th>近两周筛查状态</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+      ${footerHtml}
+    </div>
+  `;
+
+  const csvHeader = "评估量表,物质类别,得分,近两周频率\n";
+  const csvRows =
+    questions
+      .map((q, idx) => `${csvCell(scaleName)},${csvCell(q.text)},${scores[idx]},${csvCell(freqLabels[scores[idx]])}`)
+      .join("\n") + "\n";
+
+  return {
+    total_score: totalScore,
+    severity,
+    html_report: htmlReport,
+    csv_header: csvHeader,
+    csv_rows: csvRows,
+  };
+}
+
+function calculatePid5Full(scores, cfg = {}) {
+  const scaleName = cfg.name || "DSM-5 人格特质量表完整版 (PID-5, 220 题)";
+  assertIntScores(scores, 220, scaleName, 0, 3);
+  const scoring = cfg.scoring || {};
+  const reverseSet = new Set((scoring.reverse_items || []).map((n) => Number(n)));
+  const adjusted = scores.map((val, idx) => (reverseSet.has(idx + 1) ? 3 - val : val));
+
+  const facetResults = (scoring.facets || []).map((f) => {
+    const raw = f.items.reduce((acc, qNum) => acc + adjusted[qNum - 1], 0);
+    const avg = f.items.length > 0 ? round2(raw / f.items.length) : 0;
+    return { ...f, raw, avg };
+  });
+  const facetByEn = new Map(facetResults.map((f) => [f.en, f]));
+
+  const domainResults = (scoring.domains || []).map((d) => {
+    const trio = d.facets.map((en) => facetByEn.get(en));
+    const sumAvg = trio.reduce((acc, f) => acc + (f ? f.avg : 0), 0);
+    const avg = trio.length > 0 ? round2(sumAvg / trio.length) : 0;
+    return { ...d, trio, avg };
+  });
+
+  const totalScore = adjusted.reduce((a, b) => a + b, 0);
+  const overallAvg = round2(totalScore / 220);
+  const topDomain = domainResults.slice().sort((a, b) => b.avg - a.avg)[0];
+  const maxDomainAvg = topDomain ? topDomain.avg : 0;
+
+  let level = "normal";
+  if (maxDomainAvg >= 2.0) level = "severe";
+  else if (maxDomainAvg >= 1.5) level = "moderate";
+  else if (maxDomainAvg >= 1.0) level = "mild";
+  const severity = `总体均分 ${overallAvg.toFixed(2)} · 最高维度：${topDomain.zh}（${topDomain.avg.toFixed(2)} / 3.00）`;
+  const accent = severityColor(level);
+
+  const domainRowsHtml = domainResults
+    .map((d) => {
+      const facetNames = d.trio.map((f) => `${f.zh}(${f.avg.toFixed(2)})`).join("、");
+      const cls = d.avg >= 1.5 ? "highlight-red" : "highlight-green";
+      return `<tr><td><strong>${escapeHtml(d.zh)}</strong><br><span style="font-size:.82rem;color:#8fa196;">${escapeHtml(d.en)}</span></td><td class="${cls}">${d.avg.toFixed(2)} / 3.00</td><td>${escapeHtml(facetNames)}</td></tr>`;
+    })
+    .join("");
+
+  const facetRowsHtml = facetResults
+    .slice()
+    .sort((a, b) => b.avg - a.avg)
+    .map((f) => {
+      const cls = f.avg >= 1.5 ? "highlight-red" : "highlight-green";
+      return `<tr><td>${escapeHtml(f.zh)} (${escapeHtml(f.en)})</td><td>${f.items.length}</td><td>${f.raw} / ${f.items.length * 3}</td><td class="${cls}">${f.avg.toFixed(2)}</td></tr>`;
+    })
+    .join("");
+
+  const footerHtml = renderOfficialFooter(cfg.official_url || "", cfg.source_note || "", cfg);
+  const htmlReport = `
+    <div class="clinical-report-container">
+      <div class="report-section">
+        <div class="report-section-title">PID-5 完整版五大维度与 25 特质面总览</div>
+        <div class="report-hero">
+          <span class="report-score" style="color: ${accent};">${overallAvg.toFixed(2)} / 3.00</span>
+          <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
+        </div>
+        <div class="report-desc">
+          <p><strong>计分说明：</strong>严格遵循 APA DSM-5-TR PID-5 官方三步计分手册：① 对 16 道反向题（7, 30, 35, 58, 87, 90, 96, 97, 98, 131, 142, 155, 164, 177, 210, 215）执行 3-x 反向换算；② 计算全部 25 个特质面原始分与均分（0–3 分）；③ 按 APA 官方三元组公式，将各维度对应的 3 个核心特质面均分取平均得出五大高阶维度分。220 题反向校准后总分：${totalScore} / 660。</p>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-section-title">五大高阶人格特质维度（APA 三元组公式）</div>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr><th>高阶维度</th><th>维度均分 (0–3)</th><th>构成核心特质面及均分</th></tr>
+            </thead>
+            <tbody>${domainRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+      <div class="report-section">
+        <div class="report-section-title">25 个人格特质面明细（按均分由高到低）</div>
+        <div class="table-wrap">
+          <table class="clinical-table">
+            <thead>
+              <tr><th>特质面</th><th>题数</th><th>原始分</th><th>特质面均分 (0–3)</th></tr>
+            </thead>
+            <tbody>${facetRowsHtml}</tbody>
+          </table>
+        </div>
+      </div>
+      ${footerHtml}
+    </div>
+  `;
+
+  const csvHeader = "类型,名称,原始分,均分\n";
+  const csvLines = [
+    ...domainResults.map((d) => `维度,${csvCell(`${d.zh} (${d.en})`)},-,${d.avg.toFixed(2)}`),
+    ...facetResults.map((f) => `特质面,${csvCell(`${f.zh} (${f.en})`)},${f.raw},${f.avg.toFixed(2)}`),
+  ];
+
+  return {
+    total_score: totalScore,
+    severity,
+    html_report: htmlReport,
+    csv_header: csvHeader,
+    csv_rows: csvLines.join("\n") + "\n",
+  };
+}
+
 const DEDICATED_SCORERS = {
   "PHQ-9": calculatePHQ9,
   "GAD-7": calculateGAD7,
@@ -1112,10 +1568,22 @@ const DEDICATED_SCORERS = {
   "Enneagram-Open": calculateEnneagram,
 };
 
+const SCORING_TYPE_HANDLERS = {
+  dsm5_level1_adult: calculateDsm5Level1Adult,
+  promis_tscore: calculatePromisTScore,
+  dsm5_average_severity: calculateDsm5AverageSeverity,
+  dsm5_nida_assist: calculateDsm5NidaAssist,
+  pid5_full: calculatePid5Full,
+};
+
 export function scoreScale(scaleKey, scores, scaleConfig) {
   const fn = DEDICATED_SCORERS[scaleKey];
   if (fn) {
     return fn(scores, scaleConfig);
+  }
+  const scoringType = scaleConfig && scaleConfig.scoring && scaleConfig.scoring.type;
+  if (scoringType && SCORING_TYPE_HANDLERS[scoringType]) {
+    return SCORING_TYPE_HANDLERS[scoringType](scores, scaleConfig);
   }
   return calculateFromConfig(scores, scaleConfig);
 }

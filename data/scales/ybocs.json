@@ -1,7 +1,7 @@
 {
   "key": "Y-BOCS",
   "name": "耶鲁—布朗强迫量表 (Y-BOCS)",
-  "category": "强迫与创伤",
+  "category": "强迫相关",
   "mode": "clinician",
   "scoring_type": "subscales",
   "questions_per_page": 5,

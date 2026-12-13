@@ -1,0 +1,98 @@
+{
+  "key": "DES-B",
+  "name": "简明解离体验量表 (DES-B 修订版)",
+  "category": "创伤、应激与解离",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "对于下面的陈述，请选择最符合你过去 7 天内发生过状况的选项（评估人格解体、现实解体与记忆疏离等解离体验的频率）。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "Dalenberg, C., & Carlson, E. (2010). Brief Dissociative Experiences Scale (DES-B)—Modified for DSM-5 (U.S. federal public-domain basis; APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/40a74f7f-d18c-4088-8464-653073c74452/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityOfDissociativeSymptomsAdult?language=en",
+  "options": [
+    {
+      "label": "完全没有",
+      "score": 0
+    },
+    {
+      "label": "一次或两次",
+      "score": 1
+    },
+    {
+      "label": "几乎每天",
+      "score": 2
+    },
+    {
+      "label": "大约一天一次",
+      "score": 3
+    },
+    {
+      "label": "一天不止一次",
+      "score": 4
+    }
+  ],
+  "questions": [
+    {
+      "text": "我发现自己直愣愣地盯着某一个地方，什么都没想。"
+    },
+    {
+      "text": "我身边的人、物品或世界看起来很陌生或不真实。"
+    },
+    {
+      "text": "我发现自己做过一些我不记得有做过的事情。"
+    },
+    {
+      "text": "当我一个人的时候，我会和自己大声说话。"
+    },
+    {
+      "text": "我感觉自己好像透着一层雾在看世界，以致人和事物显得非常遥远或不清晰。"
+    },
+    {
+      "text": "我能忽视疼痛。"
+    },
+    {
+      "text": "我在不同的情境下表现得截然不同，以至于我好像是两个不同的人。"
+    },
+    {
+      "text": "我可以很轻松地做那些对我来说原本非常困难的事情。"
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_average_severity",
+    "max_score": 32,
+    "average_cutoffs": [
+      {
+        "max": 0.49,
+        "severity": "无明显解离体验症状（0 级）",
+        "level": "normal",
+        "description": "平均分处于 0 级（无）区间，提示过去 7 天内未表现出明显解离体验症状。"
+      },
+      {
+        "max": 1.49,
+        "severity": "轻度解离体验症状（1 级）",
+        "level": "mild",
+        "description": "平均分处于 1 级（轻度）区间，提示过去 7 天内存在轻度解离体验相关困扰，建议持续自我观察。"
+      },
+      {
+        "max": 2.49,
+        "severity": "中度解离体验症状（2 级）",
+        "level": "moderate",
+        "description": "平均分处于 2 级（中度）区间，提示过去 7 天内解离体验症状已造成一定程度困扰，建议结合临床访谈进一步评估。"
+      },
+      {
+        "max": 3.49,
+        "severity": "重度解离体验症状（3 级）",
+        "level": "severe",
+        "description": "平均分处于 3 级（重度）区间，提示过去 7 天内解离体验症状较为显著，建议及时寻求精神科或临床心理专业支持。"
+      },
+      {
+        "max": 4.0,
+        "severity": "极重度解离体验症状（4 级）",
+        "level": "severe",
+        "description": "平均分处于 4 级（极重度）区间，提示过去 7 天内解离体验症状高度严重且持续，强烈建议尽快接受专业临床评估与干预。"
+      }
+    ],
+    "note": "按 APA DSM-5-TR 官方计分手册，总分范围 0–32，同时换算为 0–4 五级平均总分（总分 / 8），对应无（0）、轻度（1）、中度（2）、重度（3）、极重度（4）五个严重度锚点。"
+  }
+}

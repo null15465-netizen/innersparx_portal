@@ -1,0 +1,104 @@
+{
+  "key": "DSM5-SAD-Adult",
+  "name": "分离焦虑障碍严重程度量表 (DSM-5 成人版)",
+  "category": "焦虑、惊恐与恐惧",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "下列问题询问的是你在离开家或对你而言很重要的人时可能产生的想法、感受和行为。请评估过去 7 天内下述情况发生在你身上的频率。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Separation Anxiety Disorder—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/538a62c3-2e1e-4bc3-bafd-7a02efad4937/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForSeparationAnxietyDisorderAdult?language=en",
+  "options": [
+    {
+      "label": "从不",
+      "score": 0
+    },
+    {
+      "label": "偶尔",
+      "score": 1
+    },
+    {
+      "label": "有一半时间",
+      "score": 2
+    },
+    {
+      "label": "大部分时间",
+      "score": 3
+    },
+    {
+      "label": "总是",
+      "score": 4
+    }
+  ],
+  "questions": [
+    {
+      "text": "在分离的时候感到突如其来的恐惧、害怕或惊慌"
+    },
+    {
+      "text": "对分离情境感到焦虑、担忧或紧张"
+    },
+    {
+      "text": "与重要他人分离时，曾有过他们会遭遇不测或自己会遭遇不测的想法（比如走丢，事故）"
+    },
+    {
+      "text": "在分离情境中感到心跳加速、出汗、呼吸困难、眩晕或颤抖"
+    },
+    {
+      "text": "在分离情境中感觉肌肉僵硬，感到紧张或不安，或者很难放松下来或很难入睡"
+    },
+    {
+      "text": "避免前往可能会面临分离的地方"
+    },
+    {
+      "text": "跟重要他人分离时，会为了赶快回家而提前离场"
+    },
+    {
+      "text": "花很长时间为应对分离情境作准备"
+    },
+    {
+      "text": "转移自己的注意力以避免想到分离情境"
+    },
+    {
+      "text": "在应对分离情境时需要寻求帮助（例如借助酒精、药物或护身符）"
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_average_severity",
+    "max_score": 40,
+    "average_cutoffs": [
+      {
+        "max": 0.49,
+        "severity": "无明显分离焦虑症状（0 级）",
+        "level": "normal",
+        "description": "平均分处于 0 级（无）区间，提示过去 7 天内未表现出明显分离焦虑症状。"
+      },
+      {
+        "max": 1.49,
+        "severity": "轻度分离焦虑症状（1 级）",
+        "level": "mild",
+        "description": "平均分处于 1 级（轻度）区间，提示过去 7 天内存在轻度分离焦虑相关困扰，建议持续自我观察。"
+      },
+      {
+        "max": 2.49,
+        "severity": "中度分离焦虑症状（2 级）",
+        "level": "moderate",
+        "description": "平均分处于 2 级（中度）区间，提示过去 7 天内分离焦虑症状已造成一定程度困扰，建议结合临床访谈进一步评估。"
+      },
+      {
+        "max": 3.49,
+        "severity": "重度分离焦虑症状（3 级）",
+        "level": "severe",
+        "description": "平均分处于 3 级（重度）区间，提示过去 7 天内分离焦虑症状较为显著，建议及时寻求精神科或临床心理专业支持。"
+      },
+      {
+        "max": 4.0,
+        "severity": "极重度分离焦虑症状（4 级）",
+        "level": "severe",
+        "description": "平均分处于 4 级（极重度）区间，提示过去 7 天内分离焦虑症状高度严重且持续，强烈建议尽快接受专业临床评估与干预。"
+      }
+    ],
+    "note": "按 APA DSM-5-TR 官方计分手册，总分范围 0–40，同时换算为 0–4 五级平均总分（总分 / 10），对应无（0）、轻度（1）、中度（2）、重度（3）、极重度（4）五个严重度锚点。"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "key": "DSM5-L1-Adult",
+  "name": "DSM-5-TR 一级跨诊断症状自评量表 (成人版)",
+  "category": "综合与跨诊断筛查",
+  "mode": "self",
+  "duration": "3-5",
+  "description": "下面的问题会问一些可能困扰你的事情。对每个问题，请选择最能描述你在过去 2 周内被这个问题困扰的程度（或频率）的选项。本量表涵盖 13 个跨诊断精神健康领域，用于初筛需要进一步评估的症状维度。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "American Psychiatric Association (2013/2022). DSM-5-TR Self-Rated Level 1 Cross-Cutting Symptom Measure—Adult（23 题，13 领域）。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/e0b4b299-95b3-407b-b8c2-caa871ca218d/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level1MeasureAdult?language=en",
+  "options": [
+    {
+      "label": "无（一点也不）",
+      "score": 0
+    },
+    {
+      "label": "轻微（少于1-2天）",
+      "score": 1
+    },
+    {
+      "label": "轻度（几天）",
+      "score": 2
+    },
+    {
+      "label": "中度（超过一周）",
+      "score": 3
+    },
+    {
+      "label": "重度（几乎每天）",
+      "score": 4
+    }
+  ],
+  "questions": [
+    {
+      "text": "做事情没有兴趣或没有愉悦感？"
+    },
+    {
+      "text": "感到低落，抑郁或无望？"
+    },
+    {
+      "text": "比平时更易感到烦躁、不满或愤怒？"
+    },
+    {
+      "text": "睡的比平常少，但仍很有精力？"
+    },
+    {
+      "text": "比平常启动更多的项目或比平常做更多冒险的事情？"
+    },
+    {
+      "text": "感到紧张、焦虑、害怕、担忧或惴惴不安？"
+    },
+    {
+      "text": "感到恐慌或害怕？"
+    },
+    {
+      "text": "避免使你焦虑的情境？"
+    },
+    {
+      "text": "不明原因的疼痛(如头、背、关节、腹部、腿部)？"
+    },
+    {
+      "text": "感到自己的疾病没有得到足够的重视？"
+    },
+    {
+      "text": "有真的想去伤害自己的想法吗？"
+    },
+    {
+      "text": "听到别人听不到的东西，比如周围没人的时候听到有人说话？"
+    },
+    {
+      "text": "感觉有人能够听到你的想法，或者你可以听到别人在想什么？"
+    },
+    {
+      "text": "总的来说，睡眠问题影响了你的睡眠质量？"
+    },
+    {
+      "text": "记忆问题（如学习新信息）或定位问题（如找到回家的路）？"
+    },
+    {
+      "text": "不愉快的想法、冲动或图像重复地进入你的脑海？"
+    },
+    {
+      "text": "感到被驱使着去一遍遍地进行某些行为或者心理活动？"
+    },
+    {
+      "text": "你会感觉与自己、自己的身体、周遭环境、记忆相疏离或有距离吗？"
+    },
+    {
+      "text": "不知道真实的自己是谁，也不知道自己想从生活中获得什么？"
+    },
+    {
+      "text": "感觉跟他人不亲近，或不享受与他人之间的关系"
+    },
+    {
+      "text": "在一天之内至少4次饮用任何种类的酒精饮料？"
+    },
+    {
+      "text": "吸任何香烟、雪茄、烟斗或使用鼻烟或咀嚼烟草？"
+    },
+    {
+      "text": "私自使用任何下列药物，也就是说，没有医生处方，使用更多的剂量或比处方更长的使用期【止痛药（如维柯丁），兴奋剂（如利他林或阿德拉）、镇静剂或镇定剂（如安眠药或安定）、或毒品如大麻、可卡因或强效纯可卡因，夜店毒品（如摇头丸），迷幻剂（如LSD），海洛因，吸入剂或溶剂（如强力胶），或者甲基苯丙胺（如快速丸）】？"
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_level1_adult",
+    "domains": [
+      {
+        "code": "I",
+        "name": "抑郁",
+        "items": [
+          1,
+          2
+        ],
+        "threshold": 2,
+        "level2_key": "PROMIS-Dep-8a",
+        "level2_name": "PROMIS 抑郁简表 (Level 2)"
+      },
+      {
+        "code": "II",
+        "name": "愤怒",
+        "items": [
+          3
+        ],
+        "threshold": 2,
+        "level2_key": "PROMIS-Ang-5a",
+        "level2_name": "PROMIS 愤怒简表 (Level 2)"
+      },
+      {
+        "code": "III",
+        "name": "躁狂",
+        "items": [
+          4,
+          5
+        ],
+        "threshold": 2,
+        "level2_key": "ASRM",
+        "level2_name": "Altman 自评躁狂量表 (ASRM)"
+      },
+      {
+        "code": "IV",
+        "name": "焦虑",
+        "items": [
+          6,
+          7,
+          8
+        ],
+        "threshold": 2,
+        "level2_key": "PROMIS-Anx-7a",
+        "level2_name": "PROMIS 焦虑简表 (Level 2)"
+      },
+      {
+        "code": "V",
+        "name": "躯体症状",
+        "items": [
+          9,
+          10
+        ],
+        "threshold": 2,
+        "level2_key": "PHQ-15",
+        "level2_name": "躯体症状严重度量表 (PHQ-15)"
+      },
+      {
+        "code": "VI",
+        "name": "自杀意念",
+        "items": [
+          11
+        ],
+        "threshold": 1,
+        "level2_key": "",
+        "level2_name": "需立即临床安全评估"
+      },
+      {
+        "code": "VII",
+        "name": "精神病性症状",
+        "items": [
+          12,
+          13
+        ],
+        "threshold": 1,
+        "level2_key": "",
+        "level2_name": "需专业精神科临床评估"
+      },
+      {
+        "code": "VIII",
+        "name": "睡眠问题",
+        "items": [
+          14
+        ],
+        "threshold": 2,
+        "level2_key": "PROMIS-Sleep-8b",
+        "level2_name": "PROMIS 睡眠问题简表 (Level 2)"
+      },
+      {
+        "code": "IX",
+        "name": "记忆问题",
+        "items": [
+          15
+        ],
+        "threshold": 2,
+        "level2_key": "",
+        "level2_name": "建议结合神经认知评估"
+      },
+      {
+        "code": "X",
+        "name": "重复思维与行为",
+        "items": [
+          16,
+          17
+        ],
+        "threshold": 2,
+        "level2_key": "FOCI-B",
+        "level2_name": "重复思维与行为严重度量表 (FOCI Part B)"
+      },
+      {
+        "code": "XI",
+        "name": "解离症状",
+        "items": [
+          18
+        ],
+        "threshold": 2,
+        "level2_key": "DES-B",
+        "level2_name": "简明解离体验量表 (DES-B)"
+      },
+      {
+        "code": "XII",
+        "name": "人格功能",
+        "items": [
+          19,
+          20
+        ],
+        "threshold": 2,
+        "level2_key": "PID-5-BF",
+        "level2_name": "DSM-5 人格量表简版 (PID-5-BF)"
+      },
+      {
+        "code": "XIII",
+        "name": "物质使用",
+        "items": [
+          21,
+          22,
+          23
+        ],
+        "threshold": 1,
+        "level2_key": "NIDA-ASSIST",
+        "level2_name": "物质使用筛查量表 (NIDA-Modified ASSIST)"
+      }
+    ]
+  }
+}

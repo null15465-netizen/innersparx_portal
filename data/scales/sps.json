@@ -1,7 +1,7 @@
 {
   "key": "SPS",
   "name": "社交恐惧量表 (SPS)",
-  "category": "焦虑与社交",
+  "category": "社交焦虑",
   "mode": "self",
   "scoring_type": "sum",
   "questions_per_page": 5,

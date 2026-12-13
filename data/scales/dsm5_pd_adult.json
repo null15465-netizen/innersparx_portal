@@ -1,0 +1,104 @@
+{
+  "key": "DSM5-PD-Adult",
+  "name": "惊恐障碍严重程度量表 (DSM-5 成人版)",
+  "category": "焦虑、惊恐与恐惧",
+  "mode": "self",
+  "duration": "2-3",
+  "description": "下面的问题询问关于惊恐发作的想法、感受以及行为。惊恐发作是指一系列毫无预兆的强烈恐惧发作（如心跳加速、呼吸急促、头晕、出汗、害怕失控或濒死感）。请评估你在过去 7 天内的发生频率。",
+  "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "source_note": "Craske, M., Wittchen, U., Bogels, S., Stein, M., Andrews, G., & Lebeu, R. (2013). Severity Measure for Panic Disorder—Adult (APA DSM-5-TR). 中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。",
+  "dsm5tr": true,
+  "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
+  "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/6ab8ea4f-e810-4c0c-b41c-16838293506d/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-SeverityMeasureForPanicDisorderAdult?language=en",
+  "options": [
+    {
+      "label": "从不",
+      "score": 0
+    },
+    {
+      "label": "偶尔",
+      "score": 1
+    },
+    {
+      "label": "有一半时间",
+      "score": 2
+    },
+    {
+      "label": "大部分时间",
+      "score": 3
+    },
+    {
+      "label": "总是",
+      "score": 4
+    }
+  ],
+  "questions": [
+    {
+      "text": "感到突如其来的恐惧、害怕或者惊恐，有时是毫无缘由的 （即惊恐发作）"
+    },
+    {
+      "text": "因为害怕会有更多的惊恐发作，而感到焦虑、担忧或者紧张"
+    },
+    {
+      "text": "由于惊恐发作，而觉得自己失去控制、濒死、发疯或者其它坏的事情将要发生。"
+    },
+    {
+      "text": "感到心跳加速，出汗，呼吸困难，晕眩或颤抖"
+    },
+    {
+      "text": "感到肌肉僵硬，感到极度紧张或焦躁不安，或者放松或睡觉有困难"
+    },
+    {
+      "text": "回避或不接近、进入可能出现惊恐发作的情境"
+    },
+    {
+      "text": "因为惊恐发作，提早离场或者参与度低"
+    },
+    {
+      "text": "对可能出现惊恐发作的情境，会花很多时间准备，或者会拖延（推迟）"
+    },
+    {
+      "text": "转移自己的注意来避免想到惊恐发作"
+    },
+    {
+      "text": "在应对惊恐发作需要寻求帮助（例如，酒精或者药品，护身符，其他人）"
+    }
+  ],
+  "scoring": {
+    "type": "dsm5_average_severity",
+    "max_score": 40,
+    "average_cutoffs": [
+      {
+        "max": 0.49,
+        "severity": "无明显惊恐障碍症状（0 级）",
+        "level": "normal",
+        "description": "平均分处于 0 级（无）区间，提示过去 7 天内未表现出明显惊恐障碍症状。"
+      },
+      {
+        "max": 1.49,
+        "severity": "轻度惊恐障碍症状（1 级）",
+        "level": "mild",
+        "description": "平均分处于 1 级（轻度）区间，提示过去 7 天内存在轻度惊恐障碍相关困扰，建议持续自我观察。"
+      },
+      {
+        "max": 2.49,
+        "severity": "中度惊恐障碍症状（2 级）",
+        "level": "moderate",
+        "description": "平均分处于 2 级（中度）区间，提示过去 7 天内惊恐障碍症状已造成一定程度困扰，建议结合临床访谈进一步评估。"
+      },
+      {
+        "max": 3.49,
+        "severity": "重度惊恐障碍症状（3 级）",
+        "level": "severe",
+        "description": "平均分处于 3 级（重度）区间，提示过去 7 天内惊恐障碍症状较为显著，建议及时寻求精神科或临床心理专业支持。"
+      },
+      {
+        "max": 4.0,
+        "severity": "极重度惊恐障碍症状（4 级）",
+        "level": "severe",
+        "description": "平均分处于 4 级（极重度）区间，提示过去 7 天内惊恐障碍症状高度严重且持续，强烈建议尽快接受专业临床评估与干预。"
+      }
+    ],
+    "note": "按 APA DSM-5-TR 官方计分手册，总分范围 0–40，同时换算为 0–4 五级平均总分（总分 / 10），对应无（0）、轻度（1）、中度（2）、重度（3）、极重度（4）五个严重度锚点。"
+  }
+}

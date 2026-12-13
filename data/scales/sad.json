@@ -1,7 +1,7 @@
 {
   "key": "SAD",
   "name": "社交回避及苦恼量表 (SAD)",
-  "category": "焦虑与社交",
+  "category": "社交焦虑",
   "mode": "self",
   "scoring_type": "subscales",
   "reverse_items": [
