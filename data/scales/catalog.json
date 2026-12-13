@@ -32,18 +32,15 @@
       "category": "综合与跨诊断筛查",
       "mode": "self",
       "data_file": "data/scales/scl90.json",
-      "module": "logic.scales.scl90",
-      "questions_per_page": 10,
       "official_url": "https://www.pearsonassessments.com/store/usassessments/en/Store/Professional-Assessments/Personality-%26-Biopsychosocial/Symptom-Checklist-90-Revised/p/100000645.html",
       "source_note": "出处：Derogatis L R (1975/1977) SCL-90 症状自评量表；常模参考金华等（1986）中国正常人 SCL-90 评定结果（N=1388）。"
     },
     {
       "key": "BPRS",
-      "name": "简明精神病评定量表 (BPRS)",
+      "name": "简明精神病评定量表 (BPRS 18 项版)",
       "category": "综合与跨诊断筛查",
       "mode": "clinician",
       "data_file": "data/scales/bprs.json",
-      "questions_per_page": 6,
       "official_url": "https://journals.sagepub.com/doi/10.2466/pr0.1962.10.3.799",
       "source_note": "出处：Overall J E, Gorham D R (1962). The Brief Psychiatric Rating Scale. Psychological Reports, 10(3): 799-812.（他评量表）"
     },
@@ -53,8 +50,6 @@
       "category": "抑郁与情绪",
       "mode": "self",
       "data_file": "data/scales/phq9.json",
-      "module": "logic.scales.phq9",
-      "questions_per_page": 5,
       "official_url": "https://www.phqscreeners.com/",
       "source_note": "出处：Kroenke K, Spitzer R L, Williams J B W (2001). The PHQ-9: validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9): 606-613. 基于 DSM-IV 抑郁发作诊断标准编制。",
       "dsm5tr": true,
@@ -67,8 +62,6 @@
       "category": "抑郁与情绪",
       "mode": "self",
       "data_file": "data/scales/sds.json",
-      "module": "logic.scales.sds",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/14221692/",
       "source_note": "出处：Zung W W K (1965). A self-rating depression scale. Archives of General Psychiatry, 12: 63-70. 含 10 道正向计分题与 10 道反向计分题。"
     },
@@ -78,19 +71,18 @@
       "category": "抑郁与情绪",
       "mode": "clinician",
       "data_file": "data/scales/hamd17.json",
-      "questions_per_page": 6,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/14399272/",
       "source_note": "出处：Hamilton M (1960). A rating scale for depression. Journal of Neurology, Neurosurgery & Psychiatry, 23(1): 56-62.（他评量表）"
     },
     {
-      "key": "PROMIS-Dep-8a",
+      "key": "PROMIS-Dep-8b",
       "name": "PROMIS 情绪痛苦—抑郁简表 (8 题成人版)",
       "category": "抑郁与情绪",
       "mode": "self",
       "dsm5tr": true,
       "dsm5tr_source_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
       "dsm5tr_pdf_url": "https://www.psychiatry.org/getContentAsset/4326c940-f414-4f2c-acec-bd8299a3cf14/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/APA-DSM5TR-Level2DepressionAdult?language=en",
-      "data_file": "data/scales/promis_dep_8a.json",
+      "data_file": "data/scales/promis_dep_8b.json",
       "official_url": "https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures",
       "source_note": "PROMIS Health Organization (PHO) & PROMIS Cooperative Group (2008–2012); APA DSM-5-TR Level 2—Depression—Adult (Short Form 8b)。中文授权译本来源：北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」（APA 授权，仅限科研与临床教育参考）。"
     },
@@ -112,8 +104,6 @@
       "category": "焦虑、惊恐与恐惧",
       "mode": "self",
       "data_file": "data/scales/gad7.json",
-      "module": "logic.scales.gad7",
-      "questions_per_page": 7,
       "official_url": "https://www.phqscreeners.com/",
       "source_note": "出处：Spitzer R L, Kroenke K, Williams J B W, Löwe B (2006). A brief measure for assessing generalized anxiety disorder: the GAD-7. Archives of Internal Medicine, 166(10): 1092-1097."
     },
@@ -123,8 +113,6 @@
       "category": "焦虑、惊恐与恐惧",
       "mode": "self",
       "data_file": "data/scales/sas.json",
-      "module": "logic.scales.sas",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/5172928/",
       "source_note": "出处：Zung W W K (1971). A rating instrument for anxiety disorders. Psychosomatics, 12(6): 371-379. 含 15 道正向计分题与 5 道反向计分题。"
     },
@@ -134,7 +122,6 @@
       "category": "焦虑、惊恐与恐惧",
       "mode": "clinician",
       "data_file": "data/scales/hama.json",
-      "questions_per_page": 7,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/13638508/",
       "source_note": "出处：Hamilton M (1959). The assessment of anxiety states by rating. British Journal of Medical Psychology, 32(1): 50-55.（他评量表）"
     },
@@ -216,7 +203,6 @@
       "category": "社交焦虑",
       "mode": "self",
       "data_file": "data/scales/sad.json",
-      "questions_per_page": 7,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/5810590/",
       "source_note": "出处：Watson D, Friend R (1969). Measurement of social-evaluative anxiety. Journal of Consulting and Clinical Psychology, 33(4): 448-457."
     },
@@ -226,7 +212,6 @@
       "category": "社交焦虑",
       "mode": "self",
       "data_file": "data/scales/sias.json",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/9670605/",
       "source_note": "出处：Mattick R P, Clarke J C (1998). Development and validation of measures of social phobia scrutiny fear and social interaction anxiety. Behaviour Research and Therapy, 36(4): 455-470."
     },
@@ -236,7 +221,6 @@
       "category": "社交焦虑",
       "mode": "self",
       "data_file": "data/scales/sps.json",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/9670605/",
       "source_note": "出处：Mattick R P, Clarke J C (1998). Development and validation of measures of social phobia scrutiny fear and social interaction anxiety. Behaviour Research and Therapy, 36(4): 455-470."
     },
@@ -258,7 +242,6 @@
       "category": "强迫相关",
       "mode": "clinician",
       "data_file": "data/scales/ybocs.json",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/2684084/",
       "source_note": "出处：Goodman W K, Price L H, Rasmussen S A, et al. (1989). The Yale-Brown Obsessive Compulsive Scale. Archives of General Psychiatry, 46(11): 1006-1011.（他评量表）"
     },
@@ -268,7 +251,6 @@
       "category": "强迫相关",
       "mode": "self",
       "data_file": "data/scales/ocir.json",
-      "questions_per_page": 6,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/12501574/",
       "source_note": "出处：Foa E B, Huppert J D, Leiberg S, et al. (2002). The Obsessive-Compulsive Inventory: development and validation of a short version. Psychological Assessment, 14(4): 485-496."
     },
@@ -278,7 +260,6 @@
       "category": "强迫相关",
       "mode": "self",
       "data_file": "data/scales/obq44.json",
-      "questions_per_page": 11,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/16299894/",
       "source_note": "出处：OCCWG (2005). Psychometric validation of the obsessive belief questionnaire. Behaviour Research and Therapy, 43(11): 1527-1542."
     },
@@ -300,7 +281,6 @@
       "category": "创伤、应激与解离",
       "mode": "self",
       "data_file": "data/scales/pcl5.json",
-      "questions_per_page": 5,
       "official_url": "https://www.ptsd.va.gov/professional/assessment/adult-sr/ptsd-checklist.asp",
       "source_note": "出处：Weathers F W, et al. (2013). The PTSD Checklist for DSM-5 (PCL-5). National Center for PTSD（美国国家 PTSD 中心公有领域量表）。"
     },
@@ -346,7 +326,6 @@
       "category": "双相谱系",
       "mode": "clinician",
       "data_file": "data/scales/ymrs.json",
-      "questions_per_page": 6,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/728692/",
       "source_note": "出处：Young R C, Biggs J T, Ziegler V E, Meyer D A (1978). A rating scale for mania. British Journal of Psychiatry, 133(5): 429-435.（他评量表）"
     },
@@ -356,7 +335,6 @@
       "category": "双相谱系",
       "mode": "self",
       "data_file": "data/scales/hcl32.json",
-      "questions_per_page": 8,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/16125784/",
       "source_note": "出处：Angst J, Adolfsson R, Benazzi F, et al. (2005). The HCL-32: towards a self-assessment tool for hypomanic symptoms in outpatients. Journal of Affective Disorders, 88(2): 217-233."
     },
@@ -366,8 +344,6 @@
       "category": "双相谱系",
       "mode": "self",
       "data_file": "data/scales/mdq.json",
-      "module": "logic.scales.mdq",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/11058490/",
       "source_note": "出处：Hirschfeld R M, Williams J B, Spitzer R L, et al. (2000). Development and validation of the Mood Disorder Questionnaire. American Journal of Psychiatry, 157(11): 1873-1875."
     },
@@ -377,7 +353,6 @@
       "category": "双相谱系",
       "mode": "self",
       "data_file": "data/scales/bsds.json",
-      "questions_per_page": 7,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/15708426/",
       "source_note": "出处：Ghaemi S N, Miller C J, Berv D A, et al. (2005). The Bipolar Spectrum Diagnostic Scale. Journal of Affective Disorders, 84(2-3): 273-277."
     },
@@ -399,7 +374,6 @@
       "category": "睡眠与躯体",
       "mode": "self",
       "data_file": "data/scales/ais.json",
-      "questions_per_page": 8,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/11033374/",
       "source_note": "出处：Soldatos C R, Dikeos D G, Paparrigopoulos T J (2000). Athens Insomnia Scale. Journal of Psychosomatic Research, 48(6): 555-560."
     },
@@ -409,8 +383,6 @@
       "category": "睡眠与躯体",
       "mode": "self",
       "data_file": "data/scales/psqi.json",
-      "module": "logic.scales.psqi",
-      "questions_per_page": 6,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/2748771/",
       "source_note": "出处：Buysse D J, Reynolds C F, Monk T H, et al. (1989). The Pittsburgh Sleep Quality Index. Psychiatry Research, 28(2): 193-213."
     },
@@ -432,7 +404,6 @@
       "category": "睡眠与躯体",
       "mode": "self",
       "data_file": "data/scales/sss.json",
-      "questions_per_page": 5,
       "official_url": "https://pubmed.ncbi.nlm.nih.gov/31558447/",
       "source_note": "出处：庄琦, 毛家亮, 李春波 等（2010）. 躯体化症状自评量表的初步编制及信度和效度研究. 中华行为医学与脑科学杂志, 19(9): 847-849; Jiang M, Zhang W, Su X, et al. (2019). Identifying and measuring the severity of somatic symptom disorder using the Self-reported Somatic Symptom Scale-China (SSS-CN). BMJ Open, 9: e024290."
     },
@@ -490,7 +461,6 @@
       "category": "人格与职业倾向",
       "mode": "self",
       "data_file": "data/scales/bigfive.json",
-      "questions_per_page": 10,
       "official_url": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
       "source_note": "出处：Goldberg L R (1992). The development of markers for the Big-Five factor structure. Psychological Assessment, 4(1): 26-42; International Personality Item Pool (IPIP-50)."
     },
@@ -500,8 +470,6 @@
       "category": "人格与职业倾向",
       "mode": "self",
       "data_file": "data/scales/onet_ip.json",
-      "module": "logic.scales.onet_ip",
-      "questions_per_page": 6,
       "official_url": "https://www.onetcenter.org/IP.html",
       "source_note": "出处：Rounds J, Su R, Lewis P, Rivkin D (2010). O*NET Interest Profiler Short Form Psychometric Characteristics. National Center for O*NET Development (CC BY 4.0)."
     },
@@ -511,8 +479,6 @@
       "category": "人格与职业倾向",
       "mode": "self",
       "data_file": "data/scales/enneagram.json",
-      "module": "logic.scales.enneagram",
-      "questions_per_page": 9,
       "official_url": "https://www.enneagraminstitute.com/type-descriptions/",
       "source_note": "出处：基于 Riso-Hudson 九型人格核心动机理论编制（参考 The Enneagram Institute 官方型格说明）。"
     },
@@ -522,7 +488,6 @@
       "category": "情绪智力",
       "mode": "self",
       "data_file": "data/scales/eis.json",
-      "questions_per_page": 11,
       "official_url": "https://doi.org/10.1016/S0191-8869(98)00001-4",
       "source_note": "出处：Schutte N S et al. (1998). Development and validation of a measure of emotional intelligence. Personality and Individual Differences, 25(2): 167-177."
     }

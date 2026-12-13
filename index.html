@@ -218,7 +218,7 @@ footer {
       <a href="#brumalspark">专栏文章</a>
       <a href="knowledge.html">知识网络</a>
       <a href="manuals.html">诊断手册</a>
-      <a href="#resources">End gender apartheid</a>
+      <a href="resources.html">End gender apartheid</a>
       <a href="nepal-aid.html">尼泊尔灾后援助</a>
     </div>
   </nav>
@@ -394,7 +394,7 @@ footer {
   }
 
   document.addEventListener('mousemove', (e) => {
-    if (e.target.closest('.gl-card') || e.target.closest('.tilt-card:not(.placeholder)')) {
+    if (e.target.closest('.gl-card') || e.target.closest('.tilt-card')) {
       if (!orbVisible) { orbVisible = true; orb.style.opacity = 1; orb.style.visibility = 'visible'; }
       orb.style.left = e.clientX + 'px';
       orb.style.top = e.clientY + 'px';
@@ -405,7 +405,7 @@ footer {
   document.documentElement.addEventListener('mouseleave', hideOrb);
   window.addEventListener('scroll', hideOrb, { passive: true });
 
-  document.querySelectorAll('.tilt-card:not(.placeholder)').forEach(card => {
+  document.querySelectorAll('.tilt-card').forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;

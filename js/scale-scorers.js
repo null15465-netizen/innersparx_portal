@@ -1,8 +1,9 @@
 /**
  * InnerSparx 原生心理量表计分引擎与导出工具（ES Module，零依赖）
- * 严格与原 PsyQuiz Python 引擎保持 100% 算法一致性：
- * - 17 项配置驱动量表：calculateFromConfig
- * - 9 项专用模块：PHQ-9, GAD-7, SDS, SAS, SCL-90, MDQ, PSQI, ONET-IP, Enneagram-Open
+ * 覆盖全部 46 项在线量表：
+ * - 配置驱动通用引擎：calculateFromConfig（含正反向计分、子量表、临床他评横幅）
+ * - 9 项经典专用模块：PHQ-9, GAD-7, SDS, SAS, SCL-90, MDQ, PSQI, ONET-IP, Enneagram-Open
+ * - 5 类 DSM-5-TR 专用引擎：Level 1 跨诊断 13 领域、PROMIS T 分查表、五级均分严重度、NIDA-ASSIST、PID-5 完整版 220 题
  */
 
 export const SEVERITY_COLORS = {
@@ -57,14 +58,29 @@ export function renderOfficialFooter(officialUrl = "", sourceNote = "", dsmMeta 
   return parts.join("");
 }
 
+const SCALE_KEY_ALIASES = {
+  promisdep8a: "promisdep8b",
+};
+
 export function resolveScaleKey(queryScale, scaleKeys) {
   if (!scaleKeys || !scaleKeys.length) return -1;
   const raw = String(queryScale ?? "").trim();
   if (!raw) return 0;
   const norm = (s) => String(s).toLowerCase().replace(/[\s_-]+/g, "");
-  const target = norm(raw);
+  const normalized = norm(raw);
+  const target = SCALE_KEY_ALIASES[normalized] || normalized;
   const idx = scaleKeys.findIndex((k) => norm(k) === target);
   return idx >= 0 ? idx : 0;
+}
+
+export function isKnownScaleKey(queryScale, scaleKeys) {
+  if (!scaleKeys || !scaleKeys.length) return false;
+  const raw = String(queryScale ?? "").trim();
+  if (!raw) return true;
+  const norm = (s) => String(s).toLowerCase().replace(/[\s_-]+/g, "");
+  const normalized = norm(raw);
+  const target = SCALE_KEY_ALIASES[normalized] || normalized;
+  return scaleKeys.some((k) => norm(k) === target);
 }
 
 export function safeFilenamePart(text, fallback = "匿名") {
@@ -145,7 +161,7 @@ export function assembleExportCsvRows(scaleName, userId, currentTime, result) {
 
   const parsedHeaders = parseCsvLines(result.csv_header || "");
   const extraHeaders = parsedHeaders.filter(
-    (r) => r.length > 0 && r[0].trim() !== "评估量表"
+    (r) => r.length > 0 && !(r.length <= 2 && r[0].trim() === "评估量表")
   );
   const parsedBody = parseCsvLines(result.csv_rows || "");
 
@@ -257,14 +273,14 @@ export function calculateFromConfig(scores, scaleConfig) {
       rowsHtml.push(
         `<tr><td>${escapeHtml(subName)}</td><td>${subSum}</td><td>${subMean.toFixed(2)}</td><td>${escapeHtml(subSev)}</td></tr>`
       );
-      csvLines.push(`维度: ${subName},${subSum},${subMean.toFixed(2)},${csvCell(subSev)}`);
+      csvLines.push(`${csvCell(`维度: ${subName}`)},${subSum},${subMean.toFixed(2)},${csvCell(subSev)}`);
     }
 
     totalScore = Math.round(rawSum * multiplier);
     picked = pickBand(totalScore, bandsCfg);
     subscaleRowsHtml = `
       <div class="report-section">
-        <div class="report-section-title">各维度得分详情</div>
+        <h2 class="report-section-title">各维度得分详情</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -297,7 +313,7 @@ export function calculateFromConfig(scores, scaleConfig) {
     <div class="clinical-report-container">
       ${clinicianNote}
       <div class="report-section">
-        <div class="report-section-title">评估结果报告</div>
+        <h2 class="report-section-title">评估结果报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore}</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
@@ -367,7 +383,7 @@ function calculatePHQ9(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">评估结果报告</div>
+        <h2 class="report-section-title">评估结果报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore}</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
@@ -422,7 +438,7 @@ function calculateGAD7(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">评估结果报告</div>
+        <h2 class="report-section-title">评估结果报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore}</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
@@ -480,7 +496,7 @@ function calculateSDS(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">评估结果报告</div>
+        <h2 class="report-section-title">评估结果报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${standardScore}</span>
           <span class="report-severity" style="color: ${accent};">${severity} (标准分)</span>
@@ -539,7 +555,7 @@ function calculateSAS(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">评估结果报告</div>
+        <h2 class="report-section-title">评估结果报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${standardScore}</span>
           <span class="report-severity" style="color: ${accent};">${severity} (标准分)</span>
@@ -697,7 +713,7 @@ function calculateSCL90(scores, cfg = {}) {
       const fData = factorsReport[fName];
       return (
         `<div class="factor-desc-card">` +
-        `<h4>${fName}</h4>` +
+        `<h3>${fName}</h3>` +
         `<p class="factor-score-line">您的得分为 ${fData.total} 分 (均分 ${fData.mean.toFixed(2)})</p>` +
         `<p class="factor-desc-text">总分范围在 ${range} 分之间。${desc}</p>` +
         `</div>`
@@ -717,11 +733,11 @@ function calculateSCL90(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">总评估结果报告</div>
+        <h2 class="report-section-title">总评估结果报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore}</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -729,10 +745,10 @@ function calculateSCL90(scores, cfg = {}) {
             </thead>
             <tbody>
               <tr><td>总分</td><td class="${totalClass}">${totalScore}</td><td class="${totalClass}">${isTotalPos ? "阳性" : "阴性"}</td><td>90~450</td></tr>
-              <tr><td>总症状指数</td><td class="${gsiClass}">${gsi}</td><td class="${gsiClass}">${severity}</td><td>1~5</td></tr>
+              <tr><td>总症状指数</td><td class="${gsiClass}">${gsi.toFixed(2)}</td><td class="${gsiClass}">${severity}</td><td>1~5</td></tr>
               <tr><td>阳性项目数</td><td class="${countClass}">${posCount}</td><td class="${countClass}">${isCountPos ? "阳性" : "阴性"}</td><td>0~90</td></tr>
               <tr><td>阴性项目数</td><td>${negCount}</td><td>-</td><td>0~90</td></tr>
-              <tr><td>阳性症状均分</td><td>${psdi}</td><td>-</td><td>1~5</td></tr>
+              <tr><td>阳性症状均分</td><td>${psdi.toFixed(2)}</td><td>-</td><td>1~5</td></tr>
             </tbody>
           </table>
         </div>
@@ -742,7 +758,7 @@ function calculateSCL90(scores, cfg = {}) {
       </div>
 
       <div class="report-section">
-        <div class="report-section-title">各项症状评估结果报告</div>
+        <h2 class="report-section-title">各项症状评估结果报告</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>因子</th><th>总分</th><th>均分</th><th>结果</th><th>M±SD</th></tr></thead>
@@ -752,7 +768,7 @@ function calculateSCL90(scores, cfg = {}) {
       </div>
 
       <div class="report-section">
-        <div class="report-section-title">全国正常人常模对比（金华等，1986，N=1388）</div>
+        <h2 class="report-section-title">全国正常人常模对比（金华等，1986，N=1388）</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>项目 / 因子</th><th>常模均值</th><th>我的结果</th><th>差值</th></tr></thead>
@@ -762,7 +778,7 @@ function calculateSCL90(scores, cfg = {}) {
       </div>
 
       <div class="report-section">
-        <div class="report-section-title">因子说明</div>
+        <h2 class="report-section-title">因子说明</h2>
         ${descCardsHtml}
       </div>
       ${footerHtml}
@@ -829,11 +845,11 @@ function calculateMDQ(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">MDQ 三条件联合筛查结果</div>
+        <h2 class="report-section-title">MDQ 三条件联合筛查结果</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${symptomCount} / 13</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>MDQ 标准条件</th><th>您的结果</th><th>达标要求</th><th>判定</th></tr></thead>
@@ -942,11 +958,11 @@ function calculatePSQI(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">PSQI 七成分评估结果</div>
+        <h2 class="report-section-title">PSQI 七成分评估结果</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore} / 21</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>睡眠质量成分</th><th>成分得分</th><th>分值范围</th></tr></thead>
@@ -1007,11 +1023,11 @@ function calculateOnetIP(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">霍兰德 RIASEC 职业兴趣剖面</div>
+        <h2 class="report-section-title">霍兰德 RIASEC 职业兴趣剖面</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent}; letter-spacing: 0.16em;">${hollandCode}</span>
           <span class="report-severity" style="color: ${accent};">三字母职业兴趣代码（按得分由高到低）</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>兴趣维度</th><th>得分 (5-25)</th><th>典型活动与工作偏好特征</th></tr></thead>
@@ -1020,7 +1036,7 @@ function calculateOnetIP(scores, cfg = {}) {
         </div>
       </div>
       <div class="report-section">
-        <div class="report-section-title">职业规划参考建议</div>
+        <h2 class="report-section-title">职业规划参考建议</h2>
         <p class="report-suggestion">
           您的主导三位霍兰德兴趣代码为 <strong>${hollandCode}</strong>。得分最高的三个维度共同构成了您最容易获得内在心流与满足感的工作环境类型，可在 O*NET Career Exploration 中使用该代码检索匹配职业族。
         </p>
@@ -1088,11 +1104,11 @@ function calculateEnneagram(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">九型人格倾向剖面</div>
+        <h2 class="report-section-title">九型人格倾向剖面</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${wingCode}</span>
           <span class="report-severity" style="color: ${accent};">主型：${pNum}号（${primary.name}）</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>人格型格</th><th>得分 (4-20)</th><th>核心动机与行为特征</th></tr></thead>
@@ -1101,7 +1117,7 @@ function calculateEnneagram(scores, cfg = {}) {
         </div>
       </div>
       <div class="report-section">
-        <div class="report-section-title">探索提示</div>
+        <h2 class="report-section-title">探索提示</h2>
         <p class="report-suggestion">
           问卷得分最高的类型可作为九型人格自我观察的起点，本结果提示 <strong>${wingCode}</strong> 倾向最为突出。由于不同人的防御与整合水平不同，若得分接近（相差 1-2 分），建议对照各自“核心恐惧与核心渴望”进一步辨别主型。
         </p>
@@ -1181,7 +1197,7 @@ function calculateDsm5Level1Adult(scores, cfg = {}) {
     <div class="clinical-report-container">
       ${safetyHtml}
       <div class="report-section">
-        <div class="report-section-title">跨诊断一级筛查总览</div>
+        <h2 class="report-section-title">跨诊断一级筛查总览</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${triggeredList.length} / 13</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
@@ -1191,7 +1207,7 @@ function calculateDsm5Level1Adult(scores, cfg = {}) {
         </div>
       </div>
       <div class="report-section">
-        <div class="report-section-title">13 领域最高分与二级追踪建议</div>
+        <h2 class="report-section-title">13 领域最高分与二级追踪建议</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1211,12 +1227,12 @@ function calculateDsm5Level1Adult(scores, cfg = {}) {
     </div>
   `;
 
-  const csvHeader = "评估量表,领域编号与名称,领域最高分,触发阈值,筛查状态\n";
+  const csvHeader = "领域编号与名称,领域最高分,触发阈值,筛查状态\n";
   const csvRows =
     domainResults
       .map(
         (d) =>
-          `${csvCell(scaleName)},${csvCell(`${d.code}. ${d.name}`)},${d.highest},${d.threshold},${csvCell(d.triggered ? "达到进一步评估阈值" : "未达阈值")}`
+          `${csvCell(`${d.code}. ${d.name}`)},${d.highest},${d.threshold},${csvCell(d.triggered ? "达到进一步评估阈值" : "未达阈值")}`
       )
       .join("\n") + "\n";
 
@@ -1269,11 +1285,11 @@ function calculatePromisTScore(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">PROMIS 标准化 T 分评估报告</div>
+        <h2 class="report-section-title">PROMIS 标准化 T 分评估报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">T = ${tScore.toFixed(1)}</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1307,8 +1323,8 @@ function calculatePromisTScore(scores, cfg = {}) {
     total_score: rawSum,
     severity,
     html_report: htmlReport,
-    csv_header: "评估量表,原始总分,PROMIS_T分,标准误SE,严重度分级\n",
-    csv_rows: `${csvCell(scaleName)},${rawSum},${tScore.toFixed(1)},${se.toFixed(1)},${csvCell(severity)}\n`,
+    csv_header: "原始总分,PROMIS_T分,标准误SE,严重度分级\n",
+    csv_rows: `${rawSum},${tScore.toFixed(1)},${se.toFixed(1)},${csvCell(severity)}\n`,
   };
 }
 
@@ -1333,11 +1349,11 @@ function calculateDsm5AverageSeverity(scores, cfg = {}) {
     <div class="clinical-report-container">
       ${cutoffBanner}
       <div class="report-section">
-        <div class="report-section-title">严重程度评估报告</div>
+        <h2 class="report-section-title">严重程度评估报告</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${avgScore.toFixed(2)} / 4.00</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
-        </div>
+        </h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1369,8 +1385,8 @@ function calculateDsm5AverageSeverity(scores, cfg = {}) {
     total_score: totalScore,
     severity,
     html_report: htmlReport,
-    csv_header: "评估量表,原始总分,五级平均分,严重度分级\n",
-    csv_rows: `${csvCell(scaleName)},${totalScore},${avgScore.toFixed(2)},${csvCell(severity)}\n`,
+    csv_header: "原始总分,五级平均分,严重度分级\n",
+    csv_rows: `${totalScore},${avgScore.toFixed(2)},${csvCell(severity)}\n`,
   };
 }
 
@@ -1412,7 +1428,7 @@ function calculateDsm5NidaAssist(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">物质使用筛查结果总览</div>
+        <h2 class="report-section-title">物质使用筛查结果总览</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${positiveItems.length} / ${questions.length}</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
@@ -1423,7 +1439,7 @@ function calculateDsm5NidaAssist(scores, cfg = {}) {
         </div>
       </div>
       <div class="report-section">
-        <div class="report-section-title">10 类物质逐项独立筛查明细</div>
+        <h2 class="report-section-title">10 类物质逐项独立筛查明细</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1437,10 +1453,10 @@ function calculateDsm5NidaAssist(scores, cfg = {}) {
     </div>
   `;
 
-  const csvHeader = "评估量表,物质类别,得分,近两周频率\n";
+  const csvHeader = "物质类别,得分,近两周频率\n";
   const csvRows =
     questions
-      .map((q, idx) => `${csvCell(scaleName)},${csvCell(q.text)},${scores[idx]},${csvCell(freqLabels[scores[idx]])}`)
+      .map((q, idx) => `${csvCell(q.text)},${scores[idx]},${csvCell(freqLabels[scores[idx]])}`)
       .join("\n") + "\n";
 
   return {
@@ -1506,7 +1522,7 @@ function calculatePid5Full(scores, cfg = {}) {
   const htmlReport = `
     <div class="clinical-report-container">
       <div class="report-section">
-        <div class="report-section-title">PID-5 完整版五大维度与 25 特质面总览</div>
+        <h2 class="report-section-title">PID-5 完整版五大维度与 25 特质面总览</h2>
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${overallAvg.toFixed(2)} / 3.00</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
@@ -1516,7 +1532,7 @@ function calculatePid5Full(scores, cfg = {}) {
         </div>
       </div>
       <div class="report-section">
-        <div class="report-section-title">五大高阶人格特质维度（APA 三元组公式）</div>
+        <h2 class="report-section-title">五大高阶人格特质维度（APA 三元组公式）</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1527,7 +1543,7 @@ function calculatePid5Full(scores, cfg = {}) {
         </div>
       </div>
       <div class="report-section">
-        <div class="report-section-title">25 个人格特质面明细（按均分由高到低）</div>
+        <h2 class="report-section-title">25 个人格特质面明细（按均分由高到低）</h2>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>

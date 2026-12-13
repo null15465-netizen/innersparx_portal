@@ -189,26 +189,26 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
         <input id="scaleSearch" type="search" placeholder="检索量表简称、中文名或维度（如 PHQ-9、DSM-5、PROMIS、PID-5、惊恐、解离）" aria-label="检索量表">
       </div>
       <div class="mode-filters" role="group" aria-label="按施测模式与来源筛选">
-        <button class="filter-btn active" type="button" data-mode="all">全部模式</button>
-        <button class="filter-btn" type="button" data-mode="self">自评量表 (41)</button>
-        <button class="filter-btn" type="button" data-mode="clinician">临床他评 (5)</button>
+        <button class="filter-btn active" type="button" data-mode="all" aria-pressed="true">全部模式</button>
+        <button class="filter-btn" type="button" data-mode="self" aria-pressed="false">自评量表 (41)</button>
+        <button class="filter-btn" type="button" data-mode="clinician" aria-pressed="false">临床他评 (5)</button>
         <button class="filter-btn dsm-toggle" type="button" id="dsmOnlyBtn" aria-pressed="false">仅看 DSM-5-TR 收录 (21)</button>
       </div>
       <span class="result-meta" id="resultMeta">当前显示 46 项</span>
     </div>
     <div class="cat-filters" role="group" aria-label="按类别导航筛选">
-      <button class="filter-btn active" type="button" data-cat="全部量表">全部类别</button>
-      <button class="filter-btn" type="button" data-cat="综合与跨诊断筛查">综合与跨诊断筛查</button>
-      <button class="filter-btn" type="button" data-cat="抑郁与情绪">抑郁与情绪</button>
-      <button class="filter-btn" type="button" data-cat="焦虑、惊恐与恐惧">焦虑、惊恐与恐惧</button>
-      <button class="filter-btn" type="button" data-cat="社交焦虑">社交焦虑</button>
-      <button class="filter-btn" type="button" data-cat="强迫相关">强迫相关</button>
-      <button class="filter-btn" type="button" data-cat="创伤、应激与解离">创伤、应激与解离</button>
-      <button class="filter-btn" type="button" data-cat="双相谱系">双相谱系</button>
-      <button class="filter-btn" type="button" data-cat="睡眠与躯体">睡眠与躯体</button>
-      <button class="filter-btn" type="button" data-cat="物质使用">物质使用</button>
-      <button class="filter-btn" type="button" data-cat="人格与职业倾向">人格与职业倾向</button>
-      <button class="filter-btn" type="button" data-cat="情绪智力">情绪智力</button>
+      <button class="filter-btn active" type="button" data-cat="全部量表" aria-pressed="true">全部类别</button>
+      <button class="filter-btn" type="button" data-cat="综合与跨诊断筛查" aria-pressed="false">综合与跨诊断筛查</button>
+      <button class="filter-btn" type="button" data-cat="抑郁与情绪" aria-pressed="false">抑郁与情绪</button>
+      <button class="filter-btn" type="button" data-cat="焦虑、惊恐与恐惧" aria-pressed="false">焦虑、惊恐与恐惧</button>
+      <button class="filter-btn" type="button" data-cat="社交焦虑" aria-pressed="false">社交焦虑</button>
+      <button class="filter-btn" type="button" data-cat="强迫相关" aria-pressed="false">强迫相关</button>
+      <button class="filter-btn" type="button" data-cat="创伤、应激与解离" aria-pressed="false">创伤、应激与解离</button>
+      <button class="filter-btn" type="button" data-cat="双相谱系" aria-pressed="false">双相谱系</button>
+      <button class="filter-btn" type="button" data-cat="睡眠与躯体" aria-pressed="false">睡眠与躯体</button>
+      <button class="filter-btn" type="button" data-cat="物质使用" aria-pressed="false">物质使用</button>
+      <button class="filter-btn" type="button" data-cat="人格与职业倾向" aria-pressed="false">人格与职业倾向</button>
+      <button class="filter-btn" type="button" data-cat="情绪智力" aria-pressed="false">情绪智力</button>
     </div>
   </section>
 
@@ -258,7 +258,7 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
           <p>精神科临床评定抑郁严重程度及抗抑郁治疗疗效的金标准他评工具，涵盖焦虑/躯体化、体重、认知障碍、迟滞与睡眠障碍五类因子。</p>
           <span class="start">进入他评录入</span>
         </a>
-        <a class="scale-card" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="promis-dep-8a promis 抑郁 简表 level2 dsm-5 t分" href="scale.html?scale=PROMIS-Dep-8a">
+        <a class="scale-card" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="promis-dep-8b promis-dep-8a promis 抑郁 简表 level2 dsm-5 t分" href="scale.html?scale=PROMIS-Dep-8b">
           <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
           <h3>PROMIS 情绪痛苦—抑郁简表 (8 题成人版)</h3>
           <p>APA DSM-5-TR 二级抑郁追踪量表（PROMIS Short Form 8b），评估过去 7 天内无价值感、无助、悲伤与绝望等纯粹抑郁维度，自动换算标准化 T 分与标准误。</p>
@@ -600,7 +600,11 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
   catBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       activeCat = btn.dataset.cat;
-      catBtns.forEach(b => b.classList.toggle('active', b === btn));
+      catBtns.forEach(b => {
+        const isOn = b === btn;
+        b.classList.toggle('active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
       applyFilters();
     });
   });
@@ -608,7 +612,11 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
   modeBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       activeMode = btn.dataset.mode;
-      modeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      modeBtns.forEach(b => {
+        const isOn = b === btn;
+        b.classList.toggle('active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
       applyFilters();
     });
   });

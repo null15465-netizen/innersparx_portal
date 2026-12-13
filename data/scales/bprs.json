@@ -1,6 +1,6 @@
 {
   "key": "BPRS",
-  "name": "简明精神病评定量表 (BPRS)",
+  "name": "简明精神病评定量表 (BPRS 18 项版)",
   "category": "综合与跨诊断筛查",
   "mode": "clinician",
   "scoring_type": "subscales",

@@ -10,6 +10,28 @@
   const SUPABASE_KEY = "sb_publishable_pAXXAcumSOXlakHjXlzHtw_XTy92maI";
   const ENDPOINT = SUPABASE_URL + "/rest/v1/site_events";
 
+  function isLocalPreview() {
+    try {
+      const params = new URLSearchParams(location.search || "");
+      if (params.get("track_local") === "1") return false;
+      const host = (location.hostname || "").toLowerCase();
+      return (
+        location.protocol === "file:" ||
+        host === "localhost" ||
+        host === "127.0.0.1" ||
+        host === "::1" ||
+        host === ""
+      );
+    } catch (_) {
+      return false;
+    }
+  }
+
+  if (isLocalPreview()) {
+    window.InnerSparxTrack = function () {};
+    return;
+  }
+
   function randomId(prefix) {
     const chars = "abcdefghijklmnopqrstuvwxyz0123456789";
     let out = prefix + "_";

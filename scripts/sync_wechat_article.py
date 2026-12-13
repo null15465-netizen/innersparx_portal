@@ -421,8 +421,6 @@ def guess_img_ext(img_url: str, content_type: str) -> str:
 
 def download_images(images: list[str], slug: str, body_html: str) -> tuple[str, int]:
     target_dir = IMG_ARTICLES_DIR / slug
-    if target_dir.exists():
-        shutil.rmtree(target_dir)
     if not images:
         return body_html, 0
 
@@ -450,8 +448,6 @@ def download_images(images: list[str], slug: str, body_html: str) -> tuple[str, 
             print(f"[WARN] 图片 {idx} 下载失败（{exc}），保留原链接。", file=sys.stderr)
             body_html = body_html.replace(placeholder, html.escape(img_url, quote=True))
 
-    if saved == 0 and target_dir.exists():
-        shutil.rmtree(target_dir)
     return body_html, saved
 
 
@@ -483,7 +479,6 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
     summary_esc = html.escape(meta.get("summary", ""), quote=True)
     author_esc = html.escape(meta["author"])
     date_esc = html.escape(meta["date"])
-    tag_esc = html.escape(meta["tag"])
     read_min = estimate_reading_minutes(body_html)
     year = _current_year()
 
@@ -700,7 +695,7 @@ footer {{
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
-<script src="../js/site-tracker.js" defer></script>
+<script src="js/site-tracker.js" defer></script>
 </body>
 </html>
 """
@@ -718,7 +713,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
         cards.append(
             f'      <a class="article-card" href="{html.escape(href, quote=True)}"{target_attr}>\n'
             f'        <span class="meta">{html.escape(meta_line)}</span>\n'
-            f'        <h3>{html.escape(item["title"])}</h3>\n'
+            f'        <h2>{html.escape(item["title"])}</h2>\n'
             f'        <p>{html.escape(item["summary"])}</p>\n'
             f'        <span class="read">阅读全文</span>\n'
             f'      </a>'
@@ -777,7 +772,7 @@ main {{ max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 4vw 5rem; f
 }}
 .article-card:hover {{ border-color: rgba(168,191,174,.4); background: rgba(241,237,225,.065); transform: translateY(-3px); }}
 .article-card .meta {{ font-size: .8rem; letter-spacing: .22em; color: #93a99b; }}
-.article-card h3 {{ font-size: 1.32rem; font-weight: 600; line-height: 1.4; }}
+.article-card h2 {{ font-size: 1.32rem; font-weight: 600; line-height: 1.4; }}
 .article-card p {{ font-size: .92rem; line-height: 1.85; color: #a9b8ad; }}
 .article-card .read {{
   margin-top: auto; padding-top: .6rem;
@@ -826,7 +821,7 @@ footer {{
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
-<script src="../js/site-tracker.js" defer></script>
+<script src="js/site-tracker.js" defer></script>
 </body>
 </html>
 """
@@ -842,7 +837,7 @@ def render_index_cards(articles: list[dict[str, Any]]) -> str:
         meta_line = f'\n        <span class="num">{html.escape(date_str)}</span>' if date_str else ""
         lines.append(
             f'      <a class="tilt-card" href="{html.escape(href, quote=True)}"{target_attr}>{meta_line}\n'
-            f'        <h3>{html.escape(item["title"])}</h3>\n'
+            f'        <h2>{html.escape(item["title"])}</h2>\n'
             f'        <p>{html.escape(item["summary"])}</p>\n'
             f'        <span class="go">阅读全文</span>\n'
             f'      </a>'

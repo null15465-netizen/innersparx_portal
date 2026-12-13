@@ -2,6 +2,11 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
+## [2026-12-13] 全站 26 项深度审计细节修复与无障碍/导出加固
+- **修复核心功能与埋点缺陷**：将 `scale.html` 误置于离线导出模板中的 `site-tracker.js` 移至测评页 `<script type="module">` 之前；修复 `assembleExportCsvRows()` 误过滤 16 项 DSM-5-TR 量表 CSV 明细表头的问题并补全子维度 `csvCell` 转义；修正 `404.html`（`/js/site-tracker.js` + OG 元标签）及 `scripts/sync_wechat_article.py` 根目录 `articles.html` 埋点路径、移除未使用 `tag_esc` 并取消重跑图片时的 `rmtree` 覆盖；为 `loadScale()` 增加 `AbortController` + 请求序号竞态防护、`pushState`/`popstate` 浏览器前进后退同步、非法 `?scale=` 参数回落提示以及本地「重新测试」零重复请求重置；为 `site-tracker.js` 与 `scale-db.js` 增加本地预览环境（`localhost`/`127.0.0.1`/`file:`）默认静默保护。
+- **统一命名、文案、数值与题库细节**：依据 APA 原版 PDF 核验结果将 `PROMIS-Dep-8a` 更名为 `PROMIS-Dep-8b`（保留旧键名自动别名兼容）；统一 `BPRS` 名称为「简明精神病评定量表 (BPRS 18 项版)」、更新 `scale.html` 描述为 46 项、补全 `manuals.html` DSM-5 第 21 章英文名、同步 `nepal-aid.html` 外交部英文口径与 `resources.html` Learn Afghanistan 间歇维护备注、校准 3 篇专栏文章预计阅读时长；统一 `SCL-90` 主表 `gsi`/`psdi` 为 `.toFixed(2)`；统一 6 份 DSM-5-TR 中文题库标点/括号/空格与同族选项用词，清理 `catalog.json` 遗留字段及全站 CRLF 换行符。
+- **完善离线报告、移动端与无障碍体验**：为离线 HTML 报告补齐 `viewport`、完整报告样式类、高对比度白底打印规则及绝对路径二级量表链接；统一全站标题层级（`articles.html` 卡片 `<h2>`、报告分节 `<h2>` 与单 `<h1>`）、修正 `<fieldset>/<legend>` 嵌套结构、移除大块 `aria-live` 过度播报并补齐焦点转移、优化手机端单行横滑导航与 10 字选项纵排阈值、补全 `knowledge.html`/`scales.html` `aria-pressed`、统一全站导航顺序与 `sitemap.xml` 字段风格。
+
 ## [2026-12-13] 收录 20 项 DSM-5-TR 授权中文成人自评量表与全站 46 项统一重分类
 - **归档全部 68 份 APA DSM-5-TR 官方 PDF**：从 APA 官方评估页面完整下载 7 大类 68 份 PDF 至 `docs/dsm5tr-measures/` 并生成元数据索引 `manifest.json` 与 `README.md`。
 - **录入 20 项成人自评量表（严格采用 APA 官方授权中文成品译本）**：采用北京师范大学王建平教授团队与北京大学钟杰副教授团队「DSM-5 在线量表修订项目小组」APA 官方授权中文译本，零自译录入 20 项去重成人自评量表（`DSM5-L1-Adult`、`PROMIS-Dep-8a`、`PROMIS-Ang-5a`、`ASRM`、`PROMIS-Anx-7a`、`PHQ-15`、`PROMIS-Sleep-8b`、`FOCI-B`、`NIDA-ASSIST`、6 项成人焦虑/恐惧障碍严重度量表、`NSESSS-PTSD`、`NSESSS-ASD`、`DES-B`、`PID-5-BF`、`PID-5-Full` 220 题）；`WHODAS 2.0` 因 WHO 明确限制电子化且无公开免费官方简体中文完整文本，按原版 PDF 留存于 `docs/dsm5tr-measures/04-disability-whodas/`。

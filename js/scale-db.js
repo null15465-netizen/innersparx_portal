@@ -24,9 +24,31 @@ export function formatBeijingTimestamp(date = new Date()) {
   );
 }
 
+function isLocalPreviewBrowser() {
+  if (typeof window === "undefined" || !window.location) return false;
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    if (params.get("save_local") === "1") return false;
+    const host = (window.location.hostname || "").toLowerCase();
+    return (
+      window.location.protocol === "file:" ||
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host === ""
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
 export async function saveScaleRecord({ answers, totalScore, severity, userId, scaleKey }) {
   const cleanUserId = String(userId ?? "").trim() || "匿名";
   const targetTable = LEGACY_TABLE_MAP[scaleKey] || "general_scale_records";
+
+  if (isLocalPreviewBrowser()) {
+    return { table: targetTable, userId: cleanUserId, skipped: true };
+  }
 
   const payload = {
     submit_time: formatBeijingTimestamp(),

@@ -126,8 +126,8 @@ footer {
     <a href="index.html" class="brand">InnerSparx</a>
     <div class="nav-links">
       <a href="scales.html">心理测量</a>
-      <a href="articles.html">专栏文章</a>
       <a href="manuals.html">诊断手册</a>
+      <a href="articles.html">专栏文章</a>
       <a href="index.html">返回主页</a>
     </div>
   </nav>
@@ -142,13 +142,13 @@ footer {
       <input type="search" id="kwSearch" class="search-input" placeholder="检索概念或关键词，例如：客体关系、解离、HPA轴、DBT、常模" aria-label="检索知识条目">
       <span class="count-hint" id="countHint">共 5 个板块，24 条笔记</span>
     </div>
-    <div class="tabs" role="tablist" aria-label="知识板块筛选">
-      <button class="tab-btn active" data-domain="all" type="button">全部板块</button>
-      <button class="tab-btn" data-domain="psychodynamic" type="button">心理动力学与精神分析</button>
-      <button class="tab-btn" data-domain="therapy" type="button">治疗流派与临床伦理</button>
-      <button class="tab-btn" data-domain="trauma" type="button">创伤与解离</button>
-      <button class="tab-btn" data-domain="neuro" type="button">精神医学与神经生物</button>
-      <button class="tab-btn" data-domain="methods" type="button">心理测量与实证方法</button>
+    <div class="tabs" role="group" aria-label="知识板块筛选">
+      <button class="tab-btn active" data-domain="all" type="button" aria-pressed="true">全部板块</button>
+      <button class="tab-btn" data-domain="psychodynamic" type="button" aria-pressed="false">心理动力学与精神分析</button>
+      <button class="tab-btn" data-domain="therapy" type="button" aria-pressed="false">治疗流派与临床伦理</button>
+      <button class="tab-btn" data-domain="trauma" type="button" aria-pressed="false">创伤与解离</button>
+      <button class="tab-btn" data-domain="neuro" type="button" aria-pressed="false">精神医学与神经生物</button>
+      <button class="tab-btn" data-domain="methods" type="button" aria-pressed="false">心理测量与实证方法</button>
     </div>
   </section>
 
@@ -377,8 +377,11 @@ footer {
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      buttons.forEach(b => {
+        const isOn = b === btn;
+        b.classList.toggle('active', isOn);
+        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
       activeDomain = btn.getAttribute('data-domain');
       applyFilter();
     });
