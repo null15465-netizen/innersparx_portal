@@ -700,6 +700,7 @@ footer {{
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
+<script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
 """
@@ -825,6 +826,7 @@ footer {{
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
+<script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
 """

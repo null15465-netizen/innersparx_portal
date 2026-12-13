@@ -977,6 +977,14 @@ async function loadScale(scaleKey, pushHistory = false) {
     answers = new Array(cfg.questions.length).fill(null);
 
     document.title = `${cfg.name} - InnerSparx`;
+    if (window.InnerSparxTrack) {
+      window.InnerSparxTrack("scale_open", {
+        page_path: `/scale.html?scale=${encodeURIComponent(entry.key)}`,
+        page_title: `${cfg.name} - InnerSparx`,
+        target_text: cfg.name,
+        meta: { scale_key: entry.key, category: cfg.category || "", mode: cfg.mode || "self" },
+      });
+    }
     scaleTitle.textContent = cfg.name;
     clinicianBanner.style.display = cfg.mode === "clinician" ? "block" : "none";
     const dur = cfg.duration || (entry.key === "SCL-90" ? "10-15" : "2-5");
@@ -1065,6 +1073,7 @@ function buildOfflineHtmlReport({ scaleName, userId, submitTime, htmlReport }) {
     ${htmlReport}
     <div class="footer-copy">© 2026 InnerSparx · 版权归作者所有，未经许可不得复制或分发</div>
   </div>
+<script src="js/site-tracker.js" defer></script>
 </body>
 </html>`;
 }
@@ -1133,6 +1142,21 @@ quizForm.addEventListener("submit", async (e) => {
       result,
     };
 
+    if (window.InnerSparxTrack) {
+      window.InnerSparxTrack("scale_submit", {
+        page_path: `/scale.html?scale=${encodeURIComponent(currentScaleKey)}`,
+        page_title: `${currentScaleConfig.name} - InnerSparx`,
+        target_text: `${currentScaleConfig.name} (${cleanUserId})`,
+        meta: {
+          scale_key: currentScaleKey,
+          scale_name: currentScaleConfig.name,
+          user_id: cleanUserId,
+          total_score: Math.round(Number(result.total_score)),
+          severity: result.severity || "",
+        },
+      });
+    }
+
     reportHeading.textContent = `${currentScaleConfig.name} · 评估报告`;
     repScaleName.textContent = currentScaleConfig.name;
     repUserId.textContent = cleanUserId;
@@ -1186,6 +1210,12 @@ downloadHtmlBtn.addEventListener("click", () => {
   const modPart = safeFilenamePart(lastSubmission.scaleKey, "scale");
   const uidPart = safeFilenamePart(lastSubmission.userId, "匿名");
   triggerDownload(`${modPart}_Report_${uidPart}.html`, htmlDoc, "text/html;charset=utf-8");
+  if (window.InnerSparxTrack) {
+    window.InnerSparxTrack("download_report", {
+      target_text: `${lastSubmission.scaleName} (HTML)`,
+      meta: { scale_key: lastSubmission.scaleKey, format: "html", user_id: lastSubmission.userId },
+    });
+  }
 });
 
 downloadCsvBtn.addEventListener("click", () => {
@@ -1200,6 +1230,12 @@ downloadCsvBtn.addEventListener("click", () => {
   const modPart = safeFilenamePart(lastSubmission.scaleKey, "scale");
   const uidPart = safeFilenamePart(lastSubmission.userId, "匿名");
   triggerDownload(`${modPart}_Data_${uidPart}.csv`, csvStr, "text/csv;charset=utf-8");
+  if (window.InnerSparxTrack) {
+    window.InnerSparxTrack("download_report", {
+      target_text: `${lastSubmission.scaleName} (CSV)`,
+      meta: { scale_key: lastSubmission.scaleKey, format: "csv", user_id: lastSubmission.userId },
+    });
+  }
 });
 
 catSelect.addEventListener("change", () => {
