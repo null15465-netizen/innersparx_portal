@@ -473,23 +473,6 @@ main {
 /* 报告样式 */
 .report-view { display: none; }
 .report-view.visible { display: block; }
-.save-banner {
-  padding: .85rem 1.15rem;
-  border-radius: 12px;
-  margin-bottom: 1.4rem;
-  font-size: .92rem;
-  line-height: 1.7;
-}
-.save-banner.ok {
-  background: rgba(168,191,174,.1);
-  border: 1px solid rgba(168,191,174,.32);
-  color: #c8dacd;
-}
-.save-banner.warn {
-  background: rgba(224,184,107,.12);
-  border: 1px solid rgba(224,184,107,.42);
-  color: #f3e4c3;
-}
 .clinical-report-container {
   display: flex;
   flex-direction: column;
@@ -720,7 +703,6 @@ footer {
 
     <section id="reportView" class="report-view" aria-live="polite">
       <h1 id="reportHeading" class="main-title">评估报告</h1>
-      <div id="saveBanner" class="save-banner ok" style="display: none;"></div>
       <div class="instruction-card">
         <p><strong>评估量表：</strong><span id="repScaleName"></span></p>
         <p><strong>被试代号：</strong><span id="repUserId"></span></p>
@@ -782,7 +764,6 @@ const submitBtn = document.getElementById("submitBtn");
 const resetAnswersBtn = document.getElementById("resetAnswersBtn");
 
 const reportHeading = document.getElementById("reportHeading");
-const saveBanner = document.getElementById("saveBanner");
 const repScaleName = document.getElementById("repScaleName");
 const repUserId = document.getElementById("repUserId");
 const repTime = document.getElementById("repTime");
@@ -1132,7 +1113,6 @@ quizForm.addEventListener("submit", async (e) => {
     const submitTime = formatBeijingTimestamp();
     const result = scoreScale(currentScaleKey, answers.slice(), currentScaleConfig);
 
-    let saveWarning = "";
     try {
       await saveScaleRecord({
         answers: answers.slice(),
@@ -1142,7 +1122,7 @@ quizForm.addEventListener("submit", async (e) => {
         scaleKey: currentScaleKey,
       });
     } catch (dbErr) {
-      saveWarning = `提示：本次评估报告已生成，但云端科研数据库写入暂未完成（${dbErr.message}）。您仍可正常查看与导出离线报告。`;
+      console.warn("云端数据写入未完成：", dbErr);
     }
 
     lastSubmission = {
@@ -1158,16 +1138,6 @@ quizForm.addEventListener("submit", async (e) => {
     repUserId.textContent = cleanUserId;
     repTime.textContent = submitTime;
     reportBody.innerHTML = result.html_report;
-
-    if (saveWarning) {
-      saveBanner.className = "save-banner warn";
-      saveBanner.textContent = saveWarning;
-      saveBanner.style.display = "block";
-    } else {
-      saveBanner.className = "save-banner ok";
-      saveBanner.textContent = "评估结果已加密写入科研数据库（严格保密，仅作统计研究参考）。";
-      saveBanner.style.display = "block";
-    }
 
     quizView.style.display = "none";
     reportView.classList.add("visible");
