@@ -1,0 +1,23 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    # 每 3 天 UTC 04:00（北京时间 12:00）自动触发一次只读心跳，防止 Supabase 免费版 7 天无请求自动暂停
+    - cron: "0 4 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase keepalive_ping RPC
+        run: |
+          status=$(curl -sS -o /tmp/ping_resp.txt -w "%{http_code}" \
+            -X POST "https://vxnfgvgbldbavgtdkbwr.supabase.co/rest/v1/rpc/keepalive_ping" \
+            -H "apikey: sb_publishable_pAXXAcumSOXlakHjXlzHtw_XTy92maI" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "HTTP status: $status"
+          cat /tmp/ping_resp.txt
+          echo ""
+          test "$status" -eq 200

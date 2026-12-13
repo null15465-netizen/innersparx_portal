@@ -1,0 +1,217 @@
+{
+  "key": "AIS",
+  "name": "阿森斯失眠量表 (AIS)",
+  "category": "睡眠与躯体",
+  "mode": "self",
+  "scoring_type": "sum",
+  "questions_per_page": 8,
+  "vertical_options": true,
+  "duration": "2-3",
+  "description": "请评估您在过去 1 个月内（至少每周出现 3 次）睡眠及日间状态的实际体验。",
+  "official_url": "https://pubmed.ncbi.nlm.nih.gov/11033374/",
+  "source_note": "出处：Soldatos C R, Dikeos D G, Paparrigopoulos T J (2000). Athens Insomnia Scale. Journal of Psychosomatic Research, 48(6): 555-560.",
+  "bands": [
+    {
+      "max": 3,
+      "severity": "无失眠障碍",
+      "level": "normal",
+      "suggestion": "总分 0–3 分，提示睡眠质量总体良好，无显著失眠症状。"
+    },
+    {
+      "max": 5,
+      "severity": "可疑失眠（边界区间）",
+      "level": "mild",
+      "suggestion": "总分 4–5 分，处于可疑失眠区间，建议注意规律作息、睡前减少蓝光与咖啡因刺激并持续观察。"
+    },
+    {
+      "max": 12,
+      "severity": "存在失眠症状（轻至中度）",
+      "level": "moderate",
+      "suggestion": "总分达到或超过 6 分（AIS 经典失眠筛查界值），提示存在具有临床意义的失眠困扰，可考虑失眠认知行为治疗（CBT-I）或专业睡眠咨询。"
+    },
+    {
+      "max": null,
+      "severity": "较重失眠症状",
+      "level": "severe",
+      "suggestion": "总分处于较高水平，睡眠结构与日间功能均受明显影响，建议前往睡眠医学科或精神心理科就诊评估。"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "text": "入睡时间（关灯后到实际睡着的时间）",
+      "options": [
+        {
+          "label": "0 分：没有问题（很快入睡）",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微延迟",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著延迟",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重延迟或彻夜未眠",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "夜间苏醒",
+      "options": [
+        {
+          "label": "0 分：没有问题",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微影响",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著问题（多次醒来）",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重问题或彻夜难眠",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "比期望的时间早醒",
+      "options": [
+        {
+          "label": "0 分：没有早醒",
+          "score": 0
+        },
+        {
+          "label": "1 分：稍微早醒",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著早醒",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重早醒或无法再次入睡",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "总睡眠时间",
+      "options": [
+        {
+          "label": "0 分：足够",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微不足",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著不足",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重不足或几乎未睡",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "总睡眠质量（无论睡了多长时间）",
+      "options": [
+        {
+          "label": "0 分：满意",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微不满",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著不满",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重不满",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "白天情绪状态",
+      "options": [
+        {
+          "label": "0 分：正常",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微低落或波动",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著低落或烦躁",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重低落或情绪失控感",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "白天身体与脑力功能状态",
+      "options": [
+        {
+          "label": "0 分：足够应对",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微下降",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著下降",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重下降",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "白天嗜睡情况",
+      "options": [
+        {
+          "label": "0 分：无嗜睡",
+          "score": 0
+        },
+        {
+          "label": "1 分：轻微嗜睡",
+          "score": 1
+        },
+        {
+          "label": "2 分：显著嗜睡",
+          "score": 2
+        },
+        {
+          "label": "3 分：严重嗜睡",
+          "score": 3
+        }
+      ]
+    }
+  ]
+}

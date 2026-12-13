@@ -1,0 +1,67 @@
+{
+  "name": "患者健康问卷抑郁量表 (PHQ-9)",
+  "description": "在过去的两周里，您生活中以下症状出现的频率有多少？",
+  "options": [
+    {
+      "label": "完全不会",
+      "score": 0
+    },
+    {
+      "label": "好几天",
+      "score": 1
+    },
+    {
+      "label": "一半以上的天数",
+      "score": 2
+    },
+    {
+      "label": "几乎每天",
+      "score": 3
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "text": "做事时提不起劲或没有兴趣"
+    },
+    {
+      "id": "q2",
+      "text": "感到心情低落、沮丧或绝望"
+    },
+    {
+      "id": "q3",
+      "text": "入睡困难、睡不安稳或睡眠过多"
+    },
+    {
+      "id": "q4",
+      "text": "感觉疲倦或没有活力"
+    },
+    {
+      "id": "q5",
+      "text": "食欲不振或吃太多"
+    },
+    {
+      "id": "q6",
+      "text": "觉得自己很糟，或觉得自己是个失败者，或让自己/家人失望"
+    },
+    {
+      "id": "q7",
+      "text": "对事物专注有困难，例如阅读报纸或看电视时"
+    },
+    {
+      "id": "q8",
+      "text": "动作或说话速度缓慢到别人已经察觉；或正好相反，烦躁或坐立不安"
+    },
+    {
+      "id": "q9",
+      "text": "有不如死掉或用某种方式伤害自己的念头"
+    }
+  ],
+  "key": "PHQ-9",
+  "category": "抑郁与情绪",
+  "mode": "self",
+  "questions_per_page": 5,
+  "official_url": "https://www.phqscreeners.com/",
+  "source_note": "出处：Kroenke K, Spitzer R L, Williams J B W (2001). The PHQ-9: validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9): 606-613. 基于 DSM-IV 抑郁发作诊断标准编制。",
+  "duration": "2-3"
+}

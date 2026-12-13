@@ -1,0 +1,233 @@
+{
+  "key": "MDQ",
+  "name": "心境障碍问卷 (MDQ)",
+  "category": "双相谱系",
+  "mode": "self",
+  "module": "logic.scales.mdq",
+  "questions_per_page": 5,
+  "duration": "3-5",
+  "description": "请回想您过去是否曾经有一段明显和平常不一样的时期（第 1–13 题为症状条目，第 14 题评估是否同时发生，第 15 题评估功能影响程度）。",
+  "official_url": "https://pubmed.ncbi.nlm.nih.gov/11058490/",
+  "source_note": "出处：Hirschfeld R M, Williams J B, Spitzer R L, et al. (2000). Development and validation of the Mood Disorder Questionnaire. American Journal of Psychiatry, 157(11): 1873-1875.",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "感到情绪异常好或兴奋，以至于别人认为那不像平时的您，或由于过度兴奋而惹出麻烦？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "感到非常易怒，以至于对人大吼大叫，或与人争吵甚至打架？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "比平时感到更加自信？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "比平时睡得少得多，却并不觉得需要更多睡眠？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "比平时话多得多，或者说话速度比平时快得多？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "脑海里的念头飞速闪过，或者觉得思绪根本停不下来？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "极易被周围事物分散注意力，难以集中精力或保持专注？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "比平时精力充沛得多？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "比平时活跃得多，或者做比平时多得多的事情？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "比平时更爱社交或更外向（例如半夜给朋友打电话）？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "对性的兴趣比平时明显增强？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "做出一些平时不会做的事，或者别人认为过度、愚蠢或有风险的事情？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "过度花钱，给自己或家人带来麻烦？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "如果您对以上多道题回答了“是”，其中是否有几项是在同一段时期内同时发生的？",
+      "options": [
+        {
+          "label": "否",
+          "score": 0
+        },
+        {
+          "label": "是",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "这些问题曾对您造成多大程度的影响（如导致不能工作、家庭或经济问题、法律麻烦或与他人冲突）？",
+      "vertical": true,
+      "options": [
+        {
+          "label": "没有问题",
+          "score": 0
+        },
+        {
+          "label": "轻度问题",
+          "score": 1
+        },
+        {
+          "label": "中度问题",
+          "score": 2
+        },
+        {
+          "label": "严重问题",
+          "score": 3
+        }
+      ]
+    }
+  ]
+}

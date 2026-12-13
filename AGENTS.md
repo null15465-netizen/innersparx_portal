@@ -23,7 +23,8 @@
 ## 提醒
 
 - 专栏文章已完全独立于公众号排版与域名：不再保留指向 `mp.weixin.qq.com` 的跳转链接，所有文章均以深墨绿黑 + 米白 + 华文中宋风格存于 `articles/<slug>.html`，配图存于 `img/articles/<slug>/`。
-- 量表卡片链接指向 Streamlit 云端应用，带 `?scale=` 参数直达对应量表（`pss` 问卷已下线）。
+- 全部 26 项量表已原生内置于主站 `scale.html?scale=<KEY>`（题库位于 `data/scales/`，前端计分与只写 Supabase 客户端位于 `js/scale-scorers.js` 与 `js/scale-db.js`），不再跳转到外部 Streamlit 应用。
+- Supabase 云端 6 张活跃量表表统一采用仅允许匿名 `INSERT` 的严格 RLS 策略（禁止外部 `SELECT/UPDATE/DELETE`），并由 `.github/workflows/supabase-keepalive.yml` 每 3 天调用只读 `keepalive_ping` RPC 保活。
 
 ## 公众号文章同步规范
 

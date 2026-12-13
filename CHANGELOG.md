@@ -2,7 +2,12 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
-## [2026-12-13] 文献核验与全站细节检修
+## [2026-12-13] 26 项心理量表原生迁入主站与数据库安全加固
+- **彻底告别 Streamlit 休眠与跨站跳转**：在主站新增原生测评页 `scale.html`、题库目录 `data/scales/`（`catalog.json` + 26 份量表 JSON）、零依赖 ES Module 计分引擎 `js/scale-scorers.js` 与只写数据库客户端 `js/scale-db.js`；将 `index.html` 与 `scales.html` 全部 26 项入口切换为站内直达 `scale.html?scale=<KEY>`。
+- **核心作答体验升级**：全部量表采用单页展开配吸顶实时进度条；点击「提交问卷」存在漏答时自动平滑滚动至第一道未答题并脉冲高亮，同时提供「定位下一道未答题」快捷按钮；被试编号改为选填，留空自动记为「匿名」。
+- **Supabase 全表安全加固与自动保活**：将云端 6 张活跃量表表统一收紧为「仅允许匿名 `INSERT`，禁止外部 `SELECT/UPDATE/DELETE`」，已退役 `pss_records` 彻底锁定仅后台可见；新增只读 `keepalive_ping()` RPC 并配置 `.github/workflows/supabase-keepalive.yml` 每 3 天自动保活。
+
+## [2648259] - 2026-12-13 文献核验与全站细节检修
 - **修正专栏文献引用**：经 CrossRef 核验，更正 `articles/apa2026-psychiatric-safety.html` 参考文献 `[7]` 的页码与 DOI（`23(1): 296`，`DOI: 10.1186/s12982-026-01577-y`）。
 - **清理遗留元数据与路由细节**：移除 `articles/articles.json` 中遗留的 `mp.weixin.qq.com` `source_url` 与旧版 `tag` 字段并同步调整 `scripts/sync_wechat_article.py`；将 `404.html` 改为根相对路径 `/...` 以兼容深层路径 404；统一 `index.html` 5 项量表入口的 `?scale=` 大写规范键名并将顶部导航折行/横滑断点放宽至 `960px`。
 - **修复交互与无障碍细节**：修复 `knowledge.html` 检索无结果时下方「跨领域关联笔记」未同步隐藏的问题；完善 `nepal-aid.html` 国内座机国际区号 `+86`、补充美国领保境外直拨专线 `+1-202-501-4444`、将 TPO Nepal 主链接指向官网 `https://tponepal.org/` 并明确 NDRRMA 7 日异议窗口表述；为 `nepal-aid.html`、`resources.html` 补齐 Open Graph 元标签，同步更新 `AGENTS.md`。

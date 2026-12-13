@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线心理测量 - InnerSparx</title>
+<meta name="description" content="InnerSparx 在线标准化心理测量工具：26 项心理量表站内即时作答、本地精准计分与离线报告导出，免费且严格保密。">
+<meta property="og:title" content="在线心理测量 - InnerSparx">
+<meta property="og:description" content="InnerSparx 站内原生心理测量工具，支持即时计分与 HTML/CSV 离线导出。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0e0c;
+  color: #f1ede1;
+  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #a8bfae;
+  outline-offset: 3px;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
+}
+.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* 顶部导航 */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.25rem 2.2rem;
+  background: linear-gradient(to bottom, rgba(10,14,12,.95), rgba(10,14,12,.72) 78%, transparent);
+}
+.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
+.nav-links { display: flex; gap: 1.6rem; font-size: .92rem; letter-spacing: .12em; color: #a9b8ad; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a { transition: color .2s; white-space: nowrap; }
+.nav-links a:hover { color: #f1ede1; }
+
+/* 主容器 */
+main {
+  max-width: 840px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 6.4rem 1.4rem 4.5rem;
+  flex: 1;
+}
+
+/* 顶部快速切表栏 */
+.switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+  padding: .9rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(241,237,225,.035);
+  border: 1px solid rgba(241,237,225,.12);
+}
+.switcher-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  align-items: center;
+  flex: 1;
+}
+.switcher-bar label {
+  font-size: .86rem;
+  color: #93a99b;
+  white-space: nowrap;
+}
+.switcher-bar select {
+  background: #141a16;
+  color: #f1ede1;
+  border: 1px solid rgba(241,237,225,.2);
+  border-radius: 10px;
+  padding: .48rem .8rem;
+  font-family: inherit;
+  font-size: .9rem;
+  min-width: 140px;
+  max-width: 100%;
+  cursor: pointer;
+}
+.switcher-bar select#scaleSelect { flex: 1 1 240px; }
+.back-list-link {
+  font-size: .86rem;
+  color: #a8bfae;
+  border-bottom: 1px solid rgba(168,191,174,.4);
+  white-space: nowrap;
+}
+.back-list-link:hover { color: #f1ede1; border-bottom-color: #f1ede1; }
+
+/* 标题与说明卡 */
+.main-title {
+  font-size: clamp(1.75rem, 4vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.32;
+  color: #f5f2e9;
+  margin-bottom: 1.4rem;
+}
+
+.clinician-banner {
+  background: rgba(224, 184, 107, 0.12);
+  border: 1px solid rgba(224, 184, 107, 0.42);
+  border-left: 5px solid #e0b86b;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.4rem;
+  color: #f3e4c3;
+  font-size: .96rem;
+  line-height: 1.85;
+}
+
+.instruction-card {
+  background: rgba(241, 237, 225, 0.045);
+  border: 1px solid rgba(241, 237, 225, 0.14);
+  border-radius: 14px;
+  padding: 1.5rem 1.7rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.instruction-card p {
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: .65rem;
+  color: #e6e1d4;
+}
+.instruction-card p:last-child { margin-bottom: 0; }
+
+/* 被试编号（选填） */
+.participant-box {
+  background: rgba(241, 237, 225, 0.035);
+  border: 1px solid rgba(241, 237, 225, 0.12);
+  border-radius: 14px;
+  padding: 1.15rem 1.5rem;
+  margin-bottom: 1.4rem;
+}
+.participant-box label {
+  display: block;
+  font-size: .96rem;
+  color: #dfd9ca;
+  margin-bottom: .55rem;
+}
+.participant-box .optional-hint {
+  color: #93a99b;
+  font-size: .86rem;
+  margin-left: .35rem;
+}
+.participant-box input {
+  width: 100%;
+  padding: .72rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(241,237,225,.2);
+  background: rgba(10,14,12,.72);
+  color: #f1ede1;
+  font-family: inherit;
+  font-size: .98rem;
+  transition: border-color .2s;
+}
+.participant-box input::placeholder { color: #7e8d83; }
+.participant-box input:focus { border-color: #a8bfae; }
+
+/* 顶部吸顶作答进度条与漏答跳转栏 */
+.sticky-progress {
+  position: sticky;
+  top: 4.35rem;
+  z-index: 60;
+  background: rgba(15, 20, 17, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(241,237,225,.14);
+  border-radius: 12px;
+  padding: .78rem 1.15rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 8px 22px rgba(0,0,0,.38);
+}
+.progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  margin-bottom: .5rem;
+  font-size: .9rem;
+}
+.progress-text { color: #d6dfd8; }
+.missing-controls {
+  display: none;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+.missing-controls.visible { display: flex; }
+.missing-count { color: #e8a87c; font-weight: 600; font-size: .88rem; }
+.jump-missing-btn {
+  padding: .34rem .85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232,168,124,.55);
+  background: rgba(232,168,124,.15);
+  color: #f5d6be;
+  font-family: inherit;
+  font-size: .84rem;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.jump-missing-btn:hover { background: #e8a87c; color: #0a0e0c; }
+.progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(241,237,225,.12);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7f9e8a, #a8bfae);
+  border-radius: 999px;
+  transition: width .22s ease;
+}
+
+/* 题目卡片 */
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.q-card {
+  background: rgba(241, 237, 225, 0.045);
+  border: 1px solid rgba(241, 237, 225, 0.14);
+  border-radius: 14px;
+  padding: 1.55rem 1.65rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  transition: border-color .25s, box-shadow .25s, background-color .25s;
+  scroll-margin-top: 9.2rem;
+}
+.q-card.is-answered {
+  border-color: rgba(168, 191, 174, 0.24);
+}
+.q-card.is-missing {
+  border-color: rgba(232, 140, 140, 0.78);
+  background: rgba(232, 140, 140, 0.065);
+  box-shadow: 0 0 0 1px rgba(232, 140, 140, 0.35), 0 8px 26px rgba(0, 0, 0, 0.35);
+}
+@keyframes missingPulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 168, 124, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(232, 168, 124, 0.2); }
+  100% { box-shadow: 0 0 0 1px rgba(232, 140, 140, 0.35); }
+}
+.q-card.pulse-focus {
+  animation: missingPulse 0.9s ease-out 2;
+}
+.q-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .8rem;
+  margin-bottom: 1.15rem;
+}
+.q-title {
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: #f5f2e9;
+  line-height: 1.6;
+}
+.q-missing-tip {
+  display: none;
+  flex-shrink: 0;
+  font-size: .82rem;
+  color: #f2b4b4;
+  padding: .18rem .65rem;
+  border-radius: 999px;
+  background: rgba(232, 140, 140, 0.16);
+  border: 1px solid rgba(232, 140, 140, 0.45);
+  white-space: nowrap;
+}
+.q-card.is-missing .q-missing-tip { display: inline-block; }
+
+/* 横排圆圈选项（2-7 项短标签） */
+.opts-horizontal {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: .35rem;
+  width: 100%;
+}
+.opts-horizontal .opt-label {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 88px;
+  padding: .65rem .35rem;
+  border-radius: 10px;
+  gap: .8rem;
+  transition: background-color .15s ease;
+  position: relative;
+}
+.opts-horizontal .opt-label:hover {
+  background: rgba(168, 191, 174, 0.09);
+}
+.opt-label input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.opts-horizontal .opt-text {
+  font-size: .92rem;
+  color: #c3cec6;
+  text-align: center;
+  line-height: 1.35;
+  margin-bottom: auto;
+  word-break: break-word;
+}
+.opt-circle {
+  display: block;
+  border: 2px solid #a8bfae;
+  border-radius: 50%;
+  background: transparent;
+  flex-shrink: 0;
+  transition: background-color .18s ease, box-shadow .18s ease, border-color .18s ease, transform .15s ease;
+}
+.opt-label:has(input:focus-visible) {
+  outline: 2px solid #a8bfae;
+  outline-offset: 2px;
+}
+.opt-label input:checked ~ .opt-circle {
+  background-color: #a8bfae;
+  border-color: #d7e3da;
+  box-shadow: 0 0 14px rgba(168, 191, 174, 0.5);
+}
+.opt-label input:checked ~ .opt-text {
+  color: #f5f2e9;
+  font-weight: 600;
+}
+
+/* 2-5 项横排渐进圆圈尺寸 */
+.opts-horizontal.count-2 .opt-label:nth-child(1) .opt-circle,
+.opts-horizontal.count-2 .opt-label:nth-child(2) .opt-circle { width: 28px; height: 28px; }
+.opts-horizontal.count-3 .opt-label:nth-child(1) .opt-circle { width: 20px; height: 20px; }
+.opts-horizontal.count-3 .opt-label:nth-child(2) .opt-circle { width: 30px; height: 30px; }
+.opts-horizontal.count-3 .opt-label:nth-child(3) .opt-circle { width: 42px; height: 42px; }
+.opts-horizontal.count-4 .opt-label:nth-child(1) .opt-circle { width: 18px; height: 18px; }
+.opts-horizontal.count-4 .opt-label:nth-child(2) .opt-circle { width: 28px; height: 28px; }
+.opts-horizontal.count-4 .opt-label:nth-child(3) .opt-circle { width: 38px; height: 38px; }
+.opts-horizontal.count-4 .opt-label:nth-child(4) .opt-circle { width: 50px; height: 50px; }
+.opts-horizontal.count-5 .opt-label:nth-child(1) .opt-circle { width: 18px; height: 18px; }
+.opts-horizontal.count-5 .opt-label:nth-child(2) .opt-circle { width: 26px; height: 26px; }
+.opts-horizontal.count-5 .opt-label:nth-child(3) .opt-circle { width: 35px; height: 35px; }
+.opts-horizontal.count-5 .opt-label:nth-child(4) .opt-circle { width: 45px; height: 45px; }
+.opts-horizontal.count-5 .opt-label:nth-child(5) .opt-circle { width: 56px; height: 56px; }
+.opts-horizontal.count-6 .opt-label:nth-child(1) .opt-circle,
+.opts-horizontal.count-7 .opt-label:nth-child(1) .opt-circle { width: 16px; height: 16px; }
+.opts-horizontal.count-6 .opt-label:nth-child(2) .opt-circle,
+.opts-horizontal.count-7 .opt-label:nth-child(2) .opt-circle { width: 22px; height: 22px; }
+.opts-horizontal.count-6 .opt-label:nth-child(3) .opt-circle,
+.opts-horizontal.count-7 .opt-label:nth-child(3) .opt-circle { width: 28px; height: 28px; }
+.opts-horizontal.count-6 .opt-label:nth-child(4) .opt-circle,
+.opts-horizontal.count-7 .opt-label:nth-child(4) .opt-circle { width: 34px; height: 34px; }
+.opts-horizontal.count-6 .opt-label:nth-child(5) .opt-circle,
+.opts-horizontal.count-7 .opt-label:nth-child(5) .opt-circle { width: 40px; height: 40px; }
+.opts-horizontal.count-6 .opt-label:nth-child(6) .opt-circle,
+.opts-horizontal.count-7 .opt-label:nth-child(6) .opt-circle { width: 46px; height: 46px; }
+.opts-horizontal.count-7 .opt-label:nth-child(7) .opt-circle { width: 52px; height: 52px; }
+
+/* 纵排等大圆圈选项（长文本 / 临床他评 / 8+ 选项） */
+.opts-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.opts-vertical .opt-label {
+  cursor: pointer;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .9rem;
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(241,237,225,.08);
+  background: rgba(241,237,225,.02);
+  transition: background-color .15s, border-color .15s;
+  position: relative;
+}
+.opts-vertical .opt-label:hover {
+  background: rgba(168,191,174,.09);
+  border-color: rgba(168,191,174,.28);
+}
+.opts-vertical .opt-label:has(input:checked) {
+  background: rgba(168,191,174,.14);
+  border-color: rgba(168,191,174,.5);
+}
+.opts-vertical .opt-text {
+  font-size: .96rem;
+  color: #d6ddd8;
+  line-height: 1.55;
+  text-align: left;
+}
+.opts-vertical .opt-circle {
+  width: 22px;
+  height: 22px;
+}
+
+/* 提交区与提示条 */
+.submit-area {
+  margin-top: 2.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(241,237,225,.14);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: stretch;
+}
+.validation-alert {
+  display: none;
+  padding: .95rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(232, 140, 140, 0.12);
+  border: 1px solid rgba(232, 140, 140, 0.45);
+  color: #f4c6c6;
+  font-size: .94rem;
+  line-height: 1.7;
+}
+.validation-alert.visible { display: block; }
+.submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .9rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .82rem 1.7rem;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: .96rem;
+  letter-spacing: .08em;
+  cursor: pointer;
+  border: 1px solid rgba(168,191,174,.4);
+  background: rgba(168,191,174,.14);
+  color: #eef3ee;
+  transition: background-color .2s, color .2s, border-color .2s, opacity .2s;
+}
+.btn:hover { background: rgba(168,191,174,.28); }
+.btn-primary {
+  background: #a8bfae;
+  border-color: #a8bfae;
+  color: #0a0e0c;
+  font-weight: 600;
+}
+.btn-primary:hover { background: #bed1c3; border-color: #bed1c3; }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+/* 报告样式 */
+.report-view { display: none; }
+.report-view.visible { display: block; }
+.save-banner {
+  padding: .85rem 1.15rem;
+  border-radius: 12px;
+  margin-bottom: 1.4rem;
+  font-size: .92rem;
+  line-height: 1.7;
+}
+.save-banner.ok {
+  background: rgba(168,191,174,.1);
+  border: 1px solid rgba(168,191,174,.32);
+  color: #c8dacd;
+}
+.save-banner.warn {
+  background: rgba(224,184,107,.12);
+  border: 1px solid rgba(224,184,107,.42);
+  color: #f3e4c3;
+}
+.clinical-report-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+  width: 100%;
+}
+.report-section {
+  background: rgba(241, 237, 225, 0.045);
+  border-radius: 14px;
+  padding: 1.75rem;
+  border: 1px solid rgba(241, 237, 225, 0.14);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
+}
+.report-section-title {
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #f1ede1;
+  margin-bottom: 1.2rem;
+  border-left: 4px solid #a8bfae;
+  padding-left: .8rem;
+}
+.report-hero {
+  text-align: center;
+  margin: 1.1rem 0 1.4rem;
+}
+.report-score {
+  font-size: 2.9rem;
+  font-weight: 700;
+  display: block;
+  line-height: 1.2;
+}
+.report-severity {
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-top: .35rem;
+}
+.report-desc, .report-note, .report-suggestion {
+  font-size: .98rem;
+  line-height: 1.9;
+  color: #dfd9ca;
+  margin-top: .85rem;
+}
+.table-wrap { width: 100%; overflow-x: auto; }
+.clinical-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: .95rem;
+  text-align: center;
+}
+.clinical-table th, .clinical-table td {
+  border: 1px solid rgba(241, 237, 225, 0.16);
+  padding: .72rem .65rem;
+  color: #f1ede1;
+}
+.clinical-table th {
+  background: rgba(168, 191, 174, 0.16);
+  font-weight: 600;
+  color: #eef3ee;
+}
+.clinical-table tr:nth-child(even) {
+  background: rgba(241, 237, 225, 0.035);
+}
+.highlight-red { color: #e88c8c !important; font-weight: 600; }
+.highlight-green { color: #a8bfae !important; font-weight: 600; }
+
+.factor-desc-card {
+  border-bottom: 1px solid rgba(241, 237, 225, 0.12);
+  padding: 1.1rem 0;
+}
+.factor-desc-card:last-child { border-bottom: none; padding-bottom: 0; }
+.factor-desc-card h4 { font-size: 1.1rem; color: #f5f2e9; margin-bottom: .4rem; }
+.factor-score-line { color: #a8bfae; font-weight: 600; margin-bottom: .35rem; font-size: .96rem; }
+.factor-desc-text { font-size: .93rem; color: #a9b8ad; line-height: 1.75; }
+
+.official-footer {
+  background: rgba(241, 237, 225, 0.03);
+  border: 1px solid rgba(241, 237, 225, 0.12);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  color: #a9b8ad;
+  font-size: .88rem;
+  line-height: 1.75;
+  word-break: break-word;
+}
+.official-footer a { color: #a8bfae; text-decoration: underline; }
+
+.export-panel {
+  margin-top: 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(241,237,225,.14);
+}
+.export-panel h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #f1ede1;
+}
+.export-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+  margin-bottom: 1.1rem;
+}
+.report-bottom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  color: #93a99b;
+  font-size: 1rem;
+}
+
+footer {
+  border-top: 1px solid rgba(241,237,225,.1);
+  padding: 2rem 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: .85rem;
+  color: #7f8d84;
+}
+
+@media (max-width: 680px) {
+  nav { padding: 1rem 1.1rem; }
+  .nav-links { gap: .9rem; font-size: .84rem; letter-spacing: .06em; }
+  main { padding: 5.5rem 1rem 3.5rem; }
+  .sticky-progress { top: 3.75rem; padding: .68rem .9rem; }
+  .instruction-card, .q-card, .report-section { padding: 1.15rem 1.05rem; }
+  .q-title { font-size: 1.04rem; }
+  .opts-horizontal .opt-text { font-size: .8rem; }
+  .opts-horizontal.count-5 .opt-label:nth-child(5) .opt-circle { width: 44px; height: 44px; }
+  .opts-horizontal.count-5 .opt-label:nth-child(4) .opt-circle { width: 36px; height: 36px; }
+  .opts-horizontal.count-5 .opt-label:nth-child(3) .opt-circle { width: 28px; height: 28px; }
+  .opts-horizontal.count-6 .opt-label:nth-child(1) .opt-circle,
+  .opts-horizontal.count-7 .opt-label:nth-child(1) .opt-circle { width: 12px; height: 12px; }
+  .opts-horizontal.count-6 .opt-label:nth-child(2) .opt-circle,
+  .opts-horizontal.count-7 .opt-label:nth-child(2) .opt-circle { width: 16px; height: 16px; }
+  .opts-horizontal.count-6 .opt-label:nth-child(3) .opt-circle,
+  .opts-horizontal.count-7 .opt-label:nth-child(3) .opt-circle { width: 20px; height: 20px; }
+  .opts-horizontal.count-6 .opt-label:nth-child(4) .opt-circle,
+  .opts-horizontal.count-7 .opt-label:nth-child(4) .opt-circle { width: 25px; height: 25px; }
+  .opts-horizontal.count-6 .opt-label:nth-child(5) .opt-circle,
+  .opts-horizontal.count-7 .opt-label:nth-child(5) .opt-circle { width: 30px; height: 30px; }
+  .opts-horizontal.count-6 .opt-label:nth-child(6) .opt-circle,
+  .opts-horizontal.count-7 .opt-label:nth-child(6) .opt-circle { width: 35px; height: 35px; }
+  .opts-horizontal.count-7 .opt-label:nth-child(7) .opt-circle { width: 40px; height: 40px; }
+  .export-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav>
+    <a href="index.html" class="brand">InnerSparx</a>
+    <div class="nav-links">
+      <a href="scales.html">全部量表</a>
+      <a href="knowledge.html">知识网络</a>
+      <a href="manuals.html">诊断手册</a>
+      <a href="articles.html">专栏文章</a>
+      <a href="index.html">返回主页</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="switcher-bar" aria-label="快速切换量表">
+      <div class="switcher-group">
+        <label for="catSelect">类别</label>
+        <select id="catSelect" aria-label="按类别筛选量表"></select>
+        <label for="scaleSelect">量表</label>
+        <select id="scaleSelect" aria-label="选择要评估的量表"></select>
+      </div>
+      <a class="back-list-link" href="scales.html">返回全部量表列表</a>
+    </div>
+
+    <div id="loadingState" class="loading-state">正在加载量表题本……</div>
+
+    <section id="quizView" style="display: none;">
+      <h1 id="scaleTitle" class="main-title"></h1>
+      <div id="clinicianBanner" class="clinician-banner" style="display: none;">
+        <strong>他评 / 临床访谈模式：</strong>本量表需由具备临床资质的精神科医师或受训心理评估人员结合半结构化访谈与观察进行评定；当前结果仅供科研与学习参考，不替代临床诊断。
+      </div>
+
+      <div class="instruction-card">
+        <p><strong>免费声明：</strong>本测试免费，无需支付费用。</p>
+        <p><strong>数据用途：</strong>数据仅用于心理学科研统计分析，测试结果严格保密。</p>
+        <p><strong>测试说明：</strong><span id="metaDesc"></span></p>
+        <p><strong>指导语：</strong><span id="scaleDesc"></span></p>
+      </div>
+
+      <div class="participant-box">
+        <label for="userIdInput">
+          被试编号或昵称
+          <span class="optional-hint">（选填，留空将自动记为“匿名”）</span>
+        </label>
+        <input id="userIdInput" type="text" maxlength="48" placeholder="例如 P01 或留空直接匿名作答">
+      </div>
+
+      <div id="stickyProgress" class="sticky-progress" aria-live="polite">
+        <div class="progress-top">
+          <span id="progressText" class="progress-text">已作答 0 / 0 题</span>
+          <div id="missingControls" class="missing-controls">
+            <span id="missingCountText" class="missing-count"></span>
+            <button id="jumpMissingBtn" type="button" class="jump-missing-btn">定位下一道未答题</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <form id="quizForm" novalidate>
+        <div id="questionsList" class="questions-list"></div>
+
+        <div class="submit-area">
+          <div id="validationAlert" class="validation-alert" role="alert"></div>
+          <div class="submit-actions">
+            <button id="resetAnswersBtn" type="button" class="btn">清空重选</button>
+            <button id="submitBtn" type="submit" class="btn btn-primary">提交问卷并生成报告</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="reportView" class="report-view" aria-live="polite">
+      <h1 id="reportHeading" class="main-title">评估报告</h1>
+      <div id="saveBanner" class="save-banner ok" style="display: none;"></div>
+      <div class="instruction-card">
+        <p><strong>评估量表：</strong><span id="repScaleName"></span></p>
+        <p><strong>被试代号：</strong><span id="repUserId"></span></p>
+        <p><strong>评估时间：</strong><span id="repTime"></span></p>
+        <p><strong>安全声明：</strong>本报告基于标准化心理学量表计算得出，仅供科研与自我认知参考，不替代临床医学诊断。</p>
+      </div>
+      <div id="reportBody"></div>
+
+      <div class="export-panel">
+        <h3>报告与数据导出</h3>
+        <div class="export-grid">
+          <button id="downloadHtmlBtn" type="button" class="btn btn-primary">导出 HTML 离线报告 (可打印PDF)</button>
+          <button id="downloadCsvBtn" type="button" class="btn">导出 Excel (CSV) 原始数据</button>
+        </div>
+        <div class="report-bottom-actions">
+          <button id="retakeBtn" type="button" class="btn">重新测试</button>
+          <a href="scales.html" class="btn">浏览其他量表</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 InnerSparx</span>
+    <span>版权归作者所有，未经许可不得复制或分发</span>
+  </footer>
+</div>
+
+<script type="module">
+import {
+  assembleExportCsvRows,
+  buildCsvString,
+  escapeHtml,
+  resolveScaleKey,
+  safeFilenamePart,
+  scoreScale,
+} from "./js/scale-scorers.js";
+import { formatBeijingTimestamp, saveScaleRecord } from "./js/scale-db.js";
+
+const catSelect = document.getElementById("catSelect");
+const scaleSelect = document.getElementById("scaleSelect");
+const loadingState = document.getElementById("loadingState");
+const quizView = document.getElementById("quizView");
+const reportView = document.getElementById("reportView");
+const scaleTitle = document.getElementById("scaleTitle");
+const clinicianBanner = document.getElementById("clinicianBanner");
+const metaDesc = document.getElementById("metaDesc");
+const scaleDesc = document.getElementById("scaleDesc");
+const userIdInput = document.getElementById("userIdInput");
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+const missingControls = document.getElementById("missingControls");
+const missingCountText = document.getElementById("missingCountText");
+const jumpMissingBtn = document.getElementById("jumpMissingBtn");
+const questionsList = document.getElementById("questionsList");
+const validationAlert = document.getElementById("validationAlert");
+const quizForm = document.getElementById("quizForm");
+const submitBtn = document.getElementById("submitBtn");
+const resetAnswersBtn = document.getElementById("resetAnswersBtn");
+
+const reportHeading = document.getElementById("reportHeading");
+const saveBanner = document.getElementById("saveBanner");
+const repScaleName = document.getElementById("repScaleName");
+const repUserId = document.getElementById("repUserId");
+const repTime = document.getElementById("repTime");
+const reportBody = document.getElementById("reportBody");
+const downloadHtmlBtn = document.getElementById("downloadHtmlBtn");
+const downloadCsvBtn = document.getElementById("downloadCsvBtn");
+const retakeBtn = document.getElementById("retakeBtn");
+
+let catalog = null;
+let currentScaleKey = "";
+let currentScaleConfig = null;
+let answers = [];
+let hasTriedSubmit = false;
+let missingCursor = -1;
+let lastSubmission = null;
+let isSubmitting = false;
+
+function getMissingIndices() {
+  const out = [];
+  for (let i = 0; i < answers.length; i += 1) {
+    if (answers[i] === null || answers[i] === undefined) {
+      out.push(i);
+    }
+  }
+  return out;
+}
+
+function updateProgressUI() {
+  const total = answers.length;
+  const answered = answers.filter((v) => v !== null && v !== undefined).length;
+  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+  progressText.textContent = `已作答 ${answered} / ${total} 题（${pct}%）`;
+  progressFill.style.width = `${pct}%`;
+
+  const missing = getMissingIndices();
+  if (hasTriedSubmit && missing.length > 0) {
+    missingControls.classList.add("visible");
+    missingCountText.textContent = `还有 ${missing.length} 题未答`;
+  } else {
+    missingControls.classList.remove("visible");
+    if (missing.length === 0) {
+      validationAlert.classList.remove("visible");
+      validationAlert.textContent = "";
+    }
+  }
+}
+
+function focusQuestionCard(qIndex) {
+  const card = document.getElementById(`q-card-${qIndex}`);
+  if (!card) return;
+  card.classList.remove("pulse-focus");
+  void card.offsetWidth;
+  card.classList.add("pulse-focus");
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  const firstRadio = card.querySelector('input[type="radio"]');
+  if (firstRadio) {
+    try {
+      firstRadio.focus({ preventScroll: true });
+    } catch (_) {
+      // ignore focus fallback
+    }
+  }
+}
+
+function jumpToNextMissing(resetToFirst = false) {
+  const missing = getMissingIndices();
+  if (missing.length === 0) return;
+
+  let targetIndex;
+  if (resetToFirst || missingCursor < 0) {
+    targetIndex = missing[0];
+  } else {
+    const nextAfter = missing.find((idx) => idx > missingCursor);
+    targetIndex = nextAfter !== undefined ? nextAfter : missing[0];
+  }
+  missingCursor = targetIndex;
+  focusQuestionCard(targetIndex);
+}
+
+function renderQuestions(cfg) {
+  questionsList.innerHTML = "";
+  const globalOpts = cfg.options || [];
+  const frag = document.createDocumentFragment();
+
+  cfg.questions.forEach((q, idx) => {
+    const qOpts = q.options || globalOpts;
+    const isVertical =
+      qOpts.length > 7 ||
+      Boolean(q.vertical) ||
+      Boolean(cfg.vertical_options) ||
+      qOpts.some((o) => String(o.label).length > 10);
+
+    const card = document.createElement("fieldset");
+    card.className = "q-card";
+    card.id = `q-card-${idx}`;
+    card.dataset.qIndex = String(idx);
+
+    const head = document.createElement("div");
+    head.className = "q-head";
+
+    const title = document.createElement("legend");
+    title.className = "q-title";
+    title.textContent = `${idx + 1}. ${q.text}`;
+
+    const missTip = document.createElement("span");
+    missTip.className = "q-missing-tip";
+    missTip.textContent = "尚未作答";
+
+    head.appendChild(title);
+    head.appendChild(missTip);
+    card.appendChild(head);
+
+    const optWrap = document.createElement("div");
+    optWrap.className = isVertical
+      ? "opts-vertical"
+      : `opts-horizontal count-${Math.min(qOpts.length, 7)}`;
+
+    qOpts.forEach((opt, optIdx) => {
+      const label = document.createElement("label");
+      label.className = "opt-label";
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `q_${idx}`;
+      input.value = String(opt.score);
+      input.id = `q_${idx}_opt_${optIdx}`;
+
+      input.addEventListener("change", () => {
+        answers[idx] = Number(opt.score);
+        card.classList.add("is-answered");
+        card.classList.remove("is-missing", "pulse-focus");
+        updateProgressUI();
+      });
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "opt-text";
+      textSpan.textContent = opt.label;
+
+      const circleSpan = document.createElement("span");
+      circleSpan.className = "opt-circle";
+      circleSpan.setAttribute("aria-hidden", "true");
+
+      label.appendChild(input);
+      label.appendChild(textSpan);
+      label.appendChild(circleSpan);
+      optWrap.appendChild(label);
+    });
+
+    card.appendChild(optWrap);
+    frag.appendChild(card);
+  });
+
+  questionsList.appendChild(frag);
+}
+
+function populateScaleOptions(selectedCategory, targetKey) {
+  const entries =
+    selectedCategory === "全部量表"
+      ? catalog.scales
+      : catalog.scales.filter((s) => s.category === selectedCategory);
+  const list = entries.length ? entries : catalog.scales;
+
+  scaleSelect.innerHTML = "";
+  list.forEach((entry) => {
+    const opt = document.createElement("option");
+    opt.value = entry.key;
+    opt.textContent = entry.name;
+    scaleSelect.appendChild(opt);
+  });
+
+  if (list.some((s) => s.key === targetKey)) {
+    scaleSelect.value = targetKey;
+  } else if (list.length) {
+    scaleSelect.value = list[0].key;
+  }
+}
+
+async function loadScale(scaleKey, pushHistory = false) {
+  const entry = catalog.scales.find((s) => s.key === scaleKey) || catalog.scales[0];
+  if (!entry) return;
+
+  currentScaleKey = entry.key;
+  hasTriedSubmit = false;
+  missingCursor = -1;
+  lastSubmission = null;
+  isSubmitting = false;
+
+  quizView.style.display = "none";
+  reportView.classList.remove("visible");
+  loadingState.style.display = "block";
+  loadingState.textContent = "正在加载量表题本……";
+
+  if (pushHistory) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("scale", entry.key);
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  try {
+    const dataFile = entry.data_file.replace(/^data\/scales\//, "data/scales/");
+    const resp = await fetch(dataFile, { cache: "no-cache" });
+    if (!resp.ok) throw new Error(`题本加载失败（HTTP ${resp.status}）`);
+    const cfg = await resp.json();
+    cfg.official_url = entry.official_url || cfg.official_url || "";
+    cfg.source_note = entry.source_note || cfg.source_note || "";
+    cfg.category = entry.category || cfg.category || "";
+    cfg.mode = entry.mode || cfg.mode || "self";
+    cfg.name = entry.name || cfg.name || entry.key;
+
+    currentScaleConfig = cfg;
+    answers = new Array(cfg.questions.length).fill(null);
+
+    document.title = `${cfg.name} - InnerSparx`;
+    scaleTitle.textContent = cfg.name;
+    clinicianBanner.style.display = cfg.mode === "clinician" ? "block" : "none";
+    const dur = cfg.duration || (entry.key === "SCL-90" ? "10-15" : "2-5");
+    metaDesc.textContent = `本量表共 ${cfg.questions.length} 道题，单页展示，预计耗时 ${dur} 分钟。`;
+    scaleDesc.textContent = cfg.description || "";
+    validationAlert.classList.remove("visible");
+    validationAlert.textContent = "";
+
+    renderQuestions(cfg);
+    updateProgressUI();
+
+    loadingState.style.display = "none";
+    quizView.style.display = "block";
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (err) {
+    loadingState.textContent = `量表加载出错：${err.message}，请刷新页面或返回全部量表列表重试。`;
+  }
+}
+
+function buildOfflineHtmlReport({ scaleName, userId, submitTime, htmlReport }) {
+  const safeName = escapeHtml(scaleName);
+  const safeUser = escapeHtml(userId);
+  const safeTime = escapeHtml(submitTime);
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>${safeName} - 离线临床报告</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 36px 20px;
+    background: #0a0e0c; color: #f1ede1;
+    font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+    line-height: 1.8;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  h1 { text-align: center; font-size: 2rem; margin: 0 0 24px; color: #f5f2e9; }
+  .instruction-card, .report-section {
+    background: #141a16; border: 1px solid rgba(241,237,225,0.16);
+    border-radius: 14px; padding: 24px 26px; margin-bottom: 22px;
+  }
+  .report-section-title {
+    font-size: 1.3rem; font-weight: 600; margin-bottom: 16px;
+    border-left: 4px solid #a8bfae; padding-left: 12px;
+  }
+  .report-hero { text-align: center; margin: 16px 0 20px; }
+  .report-score { font-size: 2.8rem; font-weight: 700; display: block; }
+  .report-severity { font-size: 1.2rem; font-weight: 600; }
+  .clinical-table { width: 100%; border-collapse: collapse; margin: 14px 0; text-align: center; }
+  .clinical-table th, .clinical-table td { border: 1px solid rgba(241,237,225,0.18); padding: 10px; }
+  .clinical-table th { background: rgba(168,191,174,0.16); }
+  .highlight-red { color: #e88c8c; font-weight: 600; }
+  .highlight-green { color: #a8bfae; font-weight: 600; }
+  .clinician-banner {
+    background: rgba(224,184,107,0.12); border: 1px solid rgba(224,184,107,0.4);
+    border-left: 4px solid #e0b86b; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+  }
+  .factor-desc-card { border-bottom: 1px solid rgba(241,237,225,0.12); padding: 14px 0; }
+  .factor-desc-card:last-child { border-bottom: none; }
+  .official-footer {
+    background: rgba(241,237,225,0.03); border: 1px solid rgba(241,237,225,0.12);
+    border-radius: 12px; padding: 14px 18px; font-size: 0.9rem; color: #a9b8ad; word-break: break-word;
+  }
+  .official-footer a { color: #a8bfae; }
+  .footer-copy { text-align: center; margin-top: 28px; font-size: 0.85rem; color: #7f8d84; }
+  @media print {
+    body { background: #ffffff !important; color: #1c201d !important; padding: 16px !important; }
+    h1, .instruction-card, .report-section, .clinical-table th, .clinical-table td, .official-footer {
+      color: #1c201d !important; background: #ffffff !important; border-color: #cccccc !important;
+    }
+    .clinical-table th { background: #f2f2ee !important; }
+    .highlight-red { color: #ba1a1a !important; }
+    .highlight-green { color: #2f5c45 !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>${safeName} 评估报告</h1>
+    <div class="instruction-card">
+      <p><strong>被试代号：</strong>${safeUser}</p>
+      <p><strong>评估时间：</strong>${safeTime}</p>
+      <p style="margin-bottom:0;"><strong>安全声明：</strong>本报告基于标准化心理学量表计算得出，仅供科研与自我认知参考，不替代临床医学诊断。</p>
+    </div>
+    ${htmlReport}
+    <div class="footer-copy">© 2026 InnerSparx · 版权归作者所有，未经许可不得复制或分发</div>
+  </div>
+</body>
+</html>`;
+}
+
+function triggerDownload(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+quizForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (isSubmitting || !currentScaleConfig) return;
+
+  hasTriedSubmit = true;
+  const missing = getMissingIndices();
+
+  if (missing.length > 0) {
+    missing.forEach((idx) => {
+      const card = document.getElementById(`q-card-${idx}`);
+      if (card) card.classList.add("is-missing");
+    });
+    updateProgressUI();
+
+    const previewNums = missing.slice(0, 8).map((i) => `第 ${i + 1} 题`).join("、");
+    const moreText = missing.length > 8 ? ` 等共 ${missing.length} 道题` : `（共 ${missing.length} 道）`;
+    validationAlert.textContent = `尚有未作答题目：${previewNums}${moreText}。已为您自动定位到第 ${missing[0] + 1} 题，补答后即可提交。`;
+    validationAlert.classList.add("visible");
+
+    jumpToNextMissing(true);
+    return;
+  }
+
+  isSubmitting = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "正在生成评估报告……";
+
+  try {
+    const cleanUserId = userIdInput.value.trim() || "匿名";
+    const submitTime = formatBeijingTimestamp();
+    const result = scoreScale(currentScaleKey, answers.slice(), currentScaleConfig);
+
+    let saveWarning = "";
+    try {
+      await saveScaleRecord({
+        answers: answers.slice(),
+        totalScore: result.total_score,
+        severity: result.severity,
+        userId: cleanUserId,
+        scaleKey: currentScaleKey,
+      });
+    } catch (dbErr) {
+      saveWarning = `提示：本次评估报告已生成，但云端科研数据库写入暂未完成（${dbErr.message}）。您仍可正常查看与导出离线报告。`;
+    }
+
+    lastSubmission = {
+      scaleKey: currentScaleKey,
+      scaleName: currentScaleConfig.name,
+      userId: cleanUserId,
+      submitTime,
+      result,
+    };
+
+    reportHeading.textContent = `${currentScaleConfig.name} · 评估报告`;
+    repScaleName.textContent = currentScaleConfig.name;
+    repUserId.textContent = cleanUserId;
+    repTime.textContent = submitTime;
+    reportBody.innerHTML = result.html_report;
+
+    if (saveWarning) {
+      saveBanner.className = "save-banner warn";
+      saveBanner.textContent = saveWarning;
+      saveBanner.style.display = "block";
+    } else {
+      saveBanner.className = "save-banner ok";
+      saveBanner.textContent = "评估结果已加密写入科研数据库（严格保密，仅作统计研究参考）。";
+      saveBanner.style.display = "block";
+    }
+
+    quizView.style.display = "none";
+    reportView.classList.add("visible");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (err) {
+    validationAlert.textContent = `计分出错：${err.message}`;
+    validationAlert.classList.add("visible");
+  } finally {
+    isSubmitting = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "提交问卷并生成报告";
+  }
+});
+
+jumpMissingBtn.addEventListener("click", () => {
+  jumpToNextMissing(false);
+});
+
+resetAnswersBtn.addEventListener("click", () => {
+  if (!currentScaleConfig) return;
+  answers = new Array(currentScaleConfig.questions.length).fill(null);
+  hasTriedSubmit = false;
+  missingCursor = -1;
+  quizForm.reset();
+  questionsList.querySelectorAll(".q-card").forEach((card) => {
+    card.classList.remove("is-answered", "is-missing", "pulse-focus");
+  });
+  validationAlert.classList.remove("visible");
+  validationAlert.textContent = "";
+  updateProgressUI();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+retakeBtn.addEventListener("click", () => {
+  loadScale(currentScaleKey, false);
+});
+
+downloadHtmlBtn.addEventListener("click", () => {
+  if (!lastSubmission) return;
+  const htmlDoc = buildOfflineHtmlReport({
+    scaleName: lastSubmission.scaleName,
+    userId: lastSubmission.userId,
+    submitTime: lastSubmission.submitTime,
+    htmlReport: lastSubmission.result.html_report,
+  });
+  const modPart = safeFilenamePart(lastSubmission.scaleKey, "scale");
+  const uidPart = safeFilenamePart(lastSubmission.userId, "匿名");
+  triggerDownload(`${modPart}_Report_${uidPart}.html`, htmlDoc, "text/html;charset=utf-8");
+});
+
+downloadCsvBtn.addEventListener("click", () => {
+  if (!lastSubmission) return;
+  const rows = assembleExportCsvRows(
+    lastSubmission.scaleName,
+    lastSubmission.userId,
+    lastSubmission.submitTime,
+    lastSubmission.result
+  );
+  const csvStr = buildCsvString(rows);
+  const modPart = safeFilenamePart(lastSubmission.scaleKey, "scale");
+  const uidPart = safeFilenamePart(lastSubmission.userId, "匿名");
+  triggerDownload(`${modPart}_Data_${uidPart}.csv`, csvStr, "text/csv;charset=utf-8");
+});
+
+catSelect.addEventListener("change", () => {
+  populateScaleOptions(catSelect.value, currentScaleKey);
+  if (scaleSelect.value && scaleSelect.value !== currentScaleKey) {
+    loadScale(scaleSelect.value, true);
+  }
+});
+
+scaleSelect.addEventListener("change", () => {
+  if (scaleSelect.value && scaleSelect.value !== currentScaleKey) {
+    loadScale(scaleSelect.value, true);
+  }
+});
+
+async function init() {
+  try {
+    const resp = await fetch("data/scales/catalog.json", { cache: "no-cache" });
+    if (!resp.ok) throw new Error(`目录加载失败（HTTP ${resp.status}）`);
+    catalog = await resp.json();
+
+    const categories = catalog.categories || ["全部量表"];
+    catSelect.innerHTML = "";
+    categories.forEach((cat) => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      catSelect.appendChild(opt);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const queryScale = params.get("scale") || "";
+    const keys = catalog.scales.map((s) => s.key);
+    const resolvedIdx = resolveScaleKey(queryScale, keys);
+    const targetEntry = catalog.scales[resolvedIdx >= 0 ? resolvedIdx : 0];
+
+    catSelect.value = queryScale ? targetEntry.category : "全部量表";
+    populateScaleOptions(catSelect.value, targetEntry.key);
+    await loadScale(targetEntry.key, false);
+  } catch (err) {
+    loadingState.textContent = `初始化失败：${err.message}`;
+  }
+}
+
+init();
+</script>
+</body>
+</html>

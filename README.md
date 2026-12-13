@@ -5,7 +5,7 @@
 ## 页面与目录结构
 
 - `index.html`：首页。四大入口卡（量表聚合、专栏文章、End gender apartheid、尼泊尔灾后援助），以及对应内容区与知识整理入口。
-- `scales.html`：在线标准化心理测量工具列表，跳转至配套 Streamlit 量表平台（`?scale=...`）。
+- `scales.html` 与 `scale.html`：在线标准化心理测量工具目录与站内原生测评页（`scale.html?scale=<KEY>`）。全部 26 项量表题库置于 `data/scales/`，纯前端计分引擎（`js/scale-scorers.js`）支持全单页作答、漏答自动定位高亮、匿名选填及离线 HTML/CSV 导出，结果通过 `js/scale-db.js` 以仅写入 RLS 策略直连 Supabase 云端数据库，并由 `.github/workflows/supabase-keepalive.yml` 每 3 天自动保活。
 - `articles.html` 与 `articles/`：站内原创长文专栏归档、独立阅读页与文章索引 `articles/articles.json`。
 - `knowledge.html`：心理学与精神医学个人知识网络（支持分板块筛选与关键词检索）。
 - `manuals.html`：DSM-5 / DSM-5-TR 与 ICD-11（CDDR）诊断标准官方出处、分类导读与开放评估资源索引。

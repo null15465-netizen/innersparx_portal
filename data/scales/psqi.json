@@ -1,0 +1,413 @@
+{
+  "key": "PSQI",
+  "name": "匹兹堡睡眠质量指数 (PSQI)",
+  "category": "睡眠与躯体",
+  "mode": "self",
+  "module": "logic.scales.psqi",
+  "questions_per_page": 6,
+  "duration": "5-8",
+  "description": "请回想您最近 1 个月绝大多数日子的睡眠状况，诚实作答以下 18 项。系统将严格按 Buysse 等人（1989）7 成分折算规则计算 0–21 分。",
+  "official_url": "https://pubmed.ncbi.nlm.nih.gov/2748771/",
+  "source_note": "出处：Buysse D J, Reynolds C F, Monk T H, et al. (1989). The Pittsburgh Sleep Quality Index. Psychiatry Research, 28(2): 193-213.",
+  "questions": [
+    {
+      "id": "q1",
+      "text": "近 1 个月，您从上床准备睡觉到真正入睡通常需要多长时间（入睡潜伏期）？",
+      "vertical": true,
+      "options": [
+        {
+          "label": "15 分钟以内",
+          "score": 0
+        },
+        {
+          "label": "16 至 30 分钟",
+          "score": 1
+        },
+        {
+          "label": "31 至 60 分钟",
+          "score": 2
+        },
+        {
+          "label": "超过 60 分钟",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "text": "近 1 个月，您每晚实际睡着的总时间大约是多少小时（不同于在床上躺着的时间）？",
+      "vertical": true,
+      "options": [
+        {
+          "label": "超过 7 小时",
+          "score": 0
+        },
+        {
+          "label": "6 至 7 小时",
+          "score": 1
+        },
+        {
+          "label": "5 至 6 小时",
+          "score": 2
+        },
+        {
+          "label": "少于 5 小时",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "text": "近 1 个月，您的睡眠效率大约处于哪个区间（实际睡着时间 ÷ 躺在床上的总时间 × 100%）？",
+      "vertical": true,
+      "options": [
+        {
+          "label": "85% 及以上（几乎躺下不久即睡着并睡到醒）",
+          "score": 0
+        },
+        {
+          "label": "75% 至 84%（部分时间醒着躺床）",
+          "score": 1
+        },
+        {
+          "label": "65% 至 74%（约三分之一卧床时间清醒）",
+          "score": 2
+        },
+        {
+          "label": "低于 65%（大部分卧床时间无法入睡）",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "text": "近 1 个月，您因“在 30 分钟内无法入睡”而受到困扰的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "text": "近 1 个月，您因“夜间易醒或早醒”而受到困扰的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "text": "近 1 个月，您因“夜间起床上厕所”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "text": "近 1 个月，您因“呼吸不畅或憋气感”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "text": "近 1 个月，您因“咳嗽或大声打鼾”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "text": "近 1 个月，您因“感觉太冷”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "text": "近 1 个月，您因“感觉太热或出汗”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "text": "近 1 个月，您因“做噩梦”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "text": "近 1 个月，您因“身体疼痛或躯体不适”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "text": "近 1 个月，您因“其他原因（如思虑过度、心悸或环境噪音）”而影响睡眠的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "text": "总体而言，您如何评价自己最近 1 个月的睡眠质量？",
+      "options": [
+        {
+          "label": "很好",
+          "score": 0
+        },
+        {
+          "label": "较好",
+          "score": 1
+        },
+        {
+          "label": "较差",
+          "score": 2
+        },
+        {
+          "label": "很差",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "text": "近 1 个月，您服用助眠药物或镇静药物来帮助入睡的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "text": "近 1 个月，您在白天工作、学习、进餐或参加社交活动时感到困倦、难以保持清醒的频率是？",
+      "options": [
+        {
+          "label": "无",
+          "score": 0
+        },
+        {
+          "label": "< 1 次/周",
+          "score": 1
+        },
+        {
+          "label": "1-2 次/周",
+          "score": 2
+        },
+        {
+          "label": ">= 3 次/周",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "text": "近 1 个月，您在白天保持充足精力或热情去完成日常事务感到困难的程度是？",
+      "options": [
+        {
+          "label": "没有困难",
+          "score": 0
+        },
+        {
+          "label": "偶尔有一点",
+          "score": 1
+        },
+        {
+          "label": "中等程度",
+          "score": 2
+        },
+        {
+          "label": "很大困难",
+          "score": 3
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "text": "辅助作息参考（不计入 0–21 总分）：近 1 个月您的就寝与起床时间节律是否规律？",
+      "options": [
+        {
+          "label": "非常规律",
+          "score": 0
+        },
+        {
+          "label": "基本规律",
+          "score": 1
+        },
+        {
+          "label": "较不规律",
+          "score": 2
+        },
+        {
+          "label": "严重紊乱",
+          "score": 3
+        }
+      ]
+    }
+  ]
+}
