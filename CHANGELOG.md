@@ -2,6 +2,11 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
+## [2026-12-13] 测评结果本设备本地缓存与上次报告快速回看
+- **新增浏览器本地缓存模块 `js/scale-cache.js`**：零依赖 ES Module，使用 `localStorage`（键名 `innersparx_scale_results_v1`）按量表保存当前设备的最近一次作答数组与核心摘要（自动兼容旧键 `PROMIS-Dep-8a` -> `PROMIS-Dep-8b`，并在隐私模式或存储受限时静默降级）。
+- **测评页 `scale.html` 自动缓存与免重做回看**：每次提交测评时自动写入本设备本地缓存；下次打开同一量表若检测到已有缓存，将在顶部显示「本设备已保存您上次的评估结果」提示条，点击「查看上次评估报告」或经 `?scale=<KEY>&view=last` 访问即可直接由前端计分引擎重现完整临床报告并支持导出离线 HTML/CSV（零云端重复写入），同时提供「重新测试」与「清除本量表本地缓存」操作。
+- **目录页 `scales.html` 本设备测评记录与状态同步**：当本设备存在本地记录时，在目录顶部展示「本设备近期测评记录」面板（按时间倒序展示得分、严重度、「查看上次报告」直达链接、单条删除与二次确认「清空全部本地记录」），并同步在对应量表卡片上展示「已完成」徽标与上次日期/结果摘要（支持浏览器返回 `pageshow` 与跨标签 `storage` 实时刷新）。
+
 ## [2026-12-13] 全站 26 项深度审计细节修复与无障碍/导出加固
 - **修复核心功能与埋点缺陷**：将 `scale.html` 误置于离线导出模板中的 `site-tracker.js` 移至测评页 `<script type="module">` 之前；修复 `assembleExportCsvRows()` 误过滤 16 项 DSM-5-TR 量表 CSV 明细表头的问题并补全子维度 `csvCell` 转义；修正 `404.html`（`/js/site-tracker.js` + OG 元标签）及 `scripts/sync_wechat_article.py` 根目录 `articles.html` 埋点路径、移除未使用 `tag_esc` 并取消重跑图片时的 `rmtree` 覆盖；为 `loadScale()` 增加 `AbortController` + 请求序号竞态防护、`pushState`/`popstate` 浏览器前进后退同步、非法 `?scale=` 参数回落提示以及本地「重新测试」零重复请求重置；为 `site-tracker.js` 与 `scale-db.js` 增加本地预览环境（`localhost`/`127.0.0.1`/`file:`）默认静默保护。
 - **统一命名、文案、数值与题库细节**：依据 APA 原版 PDF 核验结果将 `PROMIS-Dep-8a` 更名为 `PROMIS-Dep-8b`（保留旧键名自动别名兼容）；统一 `BPRS` 名称为「简明精神病评定量表 (BPRS 18 项版)」、更新 `scale.html` 描述为 46 项、补全 `manuals.html` DSM-5 第 21 章英文名、同步 `nepal-aid.html` 外交部英文口径与 `resources.html` Learn Afghanistan 间歇维护备注、校准 3 篇专栏文章预计阅读时长；统一 `SCL-90` 主表 `gsi`/`psdi` 为 `.toFixed(2)`；统一 6 份 DSM-5-TR 中文题库标点/括号/空格与同族选项用词，清理 `catalog.json` 遗留字段及全站 CRLF 换行符。

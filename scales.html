@@ -147,6 +147,154 @@ main { max-width: 82rem; width: 100%; margin: 0 auto; padding: 1rem 6vw 5rem; fl
 }
 .scale-card .start::after { content: "→"; font-family: Arial, sans-serif; }
 .scale-card:hover .start { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }
+.badge-done {
+  background: rgba(134, 182, 146, .2);
+  border: 1px solid rgba(168, 191, 174, .48);
+  color: #d6eadb;
+}
+.card-last-meta {
+  font-size: .8rem;
+  color: #b7cdb9;
+  line-height: 1.5;
+  margin-top: -.25rem;
+  transform: translateZ(18px);
+}
+
+/* 本设备本地缓存记录 */
+.local-history {
+  display: none;
+  margin-bottom: 2.8rem;
+  padding: 1.45rem 1.6rem;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(168,191,174,.09), rgba(168,191,174,.03));
+  border: 1px solid rgba(168,191,174,.32);
+}
+.local-history.visible { display: block; }
+.local-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+.local-history-title-wrap h2 {
+  font-size: 1.18rem;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: #f4efe4;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  flex-wrap: wrap;
+}
+.local-history-count {
+  font-size: .78rem;
+  padding: .16rem .62rem;
+  border-radius: 999px;
+  background: rgba(168,191,174,.16);
+  border: 1px solid rgba(168,191,174,.35);
+  color: #d4e4d8;
+  letter-spacing: .06em;
+}
+.local-history-privacy {
+  margin-top: .38rem;
+  font-size: .84rem;
+  color: #9eac9f;
+  line-height: 1.6;
+}
+.local-history-clear {
+  padding: .46rem .95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(241,237,225,.22);
+  background: rgba(255,255,255,.04);
+  color: #c8d2cb;
+  font-family: inherit;
+  font-size: .82rem;
+  letter-spacing: .06em;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.local-history-clear:hover {
+  border-color: rgba(235,146,146,.55);
+  background: rgba(235,146,146,.12);
+  color: #f6d4d4;
+}
+.local-history-clear.confirming {
+  border-color: rgba(235,146,146,.78);
+  background: rgba(235,146,146,.22);
+  color: #ffe3e3;
+}
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: .85rem;
+}
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .85rem;
+  flex-wrap: wrap;
+  padding: .9rem 1.1rem;
+  border-radius: 14px;
+  background: rgba(10,14,12,.55);
+  border: 1px solid rgba(241,237,225,.12);
+}
+.history-info {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.history-name {
+  font-size: .95rem;
+  color: #f4efe4;
+  line-height: 1.45;
+  word-break: break-word;
+}
+.history-meta {
+  margin-top: .25rem;
+  font-size: .8rem;
+  color: #9eac9f;
+  line-height: 1.5;
+}
+.history-actions {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  flex-shrink: 0;
+}
+.history-view-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: .42rem .9rem;
+  border-radius: 999px;
+  background: rgba(168,191,174,.16);
+  border: 1px solid rgba(168,191,174,.4);
+  color: #e8efe9;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  transition: background .2s, color .2s;
+}
+.history-view-btn:hover {
+  background: #a8bfae;
+  color: #0a0e0c;
+}
+.history-del-btn {
+  padding: .42rem .72rem;
+  border-radius: 999px;
+  border: 1px solid rgba(241,237,225,.16);
+  background: transparent;
+  color: #9eac9f;
+  font-family: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.history-del-btn:hover {
+  border-color: rgba(235,146,146,.55);
+  background: rgba(235,146,146,.12);
+  color: #f6d4d4;
+}
 
 .empty-state {
   display: none; text-align: center; padding: 3.5rem 1.5rem;
@@ -213,6 +361,17 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
   </section>
 
   <main>
+    <section id="localHistorySection" class="local-history" aria-label="本设备测评记录">
+      <div class="local-history-head">
+        <div class="local-history-title-wrap">
+          <h2>本设备近期测评记录 <span id="localHistoryCount" class="local-history-count">0 项</span></h2>
+          <p class="local-history-privacy">记录仅保存在当前设备的浏览器本地，可随时直接回看上次完整评估报告、导出离线文件或手动清除。</p>
+        </div>
+        <button id="clearAllHistoryBtn" class="local-history-clear" type="button">清空全部本地记录</button>
+      </div>
+      <div id="localHistoryList" class="history-list"></div>
+    </section>
+
     <!-- 1. 综合与跨诊断筛查 (3) -->
     <section class="category" data-category="综合与跨诊断筛查">
       <h2><span>综合与跨诊断筛查</span><span class="cat-count">3 项</span></h2>
@@ -655,6 +814,177 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
     });
   });
 })();
+</script>
+<script type="module">
+import {
+  listLocalResultsSorted,
+  getAllLocalResults,
+  removeLocalResult,
+  clearAllLocalResults,
+} from './js/scale-cache.js';
+
+const historySection = document.getElementById('localHistorySection');
+const historyCount = document.getElementById('localHistoryCount');
+const historyList = document.getElementById('localHistoryList');
+const clearAllBtn = document.getElementById('clearAllHistoryBtn');
+const scaleCards = Array.from(document.querySelectorAll('.scale-card'));
+
+let clearConfirmTimer = null;
+
+function formatRecordDate(rec) {
+  if (rec.submitTime) return String(rec.submitTime).slice(0, 16);
+  if (rec.savedAt) {
+    const d = new Date(rec.savedAt);
+    if (!Number.isNaN(d.getTime())) {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+  }
+  return '近期';
+}
+
+function getCardScaleKey(card) {
+  try {
+    const href = card.getAttribute('href') || '';
+    const u = new URL(href, window.location.href);
+    return (u.searchParams.get('scale') || '').trim();
+  } catch (_) {
+    return '';
+  }
+}
+
+function resetClearConfirm() {
+  if (clearConfirmTimer) {
+    clearTimeout(clearConfirmTimer);
+    clearConfirmTimer = null;
+  }
+  if (clearAllBtn) {
+    clearAllBtn.classList.remove('confirming');
+    clearAllBtn.textContent = '清空全部本地记录';
+  }
+}
+
+function renderLocalHistory() {
+  const records = listLocalResultsSorted();
+  const map = getAllLocalResults();
+
+  if (historySection && historyList && historyCount) {
+    historyList.textContent = '';
+    if (records.length === 0) {
+      historySection.classList.remove('visible');
+      historyCount.textContent = '0 项';
+      resetClearConfirm();
+    } else {
+      historySection.classList.add('visible');
+      historyCount.textContent = `${records.length} 项`;
+      records.forEach((rec) => {
+        const item = document.createElement('div');
+        item.className = 'history-item';
+
+        const info = document.createElement('div');
+        info.className = 'history-info';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'history-name';
+        nameEl.textContent = rec.scaleName || rec.scaleKey;
+
+        const metaEl = document.createElement('div');
+        metaEl.className = 'history-meta';
+        const parts = [`${formatRecordDate(rec)}`];
+        if (Number.isFinite(rec.totalScore)) parts.push(`总分 ${rec.totalScore}`);
+        if (rec.severity) parts.push(rec.severity);
+        metaEl.textContent = parts.join(' · ');
+
+        info.appendChild(nameEl);
+        info.appendChild(metaEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'history-actions';
+
+        const viewLink = document.createElement('a');
+        viewLink.className = 'history-view-btn';
+        viewLink.href = `scale.html?scale=${encodeURIComponent(rec.scaleKey)}&view=last`;
+        viewLink.textContent = '查看上次报告';
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'history-del-btn';
+        delBtn.textContent = '删除';
+        delBtn.setAttribute('aria-label', `删除 ${rec.scaleName || rec.scaleKey} 本地记录`);
+        delBtn.addEventListener('click', () => {
+          removeLocalResult(rec.scaleKey);
+          renderLocalHistory();
+        });
+
+        actions.appendChild(viewLink);
+        actions.appendChild(delBtn);
+
+        item.appendChild(info);
+        item.appendChild(actions);
+        historyList.appendChild(item);
+      });
+    }
+  }
+
+  // 同步更新目录卡片的「已完成」徽章与上次摘要
+  scaleCards.forEach((card) => {
+    const existingBadge = card.querySelector('.badge-done');
+    if (existingBadge) existingBadge.remove();
+    const existingMeta = card.querySelector('.card-last-meta');
+    if (existingMeta) existingMeta.remove();
+
+    const badgesWrap = card.querySelector('.card-badges');
+    if (badgesWrap && badgesWrap.children.length === 0) {
+      badgesWrap.remove();
+    }
+
+    const key = getCardScaleKey(card);
+    const rec = key ? map[key] : null;
+    if (!rec) return;
+
+    let wrap = card.querySelector('.card-badges');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'card-badges';
+      card.insertBefore(wrap, card.firstChild);
+    }
+    const doneBadge = document.createElement('span');
+    doneBadge.className = 'badge badge-done';
+    doneBadge.textContent = '已完成';
+    wrap.appendChild(doneBadge);
+
+    const metaLine = document.createElement('div');
+    metaLine.className = 'card-last-meta';
+    const shortDate = formatRecordDate(rec).slice(0, 10);
+    const metaText = rec.severity ? `上次：${shortDate} · ${rec.severity}` : `上次：${shortDate}`;
+    metaLine.textContent = metaText;
+
+    const startEl = card.querySelector('.start');
+    if (startEl) {
+      card.insertBefore(metaLine, startEl);
+    } else {
+      card.appendChild(metaLine);
+    }
+  });
+}
+
+if (clearAllBtn) {
+  clearAllBtn.addEventListener('click', () => {
+    if (!clearAllBtn.classList.contains('confirming')) {
+      clearAllBtn.classList.add('confirming');
+      clearAllBtn.textContent = '再次点击确认清空';
+      clearConfirmTimer = setTimeout(resetClearConfirm, 4500);
+      return;
+    }
+    clearAllLocalResults();
+    resetClearConfirm();
+    renderLocalHistory();
+  });
+}
+
+renderLocalHistory();
+window.addEventListener('pageshow', renderLocalHistory);
+window.addEventListener('storage', renderLocalHistory);
 </script>
 <script src="js/site-tracker.js" defer></script>
 </body>

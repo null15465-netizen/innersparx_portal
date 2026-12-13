@@ -23,7 +23,7 @@
 ## 提醒
 
 - 专栏文章已完全独立于公众号排版与域名：不再保留指向 `mp.weixin.qq.com` 的跳转链接，所有文章均以深墨绿黑 + 米白 + 华文中宋风格存于 `articles/<slug>.html`，配图存于 `img/articles/<slug>/`。
-- 全部 46 项量表已原生内置于主站 `scale.html?scale=<KEY>`（按 11 大临床与人格维度统一归类，其中 21 项标注「DSM-5-TR 收录」并附 APA 官方源地址链接；题库位于 `data/scales/`，前端计分与只写 Supabase 客户端位于 `js/scale-scorers.js` 与 `js/scale-db.js`；68 份 APA 官方原版 PDF 归档于 `docs/dsm5tr-measures/`），不再跳转到外部 Streamlit 应用。
+- 全部 46 项量表已原生内置于主站 `scale.html?scale=<KEY>`（按 11 大临床与人格维度统一归类，其中 21 项标注「DSM-5-TR 收录」并附 APA 官方源地址链接；题库位于 `data/scales/`，前端计分、本地结果缓存与只写 Supabase 客户端位于 `js/scale-scorers.js`、`js/scale-cache.js` 与 `js/scale-db.js`；68 份 APA 官方原版 PDF 归档于 `docs/dsm5tr-measures/`），不再跳转到外部 Streamlit 应用。
 - Supabase 云端 6 张活跃量表表统一采用仅允许匿名 `INSERT` 的严格 RLS 策略（禁止外部 `SELECT/UPDATE/DELETE`），并由 `.github/workflows/supabase-keepalive.yml` 每 3 天调用只读 `keepalive_ping` RPC 保活。
 
 ## 公众号文章同步规范
