@@ -562,26 +562,66 @@ article {{
 }}
 .article-body p {{ margin: 1.35rem 0; }}
 .article-body h2, .article-body h3, .article-body h4 {{
-  margin: 2.5rem 0 1rem;
   color: #f5f2e9;
   font-weight: 600;
   line-height: 1.45;
 }}
 .article-body h2 {{
-  font-size: 1.42rem;
-  padding-left: .85rem;
+  margin: 2.8rem 0 1.15rem;
+  font-size: 1.44rem;
+  padding-left: .9rem;
   border-left: 3px solid #93a99b;
+  letter-spacing: .03em;
 }}
-.article-body h3 {{ font-size: 1.18rem; color: #e8efe9; }}
+.article-body h3 {{
+  margin: 2.1rem 0 .85rem;
+  font-size: 1.18rem;
+  color: #e8efe9;
+  padding-left: .85rem;
+  border-left: 2px solid rgba(147, 169, 155, .42);
+}}
+.article-body h4 {{
+  margin: 1.65rem 0 .65rem;
+  font-size: 1.05rem;
+  color: #d6e0d9;
+  padding-left: .85rem;
+}}
+.article-body .sec-num {{
+  color: #a8bfae;
+  margin-right: .55rem;
+  font-variant-numeric: tabular-nums;
+}}
+.article-body h3 .sec-num {{
+  color: #93a99b;
+  margin-right: .5rem;
+}}
+.article-body h4 .sec-num {{
+  color: #849a8c;
+  margin-right: .45rem;
+}}
+.article-body h2.section-appendix {{
+  margin: 3rem 0 1rem;
+  padding: 1.45rem 0 0;
+  border-left: none;
+  border-top: 1px solid rgba(241, 237, 225, .12);
+  font-size: 1.14rem;
+  color: #c8d3cb;
+  letter-spacing: .1em;
+}}
 .article-body strong {{ color: #f5f2e9; font-weight: 600; }}
-.article-body blockquote {{
+.article-body blockquote, .article-warning {{
   margin: 1.8rem 0;
-  padding: 1rem 1.4rem;
+  padding: 1.1rem 1.4rem;
   border-left: 3px solid #93a99b;
   background: rgba(168,191,174,.07);
   color: #d4ddd6;
   border-radius: 0 12px 12px 0;
+  font-size: .98rem;
+  line-height: 1.9;
 }}
+.article-warning p {{ margin: .5rem 0; }}
+.article-warning p:first-child {{ margin-top: 0; }}
+.article-warning p:last-child {{ margin-bottom: 0; }}
 .article-body ul, .article-body ol {{
   margin: 1.3rem 0 1.3rem 1.5rem;
 }}
@@ -617,6 +657,26 @@ article {{
   border-radius: 14px;
   border: 1px solid rgba(241,237,225,.12);
 }}
+.article-figure figcaption {{
+  margin-top: .7rem;
+  font-size: .86rem;
+  color: #8f9e94;
+  line-height: 1.6;
+}}
+.article-refs p {{
+  font-size: .9rem;
+  line-height: 1.75;
+  color: #a9b8ad;
+  margin: .7rem 0;
+}}
+.article-credits {{
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(241,237,225,.1);
+  font-size: .9rem;
+  color: #8f9e94;
+}}
+.article-credits p {{ margin: .35rem 0; }}
 .article-source {{
   margin-top: 3rem;
   padding: 1.2rem 1.4rem;
