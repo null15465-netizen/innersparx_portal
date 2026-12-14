@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InnerSparx - 个人工作站</title>
-<meta name="description" content="InnerSparx 个人工作站：在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理、DSM-5/ICD-11 诊断手册参考及公益援助导航。">
+<meta name="description" content="InnerSparx 个人工作站：在线标准化心理测量工具、Brumal Spark专栏、DSM-5/ICD-11 资料收录及公益援助导航。">
 <meta property="og:title" content="InnerSparx - 个人工作站">
-<meta property="og:description" content="在线标准化心理测量工具、专栏文章、心理学与精神医学知识整理及诊断手册参考。">
+<meta property="og:description" content="在线标准化心理测量工具、Brumal Spark专栏与 DSM-5/ICD-11 资料收录。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -81,10 +81,10 @@ nav {
 
 .cards-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.4rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2rem;
   width: 100%;
-  max-width: 88rem;
+  max-width: 96rem;
 }
 .gl-card {
   position: relative; width: 100%; height: clamp(24rem, 62vh, 36rem);
@@ -114,9 +114,18 @@ nav {
 .gl-card .card-text {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 2rem;
+  text-align: center; padding: 1.4rem;
 }
-.gl-card .card-text h2 { color: #fff; font-size: clamp(1.65rem, 2.8vw, 2.45rem); font-weight: 500; line-height: 1.25; }
+.gl-card .card-text h2 { color: #fff; font-size: clamp(1.42rem, 2.15vw, 2.15rem); font-weight: 500; line-height: 1.28; }
+.gl-card--purple img { object-position: center 42%; }
+.gl-card--purple .shade {
+  background:
+    radial-gradient(ellipse 92% 46% at 50% 50%, rgba(22, 8, 38, .78) 0%, rgba(22, 8, 38, .48) 56%, rgba(12, 5, 22, .16) 100%),
+    linear-gradient(to top, rgba(14, 5, 24, .72) 0%, rgba(14, 5, 24, .22) 45%, rgba(14, 5, 24, .18) 100%);
+}
+.gl-card--purple .card-text h2 {
+  text-shadow: 0 2px 16px rgba(14, 4, 24, .95), 0 0 28px rgba(14, 4, 24, .82);
+}
 .gl-card::after {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
   border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
@@ -134,7 +143,7 @@ nav {
 .gl-card--red .card-text h2,
 .gl-card--en-stack .card-text h2 {
   color: #fff;
-  font-size: clamp(1.85rem, 3.1vw, 2.8rem);
+  font-size: clamp(1.48rem, 2.3vw, 2.35rem);
   font-weight: 700;
   letter-spacing: .01em;
   text-transform: uppercase;
@@ -219,15 +228,14 @@ footer {
     <a class="brand" href="index.html">InnerSparx</a>
     <div class="nav-links">
       <a href="#scales">量表聚合</a>
-      <a href="#brumalspark">专栏文章</a>
-      <a href="knowledge.html">知识网络</a>
-      <a href="manuals.html">诊断手册</a>
-      <a href="resources.html">End gender apartheid</a>
-      <a href="nepal-aid.html">尼泊尔灾后援助</a>
+      <a href="#brumalspark">Brumal Spark专栏</a>
+      <a href="#archive">资料收录</a>
+      <a href="resources.html" lang="en">End gender apartheid</a>
+      <a href="nepal-aid.html" lang="en">Nepal disaster relief</a>
     </div>
   </nav>
 
-  <!-- 3D 主卡片：四大模块 -->
+  <!-- 3D 主卡片：五大模块 -->
   <section class="cards-section">
     <div class="cards-intro">
       <h1>InnerSparx 个人工作站</h1>
@@ -238,10 +246,15 @@ footer {
         <div class="shade"></div>
         <div class="card-text"><div><h2>量表聚合</h2></div></div>
       </a>
-      <a class="gl-card" href="#brumalspark">
-        <img src="img/card-2.jpg" alt="捷克岩石大门">
+      <a class="gl-card gl-card--purple" href="#brumalspark">
+        <img src="img/card-brumalspark.jpg" alt="Brumal Spark专栏紫色版画插图">
         <div class="shade"></div>
-        <div class="card-text"><div><h2>专栏文章</h2></div></div>
+        <div class="card-text"><div><h2>Brumal Spark<br>专栏</h2></div></div>
+      </a>
+      <a class="gl-card" href="#archive">
+        <img src="img/card-archive.jpg" alt="古石刻神庙拱门">
+        <div class="shade"></div>
+        <div class="card-text"><div><h2>资料收录</h2></div></div>
       </a>
       <a class="gl-card gl-card--red" href="resources.html">
         <div class="card-text"><div><h2 lang="en">End<br> gender<br> apartheid</h2></div></div>
@@ -294,10 +307,10 @@ footer {
     </div>
   </section>
 
-  <!-- 专栏文章 -->
+  <!-- Brumal Spark专栏 -->
   <section id="brumalspark" class="module">
     <div class="section-head">
-      <h2>专栏文章</h2>
+      <h2>Brumal Spark专栏</h2>
       <a href="articles.html" class="more">全部文章 →</a>
     </div>
     <div class="tilt-grid">
@@ -324,52 +337,22 @@ footer {
     </div>
   </section>
 
-  <!-- 知识整理与诊断资源 -->
-  <section id="knowledge" class="module">
+  <!-- 资料收录 -->
+  <section id="archive" class="module">
     <div class="section-head">
-      <h2>知识整理与诊断手册</h2>
-      <a href="knowledge.html" class="more">查看全部 →</a>
+      <h2>资料收录</h2>
+      <a href="manuals.html" class="more">查看全部 →</a>
     </div>
     <div class="tilt-grid">
-      <a class="tilt-card" href="knowledge.html">
-        <h3>心理学与精神医学知识整理</h3>
-        <p>围绕心理动力学、治疗流派整合、创伤与解离、神经生物学机制与心理测量方法的笔记整理。</p>
-        <span class="go">查看知识整理</span>
+      <a class="tilt-card" href="manuals.html#dsm5">
+        <h3>DSM-5 / DSM-5-TR 诊断手册参考</h3>
+        <p>汇总 APA 官方出版信息、中文权威译本出处、全 22 大类诊断章目结构化导读与免费开放评估量表入口。</p>
+        <span class="go">查阅 DSM-5 参考</span>
       </a>
-      <a class="tilt-card" href="manuals.html">
-        <h3>DSM-5 与 ICD-11 手册索引资源</h3>
-        <p>汇总 DSM-5 全 22 大类导读、APA 官方免费评估工具以及 WHO 开放许可的 ICD-11 CDDR 资料出处。</p>
-        <span class="go">查阅诊断手册</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- End gender apartheid 资料直达站 -->
-  <section id="resources" class="module">
-    <div class="section-head">
-      <h2>End gender apartheid</h2>
-      <a href="resources.html" class="more">全部链接 →</a>
-    </div>
-    <div class="tilt-grid">
-      <a class="tilt-card" href="resources.html">
-        <h3>她们正在被从公共生活中抹去</h3>
-        <p>此恨绵绵无绝期。阿富汗的妇女与女童正在被系统地剥夺教育、工作与行动自由。身为反性侵自媒体工作者，我没办法坐视不管。这里汇总了捐款、志愿、请愿等渠道，欢迎你来。</p>
-        <span class="go">进入直达站</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 尼泊尔灾后援助 -->
-  <section id="nepal-aid" class="module">
-    <div class="section-head">
-      <h2>尼泊尔灾后援助</h2>
-      <a href="nepal-aid.html" class="more">全部链接 →</a>
-    </div>
-    <div class="tilt-grid">
-      <a class="tilt-card" href="nepal-aid.html">
-        <h3>2026 年 8·26 中尼边境泥石流援助导航</h3>
-        <p>汇总尼泊尔热索瓦—西藏吉隆泥石流官方寻人、跨国 DNA 比对、领保、心理支持热线、民间寻人站与开源协作入口（不采集任何隐私信息，封面图源自 BBC News）。</p>
-        <span class="go">进入导航</span>
+      <a class="tilt-card" href="manuals.html#icd11">
+        <h3>ICD-11 诊断手册参考</h3>
+        <p>汇总 WHO 官方中英文在线浏览器、2024 版 CDDR 完整临床指南（CC BY-NC-SA 3.0 IGO 开放许可 PDF）及第 06 章核心诊断群组导读。</p>
+        <span class="go">查阅 ICD-11 参考</span>
       </a>
     </div>
   </section>

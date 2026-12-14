@@ -4,12 +4,11 @@
 
 ## 页面与目录结构
 
-- `index.html`：首页。四大入口卡（量表聚合、专栏文章、End gender apartheid、尼泊尔灾后援助），以及对应内容区与知识整理入口。
+- `index.html`：首页。五大入口卡（量表聚合、Brumal Spark专栏、资料收录、End gender apartheid、Nepal disaster relief），以及量表聚合、Brumal Spark专栏与资料收录（DSM-5 与 ICD-11 分项展示）内容区。
 - `scales.html` 与 `scale.html`：在线标准化心理测量工具目录与站内原生测评页（`scale.html?scale=<KEY>`）。全部 46 项量表题库置于 `data/scales/`（按 11 大临床与心理维度统一归类，其中 21 项带有「DSM-5-TR 收录」标签并采用 APA 官方授权中文成人译本），纯前端计分引擎（`js/scale-scorers.js`）支持全单页作答、漏答自动定位高亮、匿名选填、PROMIS T 分换算、PID-5 25 特质面反向计分、离线 HTML/CSV 导出；完成测评后自动通过 `js/scale-cache.js` 缓存于用户当前设备的浏览器本地存储（支持目录页回看「本设备近期测评记录」、卡片「已完成」标记、`?view=last` 直达上次报告及一键单条/清空删除）；结果同时通过 `js/scale-db.js` 以仅写入 RLS 策略静默直连 Supabase 云端数据库，并由 `.github/workflows/supabase-keepalive.yml` 每 3 天自动保活。
 - `docs/dsm5tr-measures/`：APA 官网 DSM-5-TR 在线评估量表全部 68 份官方英文原版 PDF 分类归档与 `manifest.json` 索引。
-- `articles.html` 与 `articles/`：站内原创长文专栏归档、独立阅读页与文章索引 `articles/articles.json`。
-- `knowledge.html`：心理学与精神医学个人知识网络（支持分板块筛选与关键词检索）。
-- `manuals.html`：DSM-5 / DSM-5-TR 与 ICD-11（CDDR）诊断标准官方出处、分类导读与开放评估资源索引。
+- `articles.html` 与 `articles/`：站内原创长文 Brumal Spark专栏归档、独立阅读页与文章索引 `articles/articles.json`。
+- `manuals.html`：资料收录页，分别整理 DSM-5 / DSM-5-TR 与 ICD-11（CDDR）诊断标准官方出处、分类导读与开放评估资源索引。
 - `resources.html`：End gender apartheid 白底行动链接直达页，纯静态。
 - `nepal-aid.html`：2026 年 8·26 尼泊尔热索瓦—西藏吉隆泥石流中英双语白底援助导航页（聚合官方寻人、DNA 比对、领保、MHPSS、民间寻人站、维基百科科研数据源与开源协作链接，零隐私采集）。
 - `scripts/sync_wechat_article.py`：文章同步与归档重建工具。

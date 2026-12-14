@@ -724,10 +724,10 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>专栏文章 - InnerSparx</title>
-<meta name="description" content="InnerSparx 专栏文章归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
-<meta property="og:title" content="专栏文章 - InnerSparx">
-<meta property="og:description" content="InnerSparx 专栏文章归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
+<title>Brumal Spark专栏 - InnerSparx</title>
+<meta name="description" content="InnerSparx Brumal Spark专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
+<meta property="og:title" content="Brumal Spark专栏 - InnerSparx">
+<meta property="og:description" content="InnerSparx Brumal Spark专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -799,14 +799,13 @@ footer {{
     <a href="index.html" class="brand">InnerSparx</a>
     <div class="nav-links">
       <a href="scales.html">心理测量</a>
-      <a href="knowledge.html">知识网络</a>
-      <a href="manuals.html">诊断手册</a>
+      <a href="manuals.html">资料收录</a>
       <a href="index.html">返回主页</a>
     </div>
   </nav>
 
   <header>
-    <h1>专栏文章</h1>
+    <h1>Brumal Spark专栏</h1>
     <p class="intro">聚焦临床心理、创伤机制、职场安全与反性暴力科普的站内文章。</p>
   </header>
 
