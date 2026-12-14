@@ -63,15 +63,23 @@ export async function saveScaleRecord({ answers, totalScore, severity, userId, s
     payload.scale_key = scaleKey;
   }
 
-  const resp = await fetch(`${SUPABASE_URL}/rest/v1/${targetTable}`, {
-    method: "POST",
-    headers: {
-      apikey: SUPABASE_PUBLISHABLE_KEY,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
-    body: JSON.stringify(payload),
-  });
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timeoutId = controller ? setTimeout(() => controller.abort(), 15000) : null;
+  let resp;
+  try {
+    resp = await fetch(`${SUPABASE_URL}/rest/v1/${targetTable}`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined,
+    });
+  } finally {
+    if (timeoutId !== null) clearTimeout(timeoutId);
+  }
 
   if (!resp.ok) {
     let detail = `HTTP ${resp.status}`;

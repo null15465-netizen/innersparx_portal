@@ -38,6 +38,9 @@ function readAllRaw() {
       if (!rec || typeof rec !== "object" || !Array.isArray(rec.answers)) continue;
       const ck = canonicalKey(rec.scaleKey || k);
       if (!ck) continue;
+      // 新旧别名（如 PROMIS-Dep-8a 与 PROMIS-Dep-8b）同时存在时保留较新的一条
+      const prev = normalized[ck];
+      if (prev && Number(prev.savedAt || 0) > Number(rec.savedAt || 0)) continue;
       normalized[ck] = { ...rec, scaleKey: ck };
     }
     return normalized;
@@ -64,7 +67,9 @@ function writeAllRaw(map) {
 
 export function saveLocalResult({ scaleKey, scaleName, userId, submitTime, answers, totalScore, severity }) {
   const ck = canonicalKey(scaleKey);
-  if (!ck || !Array.isArray(answers)) return false;
+  if (!ck || !Array.isArray(answers) || answers.length === 0) return false;
+  // 仅缓存完整作答：任一题为空或非数值时拒绝写入，避免 null 被 Number() 静默转成 0 分
+  if (answers.some((v) => v === null || v === undefined || v === "" || !Number.isFinite(Number(v)))) return false;
   const all = readAllRaw();
   all[ck] = {
     scaleKey: ck,

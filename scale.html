@@ -1049,13 +1049,24 @@ function populateScaleOptions(selectedCategory, targetKey) {
   }
 }
 
-function refreshCachedBanner() {
-  if (!currentScaleConfig) {
-    cachedBanner.classList.remove("visible");
-    return null;
-  }
+function getUsableCachedRecord() {
+  // 仅当本地记录与当前题本逐题匹配（题数一致且每题得分均为该题合法选项）时才可回看，
+  // 防止题库更新或记录损坏后用不匹配的答案生成错误报告
+  if (!currentScaleConfig) return null;
   const rec = getLocalResult(currentScaleKey);
-  if (!rec || !Array.isArray(rec.answers) || rec.answers.length !== currentScaleConfig.questions.length) {
+  const questions = currentScaleConfig.questions || [];
+  if (!rec || !Array.isArray(rec.answers) || rec.answers.length !== questions.length) return null;
+  const globalOpts = currentScaleConfig.options || [];
+  const allValid = rec.answers.every((v, i) => {
+    const opts = questions[i].options || globalOpts;
+    return v !== null && opts.some((o) => Number(o.score) === Number(v));
+  });
+  return allValid ? rec : null;
+}
+
+function refreshCachedBanner() {
+  const rec = getUsableCachedRecord();
+  if (!rec) {
     cachedBanner.classList.remove("visible");
     return null;
   }
@@ -1066,7 +1077,7 @@ function refreshCachedBanner() {
   return rec;
 }
 
-function renderReportView({ scaleKey, scaleName, userId, submitTime, result, isFromCache = false }) {
+function renderReportView({ scaleKey, scaleName, userId, submitTime, result, isFromCache = false, cacheSaved = true }) {
   lastSubmission = {
     scaleKey,
     scaleName,
@@ -1082,10 +1093,14 @@ function renderReportView({ scaleKey, scaleName, userId, submitTime, result, isF
   reportBody.innerHTML = result.html_report;
 
   if (isFromCache) {
-    cachedViewNotice.textContent = `当前展示的是本设备本地缓存的上次评估记录（${submitTime}）。如需更新结果，可点击下方「重新测试」；此查看不会重复提交数据。`;
+    const timeNote = submitTime ? `（${submitTime}）` : "";
+    cachedViewNotice.textContent = `当前展示的是本设备本地缓存的上次评估记录${timeNote}。如需更新结果，可点击下方「重新测试」；此查看不会重复提交数据。`;
+    cachedViewNotice.classList.add("visible");
+  } else if (cacheSaved) {
+    cachedViewNotice.textContent = "本次评估结果已自动缓存至您当前设备浏览器，下次进入本页可直接查看（仅存于本机，可随时点击下方按钮清除）。";
     cachedViewNotice.classList.add("visible");
   } else {
-    cachedViewNotice.textContent = "本次评估结果已自动缓存至您当前设备浏览器，下次进入本页可直接查看（仅存于本机，可随时点击下方按钮清除）。";
+    cachedViewNotice.textContent = "当前浏览器未允许本地存储（例如处于无痕/隐私模式或存储空间已满），本次结果未能缓存到本设备，请及时使用下方按钮导出报告。";
     cachedViewNotice.classList.add("visible");
   }
 
@@ -1103,11 +1118,8 @@ function renderReportView({ scaleKey, scaleName, userId, submitTime, result, isF
 }
 
 function openCachedReport() {
-  if (!currentScaleConfig) return false;
-  const rec = getLocalResult(currentScaleKey);
-  if (!rec || !Array.isArray(rec.answers) || rec.answers.length !== currentScaleConfig.questions.length) {
-    return false;
-  }
+  const rec = getUsableCachedRecord();
+  if (!rec) return false;
   try {
     const result = scoreScale(currentScaleKey, rec.answers.slice(), currentScaleConfig);
     renderReportView({
@@ -1141,6 +1153,8 @@ async function loadScale(scaleKey, pushHistory = false, autoOpenCached = false) 
   missingCursor = -1;
   lastSubmission = null;
   isSubmitting = false;
+  submitBtn.disabled = false;
+  submitBtn.textContent = "提交问卷并生成报告";
 
   quizView.style.display = "none";
   reportView.classList.remove("visible");
@@ -1203,8 +1217,15 @@ async function loadScale(scaleKey, pushHistory = false, autoOpenCached = false) 
     refreshCachedBanner();
 
     loadingState.style.display = "none";
-    if (autoOpenCached && openCachedReport()) {
-      return;
+    if (autoOpenCached) {
+      if (openCachedReport()) return;
+      fallbackNotice.textContent = `本设备未找到「${cfg.name}」可用的上次评估记录（可能已被清除、在其他设备或浏览器中完成，或题本已更新），已为您打开空白问卷。`;
+      fallbackNotice.classList.add("visible");
+      const cleanUrl = new URL(window.location.href);
+      if (cleanUrl.searchParams.has("view")) {
+        cleanUrl.searchParams.delete("view");
+        window.history.replaceState({ scale: entry.key }, "", cleanUrl.toString());
+      }
     }
     quizView.style.display = "block";
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -1348,42 +1369,46 @@ quizForm.addEventListener("submit", async (e) => {
   submitBtn.disabled = true;
   submitBtn.textContent = "正在生成评估报告……";
 
+  const submitSeq = loadSeq;
+  const scaleKeySnap = currentScaleKey;
+  const scaleConfigSnap = currentScaleConfig;
+  const answersSnap = answers.slice();
+
   try {
     const cleanUserId = userIdInput.value.trim() || "匿名";
     const submitTime = formatBeijingTimestamp();
-    const result = scoreScale(currentScaleKey, answers.slice(), currentScaleConfig);
+    const result = scoreScale(scaleKeySnap, answersSnap.slice(), scaleConfigSnap);
 
     try {
       await saveScaleRecord({
-        answers: answers.slice(),
+        answers: answersSnap.slice(),
         totalScore: result.total_score,
         severity: result.severity,
         userId: cleanUserId,
-        scaleKey: currentScaleKey,
+        scaleKey: scaleKeySnap,
       });
     } catch (dbErr) {
       console.warn("云端数据写入未完成：", dbErr);
     }
 
-    saveLocalResult({
-      scaleKey: currentScaleKey,
-      scaleName: currentScaleConfig.name,
+    const cacheSaved = saveLocalResult({
+      scaleKey: scaleKeySnap,
+      scaleName: scaleConfigSnap.name,
       userId: cleanUserId,
       submitTime,
-      answers: answers.slice(),
+      answers: answersSnap.slice(),
       totalScore: result.total_score,
       severity: result.severity,
     });
-    refreshCachedBanner();
 
     if (window.InnerSparxTrack) {
       window.InnerSparxTrack("scale_submit", {
-        page_path: `/scale.html?scale=${encodeURIComponent(currentScaleKey)}`,
-        page_title: `${currentScaleConfig.name} - InnerSparx`,
-        target_text: `${currentScaleConfig.name} (${cleanUserId})`,
+        page_path: `/scale.html?scale=${encodeURIComponent(scaleKeySnap)}`,
+        page_title: `${scaleConfigSnap.name} - InnerSparx`,
+        target_text: `${scaleConfigSnap.name} (${cleanUserId})`,
         meta: {
-          scale_key: currentScaleKey,
-          scale_name: currentScaleConfig.name,
+          scale_key: scaleKeySnap,
+          scale_name: scaleConfigSnap.name,
           user_id: cleanUserId,
           total_score: Math.round(Number(result.total_score)),
           severity: result.severity || "",
@@ -1391,21 +1416,30 @@ quizForm.addEventListener("submit", async (e) => {
       });
     }
 
+    // 若在等待云端写入期间用户已切换至其他量表，保留本地缓存但不覆盖新量表界面
+    if (loadSeq !== submitSeq) return;
+
+    refreshCachedBanner();
     renderReportView({
-      scaleKey: currentScaleKey,
-      scaleName: currentScaleConfig.name,
+      scaleKey: scaleKeySnap,
+      scaleName: scaleConfigSnap.name,
       userId: cleanUserId,
       submitTime,
       result,
       isFromCache: false,
+      cacheSaved,
     });
   } catch (err) {
-    validationAlert.textContent = `计分出错：${err.message}`;
-    validationAlert.classList.add("visible");
+    if (loadSeq === submitSeq) {
+      validationAlert.textContent = `计分出错：${err.message}`;
+      validationAlert.classList.add("visible");
+    }
   } finally {
-    isSubmitting = false;
-    submitBtn.disabled = false;
-    submitBtn.textContent = "提交问卷并生成报告";
+    if (loadSeq === submitSeq) {
+      isSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "提交问卷并生成报告";
+    }
   }
 });
 
@@ -1440,6 +1474,7 @@ viewCachedBtn.addEventListener("click", () => {
 clearCachedTopBtn.addEventListener("click", () => {
   removeLocalResult(currentScaleKey);
   refreshCachedBanner();
+  if (userIdInput) userIdInput.focus();
 });
 
 clearCacheReportBtn.addEventListener("click", () => {
@@ -1448,6 +1483,7 @@ clearCacheReportBtn.addEventListener("click", () => {
   clearCacheReportBtn.style.display = "none";
   cachedViewNotice.textContent = "已清除本量表在当前设备上的本地缓存记录。";
   cachedViewNotice.classList.add("visible");
+  if (retakeBtn) retakeBtn.focus();
 });
 
 retakeBtn.addEventListener("click", () => {
@@ -1524,14 +1560,25 @@ scaleSelect.addEventListener("change", () => {
 window.addEventListener("popstate", () => {
   if (!catalog) return;
   const params = new URLSearchParams(window.location.search);
-  const queryScale = params.get("scale") || "";
+  const queryScale = (params.get("scale") || "").trim();
   const keys = catalog.scales.map((s) => s.key);
+  const matched = isKnownScaleKey(queryScale, keys);
+  const wantCached = Boolean(queryScale) && matched && params.get("view") === "last";
   const resolvedIdx = resolveScaleKey(queryScale, keys);
   const targetEntry = catalog.scales[resolvedIdx >= 0 ? resolvedIdx : 0];
-  if (!targetEntry || targetEntry.key === currentScaleKey) return;
+  if (!targetEntry) return;
+  if (targetEntry.key === currentScaleKey) {
+    if (wantCached && !reportView.classList.contains("visible")) {
+      openCachedReport();
+    } else if (!wantCached && reportView.classList.contains("visible")) {
+      reportView.classList.remove("visible");
+      quizView.style.display = "block";
+    }
+    return;
+  }
   catSelect.value = queryScale ? targetEntry.category : "全部量表";
   populateScaleOptions(catSelect.value, targetEntry.key);
-  loadScale(targetEntry.key, false);
+  loadScale(targetEntry.key, false, wantCached);
 });
 
 async function init() {
@@ -1551,9 +1598,9 @@ async function init() {
 
     const params = new URLSearchParams(window.location.search);
     const queryScale = (params.get("scale") || "").trim();
-    const autoOpenCached = params.get("view") === "last";
     const keys = catalog.scales.map((s) => s.key);
     const matched = isKnownScaleKey(queryScale, keys);
+    const autoOpenCached = Boolean(queryScale) && matched && params.get("view") === "last";
     const resolvedIdx = resolveScaleKey(queryScale, keys);
     const targetEntry = catalog.scales[resolvedIdx >= 0 ? resolvedIdx : 0];
 

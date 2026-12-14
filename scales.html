@@ -732,13 +732,21 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
   let dsmOnly = false;
   let query = '';
 
+  // 检索文本只取卡片静态内容，排除本地缓存动态注入的「已完成」徽标与上次结果摘要，
+  // 避免按上次测评的严重度文字（如“抑郁”“重度”）误命中无关量表
+  const haystacks = new Map(cards.map(card => {
+    const clone = card.cloneNode(true);
+    clone.querySelectorAll('.badge-done, .card-last-meta').forEach(el => el.remove());
+    return [card, (clone.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase()];
+  }));
+
   function applyFilters() {
     let visibleCount = 0;
     cards.forEach(card => {
       const matchCat = activeCat === '全部量表' || card.dataset.category === activeCat;
       const matchMode = activeMode === 'all' || card.dataset.mode === activeMode;
       const matchDsm = !dsmOnly || card.dataset.dsm5tr === 'true';
-      const haystack = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      const haystack = haystacks.get(card) || '';
       const matchQuery = !query || haystack.includes(query);
       const show = matchCat && matchMode && matchDsm && matchQuery;
       card.classList.toggle('hidden', !show);
@@ -864,6 +872,17 @@ function resetClearConfirm() {
   }
 }
 
+function restoreHistoryFocus(idx) {
+  // 删除按钮随列表重绘被移除，将键盘焦点转移到相邻记录或检索框，避免焦点丢失到页面顶部
+  const delBtns = historyList ? historyList.querySelectorAll('.history-del-btn') : [];
+  if (delBtns.length > 0) {
+    delBtns[Math.min(Math.max(idx, 0), delBtns.length - 1)].focus();
+    return;
+  }
+  const search = document.getElementById('scaleSearch');
+  if (search) search.focus();
+}
+
 function renderLocalHistory() {
   const records = listLocalResultsSorted();
   const map = getAllLocalResults();
@@ -912,8 +931,10 @@ function renderLocalHistory() {
         delBtn.textContent = '删除';
         delBtn.setAttribute('aria-label', `删除 ${rec.scaleName || rec.scaleKey} 本地记录`);
         delBtn.addEventListener('click', () => {
+          const idx = Array.from(historyList.children).indexOf(item);
           removeLocalResult(rec.scaleKey);
           renderLocalHistory();
+          restoreHistoryFocus(idx);
         });
 
         actions.appendChild(viewLink);
@@ -979,6 +1000,7 @@ if (clearAllBtn) {
     clearAllLocalResults();
     resetClearConfirm();
     renderLocalHistory();
+    restoreHistoryFocus(0);
   });
 }
 
