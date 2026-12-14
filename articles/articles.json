@@ -6,16 +6,28 @@
     "date": "2026-07-28",
     "author": "徐四",
     "href": "articles/acquaintance-rape-warning-signs.html",
-    "mirrored": true
+    "mirrored": true,
+    "sort_order": 1
   },
   {
-    "slug": "apa2026-psychiatric-safety",
-    "title": "APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境",
-    "summary": "照护者本身，也需要被照护；保护他人的人，也同样需要被保护。",
-    "date": "2026-06-09",
-    "author": "徐四",
-    "href": "articles/apa2026-psychiatric-safety.html",
-    "mirrored": true
+    "slug": "tonic-immobility-trauma",
+    "title": "强直性不动：当身体替你按下暂停",
+    "summary": "面对极度恐惧时，僵住与失声是身体为了保护生命而启动的本能暂停键，而非默认或同意。",
+    "date": "2026-03-22",
+    "author": "凛冬火种 Brumal Spark",
+    "href": "articles/tonic-immobility-trauma.html",
+    "mirrored": true,
+    "sort_order": 2
+  },
+  {
+    "slug": "memory-fragmentation-trauma",
+    "title": "记忆碎片化：为什么受害者会记不清细节？",
+    "summary": "创伤瞬间海马体受抑、杏仁核超载，记忆混乱与碎片化是大脑的自我保护机制，而非编造。",
+    "date": "2026-04-14",
+    "author": "凛冬火种 Brumal Spark",
+    "href": "articles/memory-fragmentation-trauma.html",
+    "mirrored": true,
+    "sort_order": 3
   },
   {
     "slug": "vicarious-trauma-protection",
@@ -24,6 +36,17 @@
     "date": "2026-05-17",
     "author": "徐四",
     "href": "articles/vicarious-trauma-protection.html",
-    "mirrored": true
+    "mirrored": true,
+    "sort_order": 4
+  },
+  {
+    "slug": "apa2026-psychiatric-safety",
+    "title": "APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境",
+    "summary": "照护者本身，也需要被照护；保护他人的人，也同样需要被保护。",
+    "date": "2026-06-09",
+    "author": "徐四",
+    "href": "articles/apa2026-psychiatric-safety.html",
+    "mirrored": true,
+    "sort_order": 5
   }
 ]

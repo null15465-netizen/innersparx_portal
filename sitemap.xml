@@ -41,12 +41,22 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://innersparx.xyz/articles/apa2026-psychiatric-safety.html</loc>
+    <loc>https://innersparx.xyz/articles/tonic-immobility-trauma.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/memory-fragmentation-trauma.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://innersparx.xyz/articles/vicarious-trauma-protection.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/apa2026-psychiatric-safety.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

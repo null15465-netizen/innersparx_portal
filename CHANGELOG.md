@@ -2,6 +2,10 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
+## [2026-12-15] Brumal Spark专栏新增两篇创伤机制科普并按主题脉络排序
+- **收录两篇站内原创专栏文章**：同步《强直性不动：当身体替你按下暂停》（`articles/tonic-immobility-trauma.html`，本地化配图 4 张）与《记忆碎片化：为什么受害者会记不清细节？》（`articles/memory-fragmentation-trauma.html`，本地化配图 6 张），清理残留外源 `alt` 并补充 `sitemap.xml` 收录。
+- **按文章类别脉络纯排序（不展示分类标签）**：在 `articles/articles.json`、`articles.html` 与 `index.html` 中统一将全部 5 篇专栏文章按「性侵害事发前识别（熟人强奸）→ 事发时生理反应（强直性不动）→ 事发后神经编码（记忆碎片化）→ 援助者次级创伤防护（替代性创伤）→ 临床女性医护职场安全前沿（APA2026快报）」顺序排列，同时修复 `scripts/sync_wechat_article.py` 独立文章页 `../js/site-tracker.js` 相对路径、首页卡片 `<h3>` 层级与主题排序保持逻辑。
+
 ## [2026-12-15] 首页五大色块专属底纹与量表预览区精简
 - **五大主卡统一精细木刻版画暗纹**：为其余四张色块主卡绘制并优化了与「Brumal Spark专栏」紫色版画同等精细排线密度的黑白木刻/铜版画底纹（`img/wm-scales.jpg` 心理测量题板/圆规/沙漏、`img/wm-archive.jpg` 典籍书架/展开古卷/羽毛笔、`img/wm-afghan.jpg` 法律之剑/正义天平/崩裂锁链、`img/wm-nepal.jpg` 崩裂雪峰/山洪泥石流/枯树），统一采用 `mix-blend-mode: screen` 与柔和边缘渐隐融入五大代表色块，在保持高细节质感的同时确保白色标题清晰可读。
 - **首页量表预览区精简为单行三卡**：将 `#scales` 缩减为「DSM-5-TR 一级跨诊断症状自评量表 (成人版)」「SCL-90 症状自评量表」与「浏览全部量表」三张代表卡片，并将 `.tilt-grid` 调整为 `auto-fit` 使单行卡片均匀铺满视觉宽度。

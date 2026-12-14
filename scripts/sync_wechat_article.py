@@ -695,7 +695,7 @@ footer {{
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
-<script src="js/site-tracker.js" defer></script>
+<script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
 """
@@ -836,7 +836,7 @@ def render_index_cards(articles: list[dict[str, Any]]) -> str:
         meta_line = f'\n        <span class="num">{html.escape(date_str)}</span>' if date_str else ""
         lines.append(
             f'      <a class="tilt-card" href="{html.escape(href, quote=True)}"{target_attr}>{meta_line}\n'
-            f'        <h2>{html.escape(item["title"])}</h2>\n'
+            f'        <h3>{html.escape(item["title"])}</h3>\n'
             f'        <p>{html.escape(item["summary"])}</p>\n'
             f'        <span class="go">阅读全文</span>\n'
             f'      </a>'
@@ -872,7 +872,9 @@ def update_index_html(articles: list[dict[str, Any]]) -> None:
 
 
 def sort_articles(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return sorted(articles, key=lambda x: x.get("date", ""), reverse=True)
+    # 先按内部主题排序号 sort_order 升序（不在页面展示任何分类标签），未指定时按日期降序
+    by_date = sorted(articles, key=lambda x: x.get("date", ""), reverse=True)
+    return sorted(by_date, key=lambda x: x.get("sort_order", 999))
 
 
 def load_articles() -> list[dict[str, Any]]:
