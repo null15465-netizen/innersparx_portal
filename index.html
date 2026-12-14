@@ -91,47 +91,61 @@ nav {
   border-radius: 30px; overflow: hidden; background: rgba(241,237,225,.05);
   cursor: pointer; touch-action: pan-y;
   transform-style: preserve-3d; transform: perspective(1200px) rotateX(0deg) rotateY(0deg);
-  transition: transform .2s ease-out;
+  transition: transform .2s ease-out, box-shadow .3s ease;
   will-change: transform;
 }
-.gl-card img {
-  position: absolute; inset: -12%; width: 124%; height: 124%;
-  object-fit: cover; display: block; pointer-events: none;
-  transform: translateZ(0) scale(1.02);
-  transition: transform .25s ease-out;
+.gl-card::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity .35s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, .11), transparent 55%);
 }
-.gl-card--photo-tight img {
-  inset: -3%; width: 106%; height: 106%;
-  object-position: 30% 62%;
-  transform: translateZ(0) scale(1.0);
-}
-.gl-card .shade {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(to top, rgba(0,0,0,.82) 0%, rgba(0,0,0,.14) 42%, rgba(0,0,0,.06) 100%),
-    radial-gradient(circle at 50% 38%, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 100%);
-}
+.gl-card:hover::before { opacity: 1; }
 .gl-card .card-text {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   display: flex; align-items: center; justify-content: center;
   text-align: center; padding: 1.4rem;
 }
-.gl-card .card-text h2 { color: #fff; font-size: clamp(1.42rem, 2.15vw, 2.15rem); font-weight: 500; line-height: 1.28; }
-.gl-card--purple img { object-position: center 42%; }
-.gl-card--purple .shade {
-  background:
-    radial-gradient(ellipse 92% 46% at 50% 50%, rgba(22, 8, 38, .78) 0%, rgba(22, 8, 38, .48) 56%, rgba(12, 5, 22, .16) 100%),
-    linear-gradient(to top, rgba(14, 5, 24, .72) 0%, rgba(14, 5, 24, .22) 45%, rgba(14, 5, 24, .18) 100%);
-}
-.gl-card--purple .card-text h2 {
-  text-shadow: 0 2px 16px rgba(14, 4, 24, .95), 0 0 28px rgba(14, 4, 24, .82);
+.gl-card .card-text h2 {
+  color: #fff;
+  font-size: clamp(1.42rem, 2.15vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: .04em;
 }
 .gl-card::after {
   content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
+  border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
 }
 
-/* 资料直达站：暗红行动入口 */
+/* 五大色块秩序：墨松绿（量表）→ 午夜藏青（资料）→ 幽深紫（专栏）→ 斗争暗红（阿富汗）→ 悼念冥灰黑（尼泊尔） */
+.gl-card--emerald {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(120, 185, 152, 0.34), transparent 48%),
+    linear-gradient(160deg, #1d4a3d 0%, #102d24 50%, #071612 100%);
+  box-shadow: 0 0 46px rgba(34, 96, 76, 0.24), inset 0 0 70px rgba(0, 0, 0, 0.34);
+}
+.gl-card--emerald::after { box-shadow: inset 0 0 0 1px rgba(154, 206, 179, 0.28); }
+.gl-card--emerald .card-text h2 { text-shadow: 0 2px 18px rgba(7, 22, 18, 0.68); }
+
+.gl-card--indigo {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(108, 154, 214, 0.34), transparent 48%),
+    linear-gradient(160deg, #1a3758 0%, #0f2138 50%, #07101d 100%);
+  box-shadow: 0 0 46px rgba(32, 74, 128, 0.24), inset 0 0 70px rgba(0, 0, 0, 0.36);
+}
+.gl-card--indigo::after { box-shadow: inset 0 0 0 1px rgba(144, 184, 232, 0.28); }
+.gl-card--indigo .card-text h2 { text-shadow: 0 2px 18px rgba(7, 16, 29, 0.68); }
+
+.gl-card--violet {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(176, 114, 232, 0.38), transparent 48%),
+    linear-gradient(160deg, #4b206d 0%, #2c1143 50%, #140720 100%);
+  box-shadow: 0 0 50px rgba(102, 42, 150, 0.28), inset 0 0 70px rgba(0, 0, 0, 0.36);
+}
+.gl-card--violet::after { box-shadow: inset 0 0 0 1px rgba(196, 148, 240, 0.34); }
+.gl-card--violet .card-text h2 { text-shadow: 0 2px 18px rgba(20, 7, 32, 0.72); }
+
+/* 斗争暗红：End gender apartheid 专用 */
 .gl-card--red {
   background:
     radial-gradient(circle at 28% 18%, rgba(255, 70, 70, 0.55), transparent 46%),
@@ -140,6 +154,16 @@ nav {
   animation: redPulse 3.2s ease-in-out infinite;
 }
 .gl-card--red::after { box-shadow: inset 0 0 0 1px rgba(255, 120, 120, 0.45); }
+
+/* 悼念冥灰黑：Nepal disaster relief */
+.gl-card--ash {
+  background:
+    radial-gradient(circle at 28% 18%, rgba(176, 182, 186, 0.22), transparent 46%),
+    linear-gradient(160deg, #2b2e30 0%, #17191b 50%, #090a0b 100%);
+  box-shadow: 0 0 46px rgba(0, 0, 0, 0.58), inset 0 0 80px rgba(0, 0, 0, 0.46);
+}
+.gl-card--ash::after { box-shadow: inset 0 0 0 1px rgba(196, 202, 206, 0.22); }
+
 .gl-card--red .card-text h2,
 .gl-card--en-stack .card-text h2 {
   color: #fff;
@@ -152,7 +176,7 @@ nav {
   text-shadow: 0 0 18px rgba(255, 60, 60, .9), 0 0 48px rgba(255, 30, 30, .55);
 }
 .gl-card--en-stack .card-text h2 {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, .82), 0 0 36px rgba(0, 0, 0, .55);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .86);
 }
 @keyframes redPulse {
   0%, 100% { box-shadow: 0 0 50px rgba(190, 20, 30, 0.30), inset 0 0 80px rgba(0, 0, 0, 0.35); }
@@ -228,40 +252,32 @@ footer {
     <a class="brand" href="index.html">InnerSparx</a>
     <div class="nav-links">
       <a href="#scales">量表聚合</a>
-      <a href="#brumalspark">Brumal Spark专栏</a>
       <a href="#archive">资料收录</a>
+      <a href="#brumalspark">Brumal Spark专栏</a>
       <a href="resources.html" lang="en">End gender apartheid</a>
       <a href="nepal-aid.html" lang="en">Nepal disaster relief</a>
     </div>
   </nav>
 
-  <!-- 3D 主卡片：五大模块 -->
+  <!-- 3D 主卡片：五大代表色块（量表、资料、专栏、阿富汗、尼泊尔） -->
   <section class="cards-section">
     <div class="cards-intro">
       <h1>InnerSparx 个人工作站</h1>
     </div>
     <div class="cards-row">
-      <a class="gl-card" href="#scales">
-        <img src="img/card-1.jpg" alt="罗马特雷维喷泉">
-        <div class="shade"></div>
+      <a class="gl-card gl-card--emerald" href="#scales">
         <div class="card-text"><div><h2>量表聚合</h2></div></div>
       </a>
-      <a class="gl-card gl-card--purple" href="#brumalspark">
-        <img src="img/card-brumalspark.jpg" alt="Brumal Spark专栏紫色版画插图">
-        <div class="shade"></div>
-        <div class="card-text"><div><h2>Brumal Spark<br>专栏</h2></div></div>
-      </a>
-      <a class="gl-card" href="#archive">
-        <img src="img/card-archive.jpg" alt="古石刻神庙拱门">
-        <div class="shade"></div>
+      <a class="gl-card gl-card--indigo" href="#archive">
         <div class="card-text"><div><h2>资料收录</h2></div></div>
+      </a>
+      <a class="gl-card gl-card--violet" href="#brumalspark">
+        <div class="card-text"><div><h2>Brumal Spark<br>专栏</h2></div></div>
       </a>
       <a class="gl-card gl-card--red" href="resources.html">
         <div class="card-text"><div><h2 lang="en">End<br> gender<br> apartheid</h2></div></div>
       </a>
-      <a class="gl-card gl-card--photo-tight gl-card--en-stack" href="nepal-aid.html">
-        <img src="img/card-4.jpg" alt="2026年8月26日中尼边境泥石流灾害救援现场（图片来源：BBC News）">
-        <div class="shade"></div>
+      <a class="gl-card gl-card--ash gl-card--en-stack" href="nepal-aid.html">
         <div class="card-text"><div><h2 lang="en">Nepal<br> disaster<br> relief</h2></div></div>
       </a>
     </div>
@@ -307,6 +323,26 @@ footer {
     </div>
   </section>
 
+  <!-- 资料收录 -->
+  <section id="archive" class="module">
+    <div class="section-head">
+      <h2>资料收录</h2>
+      <a href="manuals.html" class="more">查看全部 →</a>
+    </div>
+    <div class="tilt-grid">
+      <a class="tilt-card" href="manuals.html#dsm5">
+        <h3>DSM-5 / DSM-5-TR 诊断手册参考</h3>
+        <p>汇总 APA 官方出版信息、中文权威译本出处、全 22 大类诊断章目结构化导读与免费开放评估量表入口。</p>
+        <span class="go">查阅 DSM-5 参考</span>
+      </a>
+      <a class="tilt-card" href="manuals.html#icd11">
+        <h3>ICD-11 诊断手册参考</h3>
+        <p>汇总 WHO 官方中英文在线浏览器、2024 版 CDDR 完整临床指南（CC BY-NC-SA 3.0 IGO 开放许可 PDF）及第 06 章核心诊断群组导读。</p>
+        <span class="go">查阅 ICD-11 参考</span>
+      </a>
+    </div>
+  </section>
+
   <!-- Brumal Spark专栏 -->
   <section id="brumalspark" class="module">
     <div class="section-head">
@@ -334,26 +370,6 @@ footer {
         <span class="go">阅读全文</span>
       </a>
       <!-- ARTICLES_END -->
-    </div>
-  </section>
-
-  <!-- 资料收录 -->
-  <section id="archive" class="module">
-    <div class="section-head">
-      <h2>资料收录</h2>
-      <a href="manuals.html" class="more">查看全部 →</a>
-    </div>
-    <div class="tilt-grid">
-      <a class="tilt-card" href="manuals.html#dsm5">
-        <h3>DSM-5 / DSM-5-TR 诊断手册参考</h3>
-        <p>汇总 APA 官方出版信息、中文权威译本出处、全 22 大类诊断章目结构化导读与免费开放评估量表入口。</p>
-        <span class="go">查阅 DSM-5 参考</span>
-      </a>
-      <a class="tilt-card" href="manuals.html#icd11">
-        <h3>ICD-11 诊断手册参考</h3>
-        <p>汇总 WHO 官方中英文在线浏览器、2024 版 CDDR 完整临床指南（CC BY-NC-SA 3.0 IGO 开放许可 PDF）及第 06 章核心诊断群组导读。</p>
-        <span class="go">查阅 ICD-11 参考</span>
-      </a>
     </div>
   </section>
 
@@ -407,22 +423,16 @@ footer {
   });
 
   document.querySelectorAll('.gl-card').forEach(card => {
-    const img = card.querySelector('img');
-    const isTight = card.classList.contains('gl-card--photo-tight');
     card.addEventListener('mousemove', (e) => {
       const r = card.getBoundingClientRect();
       const nx = (e.clientX - r.left) / r.width - 0.5;
       const ny = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--mx', ((nx + 0.5) * 100) + '%');
+      card.style.setProperty('--my', ((ny + 0.5) * 100) + '%');
       card.style.transform = `perspective(1200px) rotateX(${-ny * 7}deg) rotateY(${nx * 9}deg)`;
-      if (img) {
-        img.style.transform = isTight
-          ? `translate(${nx * -8}px, ${ny * -6}px) scale(1.03)`
-          : `translate(${nx * -18}px, ${ny * -14}px) scale(1.08)`;
-      }
     });
     card.addEventListener('mouseleave', () => {
       card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-      if (img) img.style.transform = isTight ? 'translate(0,0) scale(1.0)' : 'translate(0,0) scale(1.02)';
     });
   });
 })();

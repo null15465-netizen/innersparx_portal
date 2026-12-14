@@ -4,7 +4,7 @@
 
 ## 页面与目录结构
 
-- `index.html`：首页。五大入口卡（量表聚合、Brumal Spark专栏、资料收录、End gender apartheid、Nepal disaster relief），以及量表聚合、Brumal Spark专栏与资料收录（DSM-5 与 ICD-11 分项展示）内容区。
+- `index.html`：首页。五大代表色块入口卡（按序为：墨松绿·量表聚合、午夜藏青·资料收录、主题深紫·Brumal Spark专栏、斗争暗红·End gender apartheid、悼念冥灰黑·Nepal disaster relief），以及量表聚合、资料收录（DSM-5 与 ICD-11 分项展示）与 Brumal Spark专栏内容区。
 - `scales.html` 与 `scale.html`：在线标准化心理测量工具目录与站内原生测评页（`scale.html?scale=<KEY>`）。全部 46 项量表题库置于 `data/scales/`（按 11 大临床与心理维度统一归类，其中 21 项带有「DSM-5-TR 收录」标签并采用 APA 官方授权中文成人译本），纯前端计分引擎（`js/scale-scorers.js`）支持全单页作答、漏答自动定位高亮、匿名选填、PROMIS T 分换算、PID-5 25 特质面反向计分、离线 HTML/CSV 导出；完成测评后自动通过 `js/scale-cache.js` 缓存于用户当前设备的浏览器本地存储（支持目录页回看「本设备近期测评记录」、卡片「已完成」标记、`?view=last` 直达上次报告及一键单条/清空删除）；结果同时通过 `js/scale-db.js` 以仅写入 RLS 策略静默直连 Supabase 云端数据库，并由 `.github/workflows/supabase-keepalive.yml` 每 3 天自动保活。
 - `docs/dsm5tr-measures/`：APA 官网 DSM-5-TR 在线评估量表全部 68 份官方英文原版 PDF 分类归档与 `manifest.json` 索引。
 - `articles.html` 与 `articles/`：站内原创长文 Brumal Spark专栏归档、独立阅读页与文章索引 `articles/articles.json`。
