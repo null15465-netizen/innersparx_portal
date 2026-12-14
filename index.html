@@ -100,6 +100,27 @@ nav {
   background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, .11), transparent 55%);
 }
 .gl-card:hover::before { opacity: 1; }
+.gl-card .card-watermark {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  z-index: 1; pointer-events: none;
+  opacity: .17;
+  transition: opacity .35s ease, transform .35s ease;
+  -webkit-mask-image: radial-gradient(ellipse 90% 84% at 50% 50%, rgba(0,0,0,.95) 30%, rgba(0,0,0,.45) 72%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse 90% 84% at 50% 50%, rgba(0,0,0,.95) 30%, rgba(0,0,0,.45) 72%, rgba(0,0,0,0) 100%);
+}
+.gl-card:hover .card-watermark { opacity: .26; transform: scale(1.02); }
+.gl-card .card-bg-watermark {
+  position: absolute; inset: -4%; width: 108%; height: 108%;
+  object-fit: cover; object-position: center 42%;
+  z-index: 1; pointer-events: none;
+  filter: invert(1) grayscale(1) contrast(1.22) blur(0.8px);
+  mix-blend-mode: screen;
+  opacity: .2;
+  transition: opacity .35s ease, transform .35s ease;
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0,0,0,.92) 26%, rgba(0,0,0,.42) 70%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 48%, rgba(0,0,0,.92) 26%, rgba(0,0,0,.42) 70%, rgba(0,0,0,0) 100%);
+}
+.gl-card:hover .card-bg-watermark { opacity: .28; transform: scale(1.03); }
 .gl-card .card-text {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   display: flex; align-items: center; justify-content: center;
@@ -186,7 +207,7 @@ nav {
 /* =========================================
    倾斜 3D 小卡片（量表、文章与知识资源）
 ========================================= */
-.tilt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.6rem; padding: 0 2vw; }
+.tilt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; padding: 0 2vw; }
 .tilt-card {
   position: relative; border-radius: 22px; padding: 2rem 1.8rem;
   background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.1);
@@ -266,18 +287,112 @@ footer {
     </div>
     <div class="cards-row">
       <a class="gl-card gl-card--emerald" href="#scales">
+        <!-- 底纹：心理测量题目与李克特选项 -->
+        <svg class="card-watermark" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#d9eee2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="26" y="28" width="188" height="304" rx="14" stroke-width="1" stroke-opacity=".55"/>
+          <line x1="46" y1="54" x2="124" y2="54" stroke-width="1.4" stroke-opacity=".8"/>
+          <line x1="46" y1="66" x2="96" y2="66" stroke-width="1" stroke-opacity=".45"/>
+          <line x1="44" y1="84" x2="196" y2="84" stroke-width=".8" stroke-opacity=".35"/>
+          <!-- 第1组题项 -->
+          <line x1="46" y1="108" x2="162" y2="108" stroke-width="1.2" stroke-opacity=".75"/>
+          <circle cx="54" cy="126" r="5" stroke-width="1.1"/><circle cx="84" cy="126" r="5" stroke-width="1.1"/><circle cx="114" cy="126" r="5" stroke-width="1.1" fill="#d9eee2" fill-opacity=".65"/><circle cx="144" cy="126" r="5" stroke-width="1.1"/><circle cx="174" cy="126" r="5" stroke-width="1.1"/>
+          <!-- 第2组题项 -->
+          <line x1="46" y1="158" x2="182" y2="158" stroke-width="1.2" stroke-opacity=".75"/>
+          <circle cx="54" cy="176" r="5" stroke-width="1.1"/><circle cx="84" cy="176" r="5" stroke-width="1.1" fill="#d9eee2" fill-opacity=".65"/><circle cx="114" cy="176" r="5" stroke-width="1.1"/><circle cx="144" cy="176" r="5" stroke-width="1.1"/><circle cx="174" cy="176" r="5" stroke-width="1.1"/>
+          <!-- 第3组题项 -->
+          <line x1="46" y1="208" x2="150" y2="208" stroke-width="1.2" stroke-opacity=".75"/>
+          <circle cx="54" cy="226" r="5" stroke-width="1.1"/><circle cx="84" cy="226" r="5" stroke-width="1.1"/><circle cx="114" cy="226" r="5" stroke-width="1.1"/><circle cx="144" cy="226" r="5" stroke-width="1.1" fill="#d9eee2" fill-opacity=".65"/><circle cx="174" cy="226" r="5" stroke-width="1.1"/>
+          <!-- 第4组题项与刻度标尺 -->
+          <line x1="46" y1="258" x2="174" y2="258" stroke-width="1.2" stroke-opacity=".75"/>
+          <circle cx="54" cy="276" r="5" stroke-width="1.1"/><circle cx="84" cy="276" r="5" stroke-width="1.1"/><circle cx="114" cy="276" r="5" stroke-width="1.1"/><circle cx="144" cy="276" r="5" stroke-width="1.1"/><circle cx="174" cy="276" r="5" stroke-width="1.1"/>
+          <path d="M46 306 H194 M46 301 V311 M83 303 V309 M120 301 V311 M157 303 V309 M194 301 V311" stroke-width="1" stroke-opacity=".55"/>
+        </svg>
         <div class="card-text"><div><h2>量表聚合</h2></div></div>
       </a>
       <a class="gl-card gl-card--indigo" href="#archive">
+        <!-- 底纹：典籍、展开的诊断手册与文献页 -->
+        <svg class="card-watermark" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#d4e4f7" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 上方典籍书脊与档案框线 -->
+          <rect x="34" y="34" width="172" height="58" rx="4" stroke-width=".9" stroke-opacity=".45"/>
+          <line x1="56" y1="34" x2="56" y2="92" stroke-width=".9" stroke-opacity=".45"/>
+          <line x1="72" y1="54" x2="168" y2="54" stroke-width="1.1" stroke-opacity=".6"/>
+          <line x1="72" y1="68" x2="142" y2="68" stroke-width=".9" stroke-opacity=".42"/>
+          <!-- 中部展开书卷 -->
+          <path d="M120 124 C100 112, 62 110, 26 118 V276 C62 268, 100 270, 120 282 C140 270, 178 268, 214 276 V118 C178 110, 140 112, 120 124 Z" stroke-width="1.3"/>
+          <line x1="120" y1="124" x2="120" y2="282" stroke-width="1.2"/>
+          <path d="M22 284 C60 276, 98 278, 120 290 C142 278, 180 276, 218 284" stroke-width="1" stroke-opacity=".55"/>
+          <!-- 左页文献行 -->
+          <line x1="42" y1="146" x2="104" y2="146" stroke-width="1" stroke-opacity=".65"/>
+          <line x1="42" y1="164" x2="104" y2="164" stroke-width=".9" stroke-opacity=".5"/>
+          <line x1="42" y1="182" x2="96" y2="182" stroke-width=".9" stroke-opacity=".5"/>
+          <line x1="42" y1="200" x2="104" y2="200" stroke-width=".9" stroke-opacity=".45"/>
+          <line x1="42" y1="218" x2="90" y2="218" stroke-width=".9" stroke-opacity=".45"/>
+          <line x1="42" y1="236" x2="100" y2="236" stroke-width=".9" stroke-opacity=".4"/>
+          <!-- 右页文献行与书签 -->
+          <line x1="136" y1="146" x2="198" y2="146" stroke-width="1" stroke-opacity=".65"/>
+          <line x1="136" y1="164" x2="198" y2="164" stroke-width=".9" stroke-opacity=".5"/>
+          <line x1="136" y1="182" x2="188" y2="182" stroke-width=".9" stroke-opacity=".5"/>
+          <line x1="136" y1="200" x2="198" y2="200" stroke-width=".9" stroke-opacity=".45"/>
+          <line x1="136" y1="218" x2="184" y2="218" stroke-width=".9" stroke-opacity=".45"/>
+          <line x1="136" y1="236" x2="194" y2="236" stroke-width=".9" stroke-opacity=".4"/>
+          <path d="M164 114 V156 L173 148 L182 156 V114" stroke-width="1.1" stroke-opacity=".75"/>
+          <line x1="56" y1="316" x2="184" y2="316" stroke-width=".9" stroke-opacity=".4"/>
+          <line x1="84" y1="326" x2="156" y2="326" stroke-width=".9" stroke-opacity=".32"/>
+        </svg>
         <div class="card-text"><div><h2>资料收录</h2></div></div>
       </a>
       <a class="gl-card gl-card--violet" href="#brumalspark">
+        <!-- 底纹：原紫色版画的隐约剪影 -->
+        <img class="card-bg-watermark" src="img/card-brumalspark.jpg" alt="" aria-hidden="true">
         <div class="card-text"><div><h2>Brumal Spark<br>专栏</h2></div></div>
       </a>
       <a class="gl-card gl-card--red" href="resources.html">
+        <!-- 底纹：国际法正义天平与挣断的锁链 -->
+        <svg class="card-watermark" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#ffd4d4" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 天平中柱与底座 -->
+          <line x1="120" y1="42" x2="120" y2="238" stroke-width="1.4"/>
+          <circle cx="120" cy="42" r="5" stroke-width="1.2"/>
+          <path d="M84 238 H156 M96 246 H144" stroke-width="1.3"/>
+          <!-- 横梁与左右秤盘 -->
+          <path d="M44 88 Q120 74 196 88" stroke-width="1.4"/>
+          <line x1="48" y1="88" x2="32" y2="154" stroke-width="1"/>
+          <line x1="48" y1="88" x2="64" y2="154" stroke-width="1"/>
+          <path d="M24 154 Q48 176 72 154 Z" stroke-width="1.2"/>
+          <line x1="192" y1="88" x2="176" y2="154" stroke-width="1"/>
+          <line x1="192" y1="88" x2="208" y2="154" stroke-width="1"/>
+          <path d="M168 154 Q192 176 216 154 Z" stroke-width="1.2"/>
+          <!-- 下部断裂锁链（抗争意象） -->
+          <rect x="26" y="276" width="34" height="16" rx="8" stroke-width="1.4"/>
+          <rect x="54" y="276" width="34" height="16" rx="8" stroke-width="1.4"/>
+          <path d="M88 278 L104 274 M88 290 L102 296" stroke-width="1.4"/>
+          <path d="M136 274 L152 278 M138 296 L152 290" stroke-width="1.4"/>
+          <rect x="152" y="276" width="34" height="16" rx="8" stroke-width="1.4"/>
+          <rect x="180" y="276" width="34" height="16" rx="8" stroke-width="1.4"/>
+          <!-- 断口火星放射线 -->
+          <path d="M120 262 V273 M112 268 L116 275 M128 268 L124 275 M120 296 V307 M111 299 L116 293 M129 299 L124 293" stroke-width="1.2"/>
+        </svg>
         <div class="card-text"><div><h2 lang="en">End<br> gender<br> apartheid</h2></div></div>
       </a>
       <a class="gl-card gl-card--ash gl-card--en-stack" href="nepal-aid.html">
+        <!-- 底纹：喜马拉雅崩裂山脊、泥石流等高线与静默裂纹 -->
+        <svg class="card-watermark" viewBox="0 0 240 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#d5dcdf" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 冰岩崩裂山峰 -->
+          <path d="M12 138 L66 64 L96 102 L134 44 L176 112 L202 84 L228 138" stroke-width="1.3"/>
+          <path d="M66 64 L82 114 M134 44 L124 94 L142 128 L118 168" stroke-width="1.1" stroke-opacity=".85"/>
+          <!-- 垂直地质裂隙与倾泻碎屑 -->
+          <path d="M118 168 L132 198 L108 232 L124 268" stroke-width="1.3"/>
+          <path d="M106 154 L94 182 M146 150 L160 176 M84 196 L72 216 M158 192 L172 214" stroke-width=".9" stroke-opacity=".6"/>
+          <!-- 山洪泥石流波纹等高线 -->
+          <path d="M18 228 Q68 206 120 226 T222 222" stroke-width="1.1" stroke-opacity=".65"/>
+          <path d="M18 250 Q72 232 124 252 T222 248" stroke-width="1" stroke-opacity=".55"/>
+          <path d="M18 272 Q76 258 128 276 T222 270" stroke-width=".9" stroke-opacity=".45"/>
+          <!-- 底部静默地震/生命平直线与哀悼星点 -->
+          <path d="M24 312 H76 L86 296 L96 326 L104 308 L112 312 H216" stroke-width="1.2" stroke-opacity=".8"/>
+          <circle cx="52" cy="186" r="2" fill="#d5dcdf" fill-opacity=".6"/>
+          <circle cx="184" cy="166" r="1.8" fill="#d5dcdf" fill-opacity=".55"/>
+          <circle cx="154" cy="238" r="2.2" fill="#d5dcdf" fill-opacity=".5"/>
+          <circle cx="78" cy="244" r="1.6" fill="#d5dcdf" fill-opacity=".5"/>
+        </svg>
         <div class="card-text"><div><h2 lang="en">Nepal<br> disaster<br> relief</h2></div></div>
       </a>
     </div>
@@ -290,34 +405,19 @@ footer {
       <a href="scales.html" class="more">全部量表 →</a>
     </div>
     <div class="tilt-grid">
-      <a class="tilt-card" href="scale.html?scale=PHQ-9">
-        <h3>PHQ-9 抑郁筛查量表</h3>
-        <p>基于 DSM-IV 抑郁发作诊断标准编制的患者健康问卷，适用于过去两周内抑郁倾向的日常自我筛查与追踪。</p>
-        <span class="go">开始评估</span>
-      </a>
-      <a class="tilt-card" href="scale.html?scale=GAD-7">
-        <h3>GAD-7 广泛性焦虑量表</h3>
-        <p>临床上广泛适用的焦虑快速筛查工具，评估个体在过去两周内经历的心理焦虑及身体紧张水平。</p>
-        <span class="go">开始评估</span>
-      </a>
-      <a class="tilt-card" href="scale.html?scale=SDS">
-        <h3>SDS 抑郁自评量表</h3>
-        <p>包含 20 项自评陈述，10 道正向题与 10 道反向计分题，反映抑郁症状严重程度及演变。</p>
-        <span class="go">开始评估</span>
-      </a>
-      <a class="tilt-card" href="scale.html?scale=SAS">
-        <h3>SAS 焦虑自评量表</h3>
-        <p>临床广泛使用的经典焦虑症状测量量表，含 5 道反向题，按标准分转换公式运算。</p>
+      <a class="tilt-card" href="scale.html?scale=DSM5-L1-Adult">
+        <h3>DSM-5-TR 一级跨诊断症状自评量表 (成人版)</h3>
+        <p>APA 官方 23 题跨诊断全景初筛工具，覆盖抑郁、焦虑、躁狂、躯体、睡眠、强迫、解离与人格等 13 个领域，自动指引二级追踪量表。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="scale.html?scale=SCL-90">
         <h3>SCL-90 症状自评量表</h3>
-        <p>包含 90 个评估项目与 10 个核心因子，协助您对近期综合心理健康水平进行全面盘点。</p>
+        <p>包含 90 道经典自评条目与 10 大临床症状因子，协助您对近期综合心理健康水平进行系统盘点。</p>
         <span class="go">开始评估</span>
       </a>
       <a class="tilt-card" href="scales.html">
         <h3>浏览全部量表</h3>
-        <p>查看全部 46 项在线标准化心理测量工具，按跨诊断、情绪、焦虑、强迫、创伤、双相、睡眠与人格分类查找。</p>
+        <p>查看全部 46 项在线标准化心理测量工具，按跨诊断、情绪、焦虑、强迫、创伤、双相、睡眠与人格等 11 大维度分类查找。</p>
         <span class="go">查看全部量表</span>
       </a>
     </div>
