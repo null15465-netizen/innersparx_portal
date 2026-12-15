@@ -2,6 +2,11 @@
 
 本文件基于 Git 历史整理项目演进与架构重构记录。
 
+## [2026-12-15] Supabase 46 项量表按 11 大分类独立分表重构与历史数据迁移
+- **新建 46 张分类有序独立量表表**：在 Supabase `psy_scale_db` 中按 11 大临床维度前缀为全部 46 项量表各自建表（`scale_01_dsm5_l1_adult` 至 `scale_11_eis`），统一结构为 `id / created_at / submit_time / user_id / raw_answers (jsonb) / total_score / severity`，并全部附加中文分类表注释、`created_at` 降序索引与仅允许匿名 `INSERT` 且带长度/类型校验的严格 RLS 策略（Security Advisor 0 项新表告警）。
+- **无损迁移 44 条历史记录并清理 6 张旧表**：将原 `phq9_records`（23 条，其中 1 条误入的 GAD-7 记录已自动归位至 `scale_03_gad7`）、`gad7_records`（8 条）、`scl90_records`（4 条）、`sds_records`（1 条）、`sas_records`（2 条）与 `general_scale_records`（6 条）共 44 条历史记录完整迁移至对应新表；同步更新监控 RPC `get_site_monitor_feed` 汇总全部 46 张新表后，安全删除上述 6 张旧表。
+- **前端数据库路由升级（`js/scale-db.js`）**：新增 `SCALE_TABLE_MAP` 与 `resolveScaleTable()` 将 46 项量表及旧别名 `PROMIS-Dep-8a` 精准路由至对应独立表，并通过线上匿名写入与防读取（HTTP 401）实测验证。
+
 ## [2026-12-15] 全部五篇专栏文章统一 GB/T 1.1 多级序号、署名与排版规范
 - **统一国标多级序号体系**：全部 5 篇专栏文章统一采用 GB/T 1.1 /《心理学报》多级阿拉伯数字编号（一级 `1` 配左侧 3px 鼠尾草绿竖线、二级 `1.1` 配淡绿次级竖线与缩进字阶、三级 `1.1.1` 样式预留），清晰区分正文章节与附录（「声明」「参考文献」采用 `.section-appendix` 无序号轻分隔线样式）。
 - **清理冗余行与统一作者/组件**：移除《强直性不动》开头的 `BRUMAL SPARK.` 与 `看见深渊，是为了跨越深渊` 两行；全部 5 篇文章顶部元信息、文末署名栏与 `articles/articles.json` 统一作者为「徐四」；将新两篇的阅读预警、图片图注、规范 `[1]`–`[4]` 参考文献块（`.article-refs`）与样式表彻底统一，并同步更新 `scripts/sync_wechat_article.py` 模板。
