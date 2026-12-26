@@ -30,6 +30,16 @@
     "sort_order": 3
   },
   {
+    "slug": "appeasement-post-assault-contact",
+    "title": "安抚与顺从：为什么受害者会在事后依然联系施暴者？",
+    "summary": "现场的顺从与事后的联系并非同意或软弱，而是人在困局里护着自己活下来的本能。",
+    "date": "2026-12-26",
+    "author": "徐四",
+    "href": "articles/appeasement-post-assault-contact.html",
+    "mirrored": true,
+    "sort_order": 4
+  },
+  {
     "slug": "vicarious-trauma-protection",
     "title": "替代性创伤：围观者与援助者的心理防护",
     "summary": "反复接触她人创伤叙述后，内在经验发生的负性转变，需要被看见。",
@@ -37,7 +47,7 @@
     "author": "徐四",
     "href": "articles/vicarious-trauma-protection.html",
     "mirrored": true,
-    "sort_order": 4
+    "sort_order": 5
   },
   {
     "slug": "apa2026-psychiatric-safety",
@@ -47,6 +57,6 @@
     "author": "徐四",
     "href": "articles/apa2026-psychiatric-safety.html",
     "mirrored": true,
-    "sort_order": 5
+    "sort_order": 6
   }
 ]

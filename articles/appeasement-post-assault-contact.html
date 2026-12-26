@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安抚与顺从：为什么受害者会在事后依然联系施暴者？ - InnerSparx</title>
+<meta name="description" content="比起僵住或者记不清细节，现场的顺从和事后的联系更难对她人启齿。探讨安抚反应、反应性屈服与背叛盲视机制。">
+<meta property="og:title" content="安抚与顺从：为什么受害者会在事后依然联系施暴者？ - InnerSparx">
+<meta property="og:description" content="比起僵住或者记不清细节，现场的顺从和事后的联系更难对她人启齿。探讨安抚反应、反应性屈服与背叛盲视机制。">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0e0c;
+  color: #f1ede1;
+  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+  overflow-x: hidden;
+}
+::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.15), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
+}
+.page { position: relative; z-index: 1; }
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.4rem 2.2rem;
+  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
+}
+.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
+.nav-links { display: flex; gap: 1.8rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; }
+.nav-links a { transition: color .2s; white-space: nowrap; }
+.nav-links a:hover { color: #f1ede1; }
+article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 8.5rem 1.8rem 5rem;
+}
+.article-title {
+  font-size: clamp(1.8rem, 4.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #f5f2e9;
+}
+.article-meta {
+  margin-top: 1.3rem;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid rgba(241,237,225,.12);
+  font-size: .88rem;
+  letter-spacing: .12em;
+  color: #8f9e94;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+.article-body {
+  margin-top: 2.4rem;
+  font-size: 1.06rem;
+  line-height: 2.02;
+  color: #dfd9ca;
+  word-break: break-word;
+}
+.article-body p { margin: 1.35rem 0; }
+.article-body h2, .article-body h3, .article-body h4 {
+  color: #f5f2e9;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.article-body h2 {
+  margin: 2.8rem 0 1.15rem;
+  font-size: 1.44rem;
+  padding-left: .9rem;
+  border-left: 3px solid #93a99b;
+  letter-spacing: .03em;
+}
+.article-body h3 {
+  margin: 2.1rem 0 .85rem;
+  font-size: 1.18rem;
+  color: #e8efe9;
+  padding-left: .85rem;
+  border-left: 2px solid rgba(147, 169, 155, .42);
+}
+.article-body h4 {
+  margin: 1.65rem 0 .65rem;
+  font-size: 1.05rem;
+  color: #d6e0d9;
+  padding-left: .85rem;
+}
+.article-body .sec-num {
+  color: #a8bfae;
+  margin-right: .55rem;
+  font-variant-numeric: tabular-nums;
+}
+.article-body h3 .sec-num {
+  color: #93a99b;
+  margin-right: .5rem;
+}
+.article-body h4 .sec-num {
+  color: #849a8c;
+  margin-right: .45rem;
+}
+.article-body h2.section-appendix {
+  margin: 3rem 0 1rem;
+  padding: 1.45rem 0 0;
+  border-left: none;
+  border-top: 1px solid rgba(241, 237, 225, .12);
+  font-size: 1.14rem;
+  color: #c8d3cb;
+  letter-spacing: .1em;
+}
+.article-body strong { color: #f5f2e9; font-weight: 600; }
+.article-body blockquote, .article-warning {
+  margin: 1.8rem 0;
+  padding: 1.1rem 1.4rem;
+  border-left: 3px solid #93a99b;
+  background: rgba(168,191,174,.07);
+  color: #d4ddd6;
+  border-radius: 0 12px 12px 0;
+  font-size: .98rem;
+  line-height: 1.9;
+}
+.article-warning p { margin: .5rem 0; }
+.article-warning p:first-child { margin-top: 0; }
+.article-warning p:last-child { margin-bottom: 0; }
+.article-figure {
+  margin: 2.2rem 0;
+  text-align: center;
+}
+.article-figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(241,237,225,.12);
+}
+.article-figure figcaption {
+  margin-top: .7rem;
+  font-size: .86rem;
+  color: #8f9e94;
+  line-height: 1.6;
+}
+.article-refs p {
+  font-size: .9rem;
+  line-height: 1.75;
+  color: #a9b8ad;
+  margin: .7rem 0;
+}
+.article-credits {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(241,237,225,.1);
+  font-size: .9rem;
+  color: #8f9e94;
+}
+.article-credits p { margin: .35rem 0; }
+.article-nav {
+  margin-top: 2.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-back {
+  display: inline-block;
+  padding: .75rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(168,191,174,.14);
+  border: 1px solid rgba(168,191,174,.35);
+  color: #e8efe9;
+  font-size: .9rem;
+  letter-spacing: .16em;
+  transition: background .25s, color .25s;
+}
+.btn-back:hover { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }
+footer {
+  border-top: 1px solid rgba(241,237,225,.1);
+  padding: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: .85rem;
+  color: #7f8d84;
+}
+@media (max-width: 640px) {
+  nav { padding: 1rem 1.1rem; }
+  .nav-links { gap: 1rem; font-size: .85rem; letter-spacing: .08em; }
+  article { padding: 6.8rem 1.25rem 4rem; }
+  .article-body { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav>
+    <a href="../index.html" class="brand">InnerSparx</a>
+    <div class="nav-links">
+      <a href="../articles.html">全部文章</a>
+      <a href="../index.html#brumalspark">返回主页</a>
+    </div>
+  </nav>
+
+  <article>
+    <h1 class="article-title">安抚与顺从：为什么受害者会在事后依然联系施暴者？</h1>
+    <div class="article-meta">
+      <span>作者：徐四</span>
+      <span>发布日期：2026-12-26</span>
+      <span>预计阅读约 4 分钟</span>
+    </div>
+
+    <div class="article-body">
+      <div class="article-warning">
+        <p><strong>阅读预警：</strong>本文探讨了性侵害发生时的顺从与安抚反应，以及受害者在事后继续与施暴者保持联系的心理机制。阅读本文可能唤起部分读者的创伤记忆或躯体不适。</p>
+        <p>请确保您当前处于一个安全、平稳的环境中阅读。如果在阅读过程中感到不适，请立即停下来照顾自己。</p>
+      </div>
+
+      <figure class="article-figure">
+        <img src="../img/articles/appeasement-post-assault-contact/01.jpg" alt="雨滴布满玻璃窗的冷灰蓝暗影画面，隐喻困局中的阻隔与压迫感" loading="lazy">
+      </figure>
+
+      <p>“如果那真的是一次侵犯，为什么当时没有拼命推开他？为什么事后还客客气气地回了他消息？”</p>
+      <p>比起僵住或者记不清细节，<strong>现场的顺从</strong>和<strong>事后的联系</strong>更难对她人启齿。在多数人的想象里，真正的受害者遇袭时应该拼死反抗，脱身后立刻报警，从此老死不相往来。偏离了这个剧本，旁人的目光就会迅速变味，轻则被当成半推半就，重则被贴上“斯德哥尔摩综合征”的标签。</p>
+      <p>但实证数据完全相反。</p>
+      <p>Edwards 等人调查了 254 名遭到朋友、约会对象或伴侣性侵的女性，发现<strong>约 75% 的人在侵害后依然与施暴者维持了某种形式的联系或关系延续</strong>（Edwards et al., 2012）。Rosenthal 与 Freyd 追踪 89 名校园性侵受害者，得出的比例是 <strong>78%</strong>（Rosenthal &amp; Freyd, 2022）。</p>
+
+      <h2><span class="sec-num">1</span>现场：当退路被封死</h2>
+      <p>2007 年，Chris Cantor 与 John Price 从进化视角提出了一种古老的防御模式——<strong>安抚（Appeasement）</strong>：当哺乳动物陷入逃不掉、也打不过的“创伤性困局”时，向威胁者释放顺从与缓和的信号，是为了避免致命伤害而演化出的生存策略（Cantor &amp; Price, 2007）。</p>
+      <p>2023 年，Rebecca Bailey 与曾被囚禁十八年的幸存者 Jaycee Dugard 等人在《欧洲心理创伤学杂志》提议，<strong>用“安抚”彻底取代“斯德哥尔摩综合征”</strong>（Bailey et al., 2023）。“斯德哥尔摩综合征”把绝境里的自保错读成了荒唐的爱意；而<strong>安抚</strong>还原了真相——在密闭空间里，力量悬殊，挣扎可能招来更失控的暴力。大脑还没来得及权衡，身体已经本能地放低姿态、放软语气，去稳定对方的情绪、给危险降温。</p>
+      <p>它和好感无关，也和软弱无关。它唯一的任务，是让你活着走出那扇门。</p>
+      <p>2026 年 6 月，挪威团队在同一期刊发表了针对 425 名近期性侵受害者（96% 为女性）的实证研究，将现场这种非主动防御命名为<strong>反应性屈服（Reactive Surrender）</strong>（Kreis et al., 2026）。研究显示，无助与顺从远比主动反抗普遍；<strong>既往有过性侵经历的女性，再次遇袭时明显更容易进入反应性屈服，而这种反应也显著预示着事后更沉重的 PTSD、抑郁与焦虑</strong>（Kreis et al., 2026）。</p>
+      <p>她们的身体早就被过往教过一遍了：在绝对不对等的力量面前，硬碰硬未必换得来获救，顺着对方、只求一切快点结束，是身体替人算出来的止损。</p>
+
+      <h2><span class="sec-num">2</span>事后：为什么没法一刀两断</h2>
+
+      <h3><span class="sec-num">2.1</span>背叛盲视</h3>
+      <p>绝大多数性侵发生在熟人之间。心理学家 Jennifer Freyd 在<strong>背叛创伤理论</strong>中提出，当加害者是你信任或不得不共处的人，大脑面对的不只是一次身体侵害，而是一整套生活秩序的解体（Freyd, 1997）。当下立刻把这件事命名为“强奸”，过去的信任、共同的社交圈和自我判断会在同一秒塌下来。</p>
+      <p>于是心理系统会启动<strong>背叛盲视（Betrayal Blindness）</strong>：暂时拒绝去看，拒绝命名。发一条和平时差不多的客气消息，是在拼命把失控的噩梦塞回“喝多了”“误会”的旧叙事里——只要表面看起来还正常，自己好像就能勉强稳住。Edwards 等人（2012）的数据里有一个很值得细想的结果：<strong>创伤症状越重、越不愿归咎施暴者、越没有向任何人倾诉的人，事后延续关系的概率反而越高。</strong>表面上最像没事人的，底下压着的往往是最重的孤立和痛。</p>
+
+      <h3><span class="sec-num">2.2</span>现实衡量与徒劳的求证</h3>
+      <p>熟人之间很难干脆利落地撕破脸。施暴者明天可能还会在同一间实验室、同一个办公室，或者同一个朋友圈里出现。贸然翻脸，意味着要独自承担对方的报复、流言和权力打压。表面客气、先稳住对方，不过是现场的安抚策略沿着时间线往后延了一段。</p>
+      <p>还有不少人发消息、甚至答应见面，只是卡在一种极深的困惑里——想听对方亲口承认一句“我越界了”，想拿回一点确凿的现实感，确认不是自己太敏感。但 Rosenthal 与 Freyd（2022）追踪到，在事后与施暴者仍有接触的女大学生里，<strong>将近一半在后续对话中遭遇了 DARVO 操控</strong>——否认、攻击，再把受害者与加害者的位置彻底反转。带着伤口去要交代，换回来的却是“你当时也没拒绝”“你想毁了我”，很多人在这一轮轮对话里彻底交出了对现实的判断权。</p>
+
+      <h2><span class="sec-num">3</span>被错读的本能</h2>
+      <p>危险压下来时，身体按下暂停，是强直性不动；海马体过载失去时间顺序，是记忆碎片化；退路被堵死、关系盘根错节时，放低姿态安抚对方、事后维持表面平静，同样是为了活下来、为了不让整个世界当场碎掉。</p>
+      <p>外界对受害者的想象太单薄了，只容得下声嘶力竭的反抗。凡是偏离这套模板的沉默、顺从和迟疑，都很容易变成一根倒刺，扎回当事人自己心里。</p>
+      <p>如果你曾在恐惧里顺从过，或在事后发过让自己懊悔的客气消息，试着把指向自己的责备轻轻放下来吧。在那个失去掌控的时刻，身体比理智更早看清了处境，它只是用当时唯一可行的方式，护着你熬了过去。</p>
+      <p>看见这些机制，至少可以让你在回望那段混乱时，手里多一个可靠的锚点——不再站在偏见的那一侧，去审问当时拼命想活下来的自己。</p>
+
+      <h2 class="section-appendix">声明</h2>
+      <p>本文所涉及的心理学与创伤研究仅为科学普及与信息参考，<strong>不能替代专业临床诊断、心理治疗或正式法律意见</strong>。如果您或您身边的人正处于严重的心理创伤或安全危机之中，请务必向具备执业资质的专业医疗、心理或法律机构寻求帮助。</p>
+      <p>本文由徐四原创撰写。文中引用的所有学术文献均已在文末标明出处，仅用于学术交流与公益科普。未经书面授权，严禁任何个人或机构进行洗稿、截取搬运或商业化转载。</p>
+
+      <h2 class="section-appendix">参考文献</h2>
+      <div class="article-refs">
+        <p>[1] EDWARDS K M, KEARNS M C, GIDYCZ C A, et al. Predictors of victim–perpetrator relationship stability following a sexual assault: A brief report[J]. <em>Violence and Victims</em>, 2012, 27(1): 25-32. DOI: 10.1891/0886-6708.27.1.25.</p>
+        <p>[2] ROSENTHAL M N, FREYD J J. From DARVO to distress: College women’s contact with their perpetrators after sexual assault[J]. <em>Journal of Aggression, Maltreatment &amp; Trauma</em>, 2022, 31(4): 459-477. DOI: 10.1080/10926771.2022.2055512.</p>
+        <p>[3] CANTOR C, PRICE J. Traumatic entrapment, appeasement and complex post-traumatic stress disorder: Evolutionary perspectives of hostage reactions, domestic abuse and the Stockholm syndrome[J]. <em>Australian &amp; New Zealand Journal of Psychiatry</em>, 2007, 41(5): 377-384. DOI: 10.1080/00048670701261178.</p>
+        <p>[4] BAILEY R, DUGARD J, SMITH S F, PORGES S W. Appeasement: Replacing Stockholm syndrome as a definition of a survival strategy[J]. <em>European Journal of Psychotraumatology</em>, 2023, 14(1): 2161038. DOI: 10.1080/20008066.2022.2161038.</p>
+        <p>[5] KREIS C, OTTESEN A, RUSTAND M, et al. Peritraumatic reactions during sexual assault: Associations with assault characteristics and mental health[J]. <em>European Journal of Psychotraumatology</em>, 2026, 17(1): 2673777. PMCID: PMC13262106.</p>
+        <p>[6] FREYD J J. Violations of power, adaptive blindness, and betrayal trauma theory[J]. <em>Feminism &amp; Psychology</em>, 1997, 7(1): 22-32.</p>
+      </div>
+
+      <figure class="article-figure">
+        <img src="../img/articles/appeasement-post-assault-contact/02.jpg" alt="藏青色海面缓缓融进淡灰白海雾的极简摄影，象征停顿、呼吸与内在锚点" loading="lazy">
+      </figure>
+
+      <div class="article-credits">
+        <p>文 | 徐四</p>
+      </div>
+    </div>
+
+    <div class="article-nav">
+      <a href="../index.html#brumalspark" class="btn-back">返回首页专栏</a>
+      <a href="../articles.html" class="btn-back">浏览全部文章</a>
+    </div>
+  </article>
+
+  <footer>
+    <span>© 2026 InnerSparx</span>
+    <span>版权归作者所有，未经许可不得复制或分发</span>
+  </footer>
+</div>
+<script src="../js/site-tracker.js" defer></script>
+</body>
+</html>
