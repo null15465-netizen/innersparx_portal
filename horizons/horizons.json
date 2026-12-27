@@ -1,0 +1,18 @@
+[
+  {
+    "day": 2,
+    "slug": "day-02",
+    "date": "2026-12-27",
+    "title": "Day 2：为什么“道理我都懂，但根本进不去”？——从婴儿用头点灯到心理治疗的「认识论信任」",
+    "read_minutes": 7,
+    "href": "horizons/day-02.html"
+  },
+  {
+    "day": 1,
+    "slug": "day-01",
+    "date": "2026-12-26",
+    "title": "Day 1：为什么系统崩溃前会先“变慢”？——从控制论极点、电网失稳到心理症状网络的「临界慢化」",
+    "read_minutes": 8,
+    "href": "horizons/day-01.html"
+  }
+]
