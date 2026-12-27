@@ -76,66 +76,9 @@ nav {
   margin-bottom: 2.4rem; padding: 0 2vw;
 }
 .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 500; }
-.section-head .more { font-size: .9rem; color: #93a99b; letter-spacing: .2em; transition: color .2s; }
+.section-head .more { font-size: .9rem; color: #93a99b; letter-spacing: .2em; transition: color .2s; white-space: nowrap; }
 .section-head .more:hover { color: #f1ede1; }
-
-/* =========================================
-   近界地平线（同级紧凑单行区，仅标题与双按钮）
-========================================= */
-.horizons-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.4rem;
-  flex-wrap: wrap;
-  padding: 1.8rem 2vw;
-  border-top: 1px solid rgba(241,237,225,.1);
-  border-bottom: 1px solid rgba(241,237,225,.1);
-}
-.horizons-bar h2 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 500;
-  line-height: 1.2;
-}
-.horizons-actions {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.horizon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: .78rem 1.7rem;
-  border-radius: 999px;
-  font-size: .94rem;
-  letter-spacing: .16em;
-  color: #e8efe9;
-  background: rgba(241,237,225,.05);
-  border: 1px solid rgba(241,237,225,.2);
-  transition: background .25s, color .25s, border-color .25s, transform .2s;
-  white-space: nowrap;
-}
-.horizon-btn:hover {
-  background: rgba(168,191,174,.18);
-  border-color: rgba(168,191,174,.5);
-  color: #f5f2e9;
-  transform: translateY(-1px);
-}
-.horizon-btn--primary {
-  background: rgba(168,191,174,.16);
-  border-color: rgba(168,191,174,.45);
-}
-.horizon-btn--primary:hover {
-  background: #a8bfae;
-  border-color: #a8bfae;
-  color: #0a0e0c;
-}
-@media (max-width: 768px) {
-  .horizons-bar { padding: 1.5rem 2vw; gap: 1.1rem; }
-  .horizon-btn { padding: .68rem 1.35rem; font-size: .88rem; }
-}
+.section-more-group { display: flex; align-items: baseline; gap: 1.8rem; flex-wrap: wrap; }
 
 .cards-row {
   display: grid;
@@ -461,13 +404,13 @@ footer {
 
   <!-- Proximal Horizons | 近界地平线 -->
   <section id="horizons" class="module">
-    <div class="horizons-bar">
+    <div class="section-head" style="margin-bottom: 0;">
       <h2>Proximal Horizons | 近界地平线</h2>
-      <div class="horizons-actions">
+      <div class="section-more-group">
         <!-- HORIZON_LATEST_START -->
-        <a class="horizon-btn horizon-btn--primary" href="horizons/day-02.html">今日推送</a>
+        <a href="horizons/day-02.html" class="more">今日探索</a>
         <!-- HORIZON_LATEST_END -->
-        <a class="horizon-btn" href="horizons.html">往日回顾</a>
+        <a href="horizons.html" class="more">往日回顾 →</a>
       </div>
     </div>
   </section>
