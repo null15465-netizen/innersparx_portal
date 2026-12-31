@@ -511,7 +511,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="../css/workstation.css?v=20261231d">
+<link rel="stylesheet" href="../css/workstation.css?v=20261231e">
 </head>
 <body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏 / {title_attr}" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
 <header class="topbar" id="wsTopbar"></header>
@@ -548,7 +548,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
   </footer>
 </div>
 
-<script src="../js/workstation-shell.js?v=20261231d" defer></script>
+<script src="../js/workstation-shell.js?v=20261231e" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -568,14 +568,14 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
         href_esc = html.escape(href, quote=True)
         summary_esc = html.escape(item["summary"])
         rows.append(
-            f'        <div class="list-row grid-archive-article" data-outline-item data-outline-href="{href_esc}" data-outline-label="{title_attr}">\n'
+            f'        <a class="list-row grid-archive-article" href="{href_esc}"{target_attr} data-outline-item data-outline-href="{href_esc}" data-outline-label="{title_attr}">\n'
             f'          <span class="date-cell">{html.escape(date_str)}</span>\n'
             f'          <div>\n'
-            f'            <a class="row-title" href="{href_esc}"{target_attr}>{title_esc}</a>\n'
+            f'            <span class="row-title">{title_esc}</span>\n'
             f'            <div class="sub-desc">{summary_esc}</div>\n'
             f'          </div>\n'
-            f'          <div class="action-group"><a class="btn btn--ghost" href="{href_esc}"{target_attr}>阅读</a></div>\n'
-            f'        </div>'
+            f'          <div class="action-group"><span class="btn btn--ghost">阅读</span></div>\n'
+            f'        </a>'
         )
     rows_html = "\n".join(rows)
     return f"""<!DOCTYPE html>
@@ -595,7 +595,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="css/workstation.css?v=20261231d">
+<link rel="stylesheet" href="css/workstation.css?v=20261231e">
 </head>
 <body data-page="articles" data-root="" data-crumb="BrumalSpark防侵犯专栏">
 <header class="topbar" id="wsTopbar"></header>
@@ -626,7 +626,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
   </footer>
 </div>
 
-<script src="js/workstation-shell.js?v=20261231d" defer></script>
+<script src="js/workstation-shell.js?v=20261231e" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -635,7 +635,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 
 def render_index_cards(articles: list[dict[str, Any]]) -> str:
     lines: list[str] = []
-    for item in articles:
+    for item in articles[:1]:
         href = item["href"]
         is_ext = href.startswith("http://") or href.startswith("https://")
         target_attr = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
@@ -643,11 +643,11 @@ def render_index_cards(articles: list[dict[str, Any]]) -> str:
         href_esc = html.escape(href, quote=True)
         title_esc = html.escape(item["title"])
         lines.append(
-            f'        <div class="list-row grid-home-article">\n'
+            f'        <a class="list-row grid-home-article" href="{href_esc}"{target_attr}>\n'
             f'          <span class="date-cell">{html.escape(date_str)}</span>\n'
-            f'          <a class="row-title" href="{href_esc}"{target_attr}>{title_esc}</a>\n'
-            f'          <div class="action-group"><a class="btn btn--ghost" href="{href_esc}"{target_attr}>阅读</a></div>\n'
-            f'        </div>'
+            f'          <span class="row-title">{title_esc}</span>\n'
+            f'          <div class="action-group"><span class="btn btn--ghost">阅读</span></div>\n'
+            f'        </a>'
         )
     return "\n".join(lines)
 

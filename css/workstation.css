@@ -763,6 +763,30 @@ body.sidebar-collapsed .workspace {
   background: var(--bg-hover);
 }
 
+a.list-row {
+  cursor: pointer;
+}
+
+a.list-row:hover .row-title {
+  color: var(--accent);
+}
+
+a.list-row:hover .btn--ghost {
+  background: var(--bg-active);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+a.list-row:hover .btn:not(.btn--ghost):not(.btn--afghan):not(.btn--primary) {
+  border-color: var(--accent);
+  background: var(--bg-active);
+}
+
+a.list-row:hover .btn--afghan {
+  background: var(--afghan-accent-hover);
+  border-color: var(--afghan-accent-hover);
+}
+
 .list-row.hidden {
   display: none;
 }
