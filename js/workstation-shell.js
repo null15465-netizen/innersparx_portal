@@ -11,17 +11,24 @@
 
   var THEMES = [
     {
+      id: "resources",
+      match: ["resources"],
+      label: "end gender apartheid 阿富汗妇女权益维护专站",
+      href: "resources.html",
+      afghan: true,
+    },
+    {
+      id: "articles",
+      match: ["articles"],
+      label: "BrumalSpark防侵犯专栏",
+      href: "articles.html",
+      afghan: false,
+    },
+    {
       id: "scales",
       match: ["scales", "scale"],
       label: "心理测量平台",
       href: "scales.html",
-      afghan: false,
-    },
-    {
-      id: "manuals",
-      match: ["manuals"],
-      label: "临床精神障碍诊疗手册收录",
-      href: "manuals.html",
       afghan: false,
     },
     {
@@ -32,18 +39,11 @@
       afghan: false,
     },
     {
-      id: "articles",
-      match: ["articles"],
-      label: "BrumalSpark防侵犯专栏",
-      href: "articles.html",
+      id: "manuals",
+      match: ["manuals"],
+      label: "临床精神障碍诊疗手册收录",
+      href: "manuals.html",
       afghan: false,
-    },
-    {
-      id: "resources",
-      match: ["resources"],
-      label: "end gender apartheid 阿富汗妇女权益维护专站",
-      href: "resources.html",
-      afghan: true,
     },
   ];
 
