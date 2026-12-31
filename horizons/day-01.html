@@ -151,6 +151,13 @@ article {
   transition: color .2s, border-color .2s;
 }
 .article-refs a:hover { color: #e8efe9; border-color: #e8efe9; }
+.article-quiz {
+  margin-top: .4rem;
+  font-size: .96rem;
+  line-height: 1.9;
+  color: #d4ddd6;
+}
+.article-quiz li { margin: .55rem 0; }
 .article-nav {
   margin-top: 2.8rem;
   display: flex;
@@ -250,6 +257,13 @@ article {
         <p>[6] Schreuder, M. J., Hartman, C. A., George, S. V., Menne-Lothmann, C., Decoster, J., van Winkel, R., Delespaul, P., De Hert, M., Derom, C., Thiery, E., Rutten, B. P. F., Jacobs, N., van Os, J., Wigman, J. T. W., &amp; Wichers, M. (2020). Early warning signals in psychopathology: What do they tell? <em>BMC Medicine</em>, 18, 269. <a href="https://doi.org/10.1186/s12916-020-01742-3" target="_blank" rel="noopener noreferrer">https://doi.org/10.1186/s12916-020-01742-3</a></p>
         <p>[7] Helmich, M. A., Schreuder, M. J., Bringmann, L. F., Riese, H., Snippe, E., &amp; Smit, A. C. (2024). Slow down and be critical before using early warning signals in psychopathology. <em>Nature Reviews Psychology</em>. <a href="https://doi.org/10.1038/s44159-024-00369-y" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s44159-024-00369-y</a></p>
       </div>
+
+      <h2 class="section-appendix">核心原理检验</h2>
+      <ol class="article-quiz">
+        <li>假设某稳定系统的局部恢复率从 <span class="math-inline"><i>&lambda;</i><sub>1</sub> = &minus;1.0 s<sup>&minus;1</sup></span> 缓慢漂移至 <span class="math-inline"><i>&lambda;</i><sub>2</sub> = &minus;0.1 s<sup>&minus;1</sup></span>，采样间隔固定为 <span class="math-inline">&Delta;<i>t</i> = 1 s</span>，外部随机微扰方差 <span class="math-inline"><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span> 始终不变。根据 <span class="math-inline"><i>&alpha;</i> = <i>e</i><sup><i>&lambda;&Delta;t</i></sup></span> 与 <span class="math-inline">Var(<i>x</i>) = <span class="frac"><span><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span><span>1 &minus; <i>&alpha;</i><sup>2</sup></span></span></span>，系统处于 <span class="math-inline"><i>&lambda;</i><sub>2</sub></span> 时的平稳观测方差大约是 <span class="math-inline"><i>&lambda;</i><sub>1</sub></span> 时的多少倍（保留一位小数）？在外部噪声强度不变的前提下，多出来的方差在物理上是怎么积累起来的？</li>
+        <li>对比“存在滞后效应的强连接症状网络”与“渐近稳定的线性定常系统”：当引发状态偏离的外部输入（压力源）完全撤除、重新归零后，这两个系统的长期稳态结局有什么本质区别？原因是什么？</li>
+        <li>科研团队里两位同事分别提出以下推断：同事 A 认为“我们收集了 1000 人的单次横截面量表作答，拟合出的症状网络模型解释度很高，这证明症状是通过彼此因果触发形成的，而不是由同一个潜变量导致”；同事 B 认为“我在连续两周的每日情绪打卡数据中发现某位受试者的分数方差急剧上升，这说明他的心理系统正在逼近鞍结分岔点”。请分别指出两人各自违背了文中的哪一条数学或方法论边界。</li>
+      </ol>
     </div>
 
     <div class="article-nav">
