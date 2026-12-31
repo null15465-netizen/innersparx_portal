@@ -25,7 +25,7 @@
 
     <div class="toolbar" aria-label="量表分类与检索控制">
       <div class="toolbar-row">
-        <input class="input-search" id="scaleSearch" type="search" placeholder="检索代码、名称或适用场景（如 PHQ-9、DSM-5、PID-5、解离）" aria-label="检索量表">
+        <input class="input-search" id="scaleSearch" type="search" placeholder="检索代码、名称或场景（如 PHQ-9、DSM-5、PID-5、解离）" aria-label="检索量表">
         <button class="filter-tab active" type="button" data-mode="all" aria-pressed="true">全部模式</button>
         <button class="filter-tab" type="button" data-mode="self" aria-pressed="false">自评量表</button>
         <button class="filter-tab" type="button" data-mode="clinician" aria-pressed="false">临床他评</button>
@@ -780,6 +780,9 @@
 
     if (resultMeta) resultMeta.textContent = '当前显示 ' + visibleCount + ' 项';
     if (emptyState) emptyState.classList.toggle('visible', visibleCount === 0);
+    if (window.InnerSparxShell && typeof window.InnerSparxShell.syncScrollSpy === 'function') {
+      window.InnerSparxShell.syncScrollSpy();
+    }
   }
 
   function setCategoryFilter(cat) {
@@ -792,29 +795,35 @@
     applyFilters();
   }
 
+  function setModeFilter(mode) {
+    activeMode = mode;
+    modeBtns.forEach((b) => {
+      const isOn = b.dataset.mode === mode;
+      b.classList.toggle('active', isOn);
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+    applyFilters();
+  }
+
+  function setDsmOnlyFilter(on) {
+    dsmOnly = Boolean(on);
+    if (dsmOnlyBtn) {
+      dsmOnlyBtn.classList.toggle('active', dsmOnly);
+      dsmOnlyBtn.setAttribute('aria-pressed', dsmOnly ? 'true' : 'false');
+    }
+    applyFilters();
+  }
+
   catBtns.forEach((btn) => {
     btn.addEventListener('click', () => setCategoryFilter(btn.dataset.cat));
   });
 
   modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeMode = btn.dataset.mode;
-      modeBtns.forEach((b) => {
-        const isOn = b === btn;
-        b.classList.toggle('active', isOn);
-        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      });
-      applyFilters();
-    });
+    btn.addEventListener('click', () => setModeFilter(btn.dataset.mode));
   });
 
   if (dsmOnlyBtn) {
-    dsmOnlyBtn.addEventListener('click', () => {
-      dsmOnly = !dsmOnly;
-      dsmOnlyBtn.classList.toggle('active', dsmOnly);
-      dsmOnlyBtn.setAttribute('aria-pressed', dsmOnly ? 'true' : 'false');
-      applyFilters();
-    });
+    dsmOnlyBtn.addEventListener('click', () => setDsmOnlyFilter(!dsmOnly));
   }
 
   if (searchInput) {
@@ -824,11 +833,26 @@
     });
   }
 
-  // 侧边栏页面详情点击某个分类时，若当前筛选隐藏了该分类则自动切回全部类别
+  // 侧边栏页面详情点击某个分类时，若当前筛选（分类/搜索/模式/DSM）隐藏了该分类则自动解除冲突筛选
   window.addEventListener('isx:outline-category', (ev) => {
     const targetCat = ev.detail && ev.detail.category;
-    if (targetCat && activeCat !== '全部量表' && activeCat !== targetCat) {
+    if (!targetCat) return;
+    const targetSec = sections.find((s) => s.dataset.category === targetCat);
+    if (activeCat !== '全部量表' && activeCat !== targetCat) {
       setCategoryFilter('全部量表');
+    }
+    if (targetSec && targetSec.classList.contains('hidden')) {
+      if (query) {
+        query = '';
+        if (searchInput) searchInput.value = '';
+        applyFilters();
+      }
+      if (targetSec.classList.contains('hidden') && dsmOnly) {
+        setDsmOnlyFilter(false);
+      }
+      if (targetSec.classList.contains('hidden') && activeMode !== 'all') {
+        setModeFilter('all');
+      }
     }
   });
 })();

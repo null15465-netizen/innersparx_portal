@@ -306,6 +306,28 @@
   }
 
   var spyTargets = [];
+  var pinnedTargetId = "";
+  var pinnedUntil = 0;
+
+  function extractHeadingText(h) {
+    if (!h) return "";
+    var clone = h.cloneNode(true);
+    var num = clone.querySelector(".sec-num");
+    if (num) {
+      var numText = num.textContent.replace(/\s+/g, " ").trim();
+      num.remove();
+      var restText = clone.textContent.replace(/\s+/g, " ").trim();
+      return numText && restText ? numText + " " + restText : numText || restText;
+    }
+    return clone.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  function isElementVisible(el) {
+    if (!el) return false;
+    if (el.offsetParent !== null) return true;
+    var style = window.getComputedStyle(el);
+    return style && style.display !== "none" && style.visibility !== "hidden" && el.getClientRects().length > 0;
+  }
 
   function collectOutlineItems(customItems) {
     if (Array.isArray(customItems) && customItems.length > 0) {
@@ -316,14 +338,14 @@
     if (explicit.length > 0) {
       var list = [];
       explicit.forEach(function (el, idx) {
-        if (el.offsetParent === null && el.getAttribute("data-outline-always") !== "true") {
+        if (!isElementVisible(el) && el.getAttribute("data-outline-always") !== "true") {
           // 跳过当前隐藏区块（如未打开的视图）
           return;
         }
         var label = el.getAttribute("data-outline-label") || "";
         if (!label) {
           var h = el.querySelector("h2, h3");
-          label = h ? h.textContent.trim() : el.textContent.trim();
+          label = h ? extractHeadingText(h) : el.textContent.trim();
         }
         var href = el.getAttribute("data-outline-href") || "";
         var targetId = el.id;
@@ -351,7 +373,7 @@
         if (!h.id) {
           h.id = "sec-" + (idx + 1);
         }
-        var text = h.textContent.replace(/\s+/g, " ").trim();
+        var text = extractHeadingText(h);
         if (!text) return;
         out.push({
           label: text,
@@ -371,6 +393,8 @@
     if (!ctxList) return;
     ctxList.textContent = "";
     spyTargets = [];
+    pinnedTargetId = "";
+    pinnedUntil = 0;
 
     var items = collectOutlineItems(customItems);
     items.forEach(function (item, idx) {
@@ -396,6 +420,11 @@
           var target = document.getElementById(item.targetId);
           if (target) {
             ev.preventDefault();
+            pinnedTargetId = item.targetId;
+            pinnedUntil = Date.now() + 900;
+            spyTargets.forEach(function (entry) {
+              entry.link.classList.toggle("current", entry.id === pinnedTargetId);
+            });
             target.scrollIntoView({ behavior: "smooth", block: "start" });
             if (window.history && window.history.replaceState) {
               try {
@@ -415,19 +444,61 @@
   var spyRaf = null;
   function updateScrollSpy() {
     if (!spyTargets.length) return;
-    var offset = 80;
-    var activeIdx = 0;
+    var visible = [];
     for (var i = 0; i < spyTargets.length; i += 1) {
       var el = document.getElementById(spyTargets[i].id);
-      if (!el) continue;
-      var rect = el.getBoundingClientRect();
-      if (rect.top <= offset) {
-        activeIdx = i;
+      if (isElementVisible(el)) {
+        visible.push({ idx: i, id: spyTargets[i].id, el: el });
+      }
+    }
+    if (!visible.length) {
+      spyTargets.forEach(function (entry) {
+        entry.link.classList.remove("current");
+      });
+      return;
+    }
+
+    if (pinnedTargetId) {
+      var pinnedVisible =
+        Date.now() < pinnedUntil &&
+        visible.some(function (v) {
+          return v.id === pinnedTargetId;
+        });
+      if (pinnedVisible) {
+        spyTargets.forEach(function (entry) {
+          entry.link.classList.toggle("current", entry.id === pinnedTargetId);
+        });
+        return;
+      }
+      pinnedTargetId = "";
+      pinnedUntil = 0;
+    }
+
+    var offset = 80;
+    var activeIdx = visible[0].idx;
+    var atBottom =
+      window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) {
+      activeIdx = visible[visible.length - 1].idx;
+    } else {
+      for (var j = 0; j < visible.length; j += 1) {
+        var rect = visible[j].el.getBoundingClientRect();
+        if (rect.top <= offset) {
+          activeIdx = visible[j].idx;
+        }
       }
     }
     spyTargets.forEach(function (entry, idx) {
       entry.link.classList.toggle("current", idx === activeIdx);
     });
+  }
+
+  function clearPinnedTarget() {
+    if (pinnedTargetId) {
+      pinnedTargetId = "";
+      pinnedUntil = 0;
+    }
   }
 
   function onScroll() {
@@ -461,6 +532,8 @@
 
     renderOutline();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", clearPinnedTarget, { passive: true });
+    window.addEventListener("touchmove", clearPinnedTarget, { passive: true });
     window.addEventListener("resize", function () {
       if (!isMobile()) {
         document.body.classList.remove("sidebar-open");
@@ -471,11 +544,27 @@
       if (ev.key === "Escape" && document.body.classList.contains("sidebar-open")) {
         setMobileOpen(false);
       }
+      if (
+        ev.key === "ArrowDown" ||
+        ev.key === "ArrowUp" ||
+        ev.key === "PageDown" ||
+        ev.key === "PageUp" ||
+        ev.key === "Home" ||
+        ev.key === "End" ||
+        ev.key === " "
+      ) {
+        clearPinnedTarget();
+      }
     });
   }
 
   window.InnerSparxShell = {
     refreshOutline: renderOutline,
+    syncScrollSpy: function () {
+      pinnedTargetId = "";
+      pinnedUntil = 0;
+      updateScrollSpy();
+    },
     setBreadcrumb: function (text) {
       renderBreadcrumbContent(document.getElementById("wsBreadcrumb"), getRootPrefix(), text);
     },

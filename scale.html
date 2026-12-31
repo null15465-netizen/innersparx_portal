@@ -323,6 +323,10 @@ function renderQuestions(cfg) {
 
       input.addEventListener("change", () => {
         answers[idx] = Number(opt.score);
+        optWrap.querySelectorAll(".opt-label.is-selected").forEach((el) => {
+          el.classList.remove("is-selected");
+        });
+        label.classList.add("is-selected");
         card.classList.add("is-answered");
         card.classList.remove("is-missing", "pulse-focus");
         updateProgressUI();
@@ -778,6 +782,9 @@ function resetCurrentQuizState() {
   quizForm.reset();
   questionsList.querySelectorAll(".q-card").forEach((card) => {
     card.classList.remove("is-answered", "is-missing", "pulse-focus");
+  });
+  questionsList.querySelectorAll(".opt-label.is-selected").forEach((el) => {
+    el.classList.remove("is-selected");
   });
   validationAlert.classList.remove("visible");
   validationAlert.textContent = "";

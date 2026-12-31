@@ -890,7 +890,7 @@ a.row-title:hover {
 
 .input-search {
   height: 30px;
-  width: 320px;
+  width: 380px;
   max-width: 100%;
   padding: 0 10px;
   border: 1px solid var(--border-strong);
@@ -1285,7 +1285,7 @@ a.row-title:hover {
 
 .progress-track {
   width: 100%;
-  height: 4px;
+  height: 6px;
   background: var(--bg-inset);
   border: 1px solid var(--border);
   overflow: hidden;
@@ -1407,6 +1407,7 @@ a.row-title:hover {
   outline-offset: -1px;
 }
 
+.opt-label.is-selected,
 .opt-label:has(input:checked) {
   background: var(--accent-bg);
   border-color: var(--accent);
@@ -1427,6 +1428,7 @@ a.row-title:hover {
   flex-shrink: 0;
 }
 
+.opt-label.is-selected .opt-score,
 .opt-label:has(input:checked) .opt-score {
   color: var(--accent);
 }
@@ -1527,20 +1529,25 @@ a.row-title:hover {
   margin-top: 6px;
 }
 
-/* 浅色模式下修正 scale-scorers.js 内联浅色文字的对比度 */
-[data-theme="light"] #reportBody [style*="#a8bfae"] {
+/* 浅色模式下修正 scale-scorers.js 内联浅色文字的对比度（兼容 hex 与 rgb 序列化） */
+[data-theme="light"] #reportBody [style*="#a8bfae" i],
+[data-theme="light"] #reportBody [style*="rgb(168, 191, 174)"] {
   color: var(--accent) !important;
 }
-[data-theme="light"] #reportBody [style*="#e0b86b"] {
+[data-theme="light"] #reportBody [style*="#e0b86b" i],
+[data-theme="light"] #reportBody [style*="rgb(224, 184, 107)"] {
   color: #8a5a00 !important;
 }
-[data-theme="light"] #reportBody [style*="#e8a87c"] {
+[data-theme="light"] #reportBody [style*="#e8a87c" i],
+[data-theme="light"] #reportBody [style*="rgb(232, 168, 124)"] {
   color: #b44c0c !important;
 }
-[data-theme="light"] #reportBody [style*="#e88c8c"] {
+[data-theme="light"] #reportBody [style*="#e88c8c" i],
+[data-theme="light"] #reportBody [style*="rgb(232, 140, 140)"] {
   color: #b91c1c !important;
 }
-[data-theme="light"] #reportBody [style*="#8fa196"] {
+[data-theme="light"] #reportBody [style*="#8fa196" i],
+[data-theme="light"] #reportBody [style*="rgb(143, 161, 150)"] {
   color: var(--text-muted) !important;
 }
 
@@ -1727,14 +1734,17 @@ details.chapter-box summary {
   cursor: pointer;
   padding: 10px 14px;
   background: var(--bg-chrome);
-  border-bottom: 1px solid var(--border);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--text-primary);
   list-style: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+details.chapter-box[open] > summary {
+  border-bottom: 1px solid var(--border);
 }
 
 details.chapter-box summary::-webkit-details-marker {
@@ -1751,12 +1761,13 @@ details.chapter-box summary::after {
 .chapter-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border-subtle);
 }
 
 .chapter-item {
   padding: 12px 14px;
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
 }
 
 .chapter-num {
@@ -1768,7 +1779,7 @@ details.chapter-box summary::after {
 
 .chapter-item h4 {
   margin-top: 3px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-primary);
 }
