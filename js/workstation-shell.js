@@ -27,7 +27,7 @@
     {
       id: "horizons",
       match: ["horizons"],
-      label: "Proximal Horizons 近界地平线",
+      label: "Proximal Horizons 近界地平线科普专栏",
       href: "horizons.html",
       afghan: false,
     },
@@ -238,7 +238,7 @@
     var homeHead = document.createElement("a");
     homeHead.className = "sidebar-parent-heading" + (pageId === "home" ? " active" : "");
     homeHead.href = root + "index.html";
-    homeHead.textContent = "InnerSparx个人工作站";
+    homeHead.textContent = "InnerSparx";
     if (pageId === "home") {
       homeHead.setAttribute("aria-current", "page");
     }

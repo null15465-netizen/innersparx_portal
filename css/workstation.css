@@ -54,6 +54,10 @@
   --warn-bg: rgba(229, 72, 77, 0.12);
   --warn-border: #c94a4e;
 
+  --masthead-bg: #0b1411;
+  --geo-line: #7ab699;
+  --geo-line-dim: #4c7562;
+
   /* end gender apartheid 高对比度正红/深红语义色 */
   --afghan-accent: #e53935;
   --afghan-accent-hover: #f24b47;
@@ -97,6 +101,10 @@
   --warn-text: #991b1b;
   --warn-bg: #fef2f2;
   --warn-border: #dc2626;
+
+  --masthead-bg: #edf3ef;
+  --geo-line: #1b6548;
+  --geo-line-dim: #527e6a;
 
   --afghan-accent: #c61a20;
   --afghan-accent-hover: #a61419;
@@ -490,6 +498,16 @@ body.sidebar-collapsed .workspace {
   width: 100%;
   max-width: 1120px;
   padding: 24px 28px 48px;
+  transition: margin var(--t);
+}
+
+body.sidebar-collapsed .ws-main {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+body.sidebar-collapsed .ws-footer {
+  justify-content: center;
 }
 
 .ws-main--narrow {
@@ -499,6 +517,135 @@ body.sidebar-collapsed .workspace {
 .ws-main--reading {
   max-width: 800px;
   padding: 28px 32px 56px;
+}
+
+/* 首页 InnerSparx 纯细线平面解析几何星空主标题横幅 */
+.home-masthead {
+  position: relative;
+  overflow: hidden;
+  min-height: 152px;
+  padding: 36px 32px;
+  background: var(--masthead-bg);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  display: flex;
+  align-items: center;
+}
+
+.masthead-geo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.masthead-title-wrap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.home-masthead h1 {
+  font-size: clamp(34px, 4.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+.masthead-rule {
+  width: 64px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* 首页五大主题突出长方形区块（含父级标题与下方子级选项整体放大） */
+.home-theme-block {
+  margin-top: 30px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-chrome);
+}
+
+.home-theme-block .section-bar {
+  min-height: 54px;
+  padding: 13px 20px;
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  background: var(--bg-surface);
+}
+
+.home-theme-block .section-bar h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+.home-theme-block .link-action {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-theme-block .list-table {
+  border-left: none;
+  border-right: none;
+}
+
+.home-theme-block .list-row {
+  padding: 16px 20px;
+  gap: 14px;
+}
+
+.home-theme-block .list-row:last-child {
+  border-bottom: none;
+}
+
+.home-theme-block .row-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.home-theme-block .sub-desc {
+  font-size: 13.5px;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+
+.home-theme-block .date-cell,
+.home-theme-block .count-cell {
+  font-size: 13px;
+}
+
+.home-theme-block .btn {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.home-theme-block--afghan {
+  border-color: var(--afghan-border);
+  background: var(--afghan-bg);
+}
+
+.home-theme-block--afghan .section-bar--afghan {
+  border-bottom-color: var(--afghan-border);
+  border-left: 4px solid var(--afghan-accent);
+}
+
+.home-theme-block--afghan .row-afghan {
+  border-left: none;
+  border-bottom: none;
+}
+
+.grid-home-horizon {
+  grid-template-columns: 108px 1fr 84px 76px;
 }
 
 /* 页头：h1 22px 最高级 */
@@ -2429,12 +2576,29 @@ details.chapter-box summary::after {
   }
   .grid-home-manual,
   .grid-home-article,
+  .grid-home-horizon,
   .grid-home-afghan,
   .grid-archive-horizon,
   .grid-archive-article,
   .grid-local-history {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+  .home-masthead {
+    min-height: 118px;
+    padding: 24px 20px;
+  }
+  .home-theme-block .section-bar {
+    padding: 12px 14px;
+  }
+  .home-theme-block .section-bar h2 {
+    font-size: 17.5px;
+  }
+  .home-theme-block .list-row {
+    padding: 13px 14px;
+  }
+  .grid-home-horizon .action-group {
+    justify-content: flex-start;
   }
   .history-drawer {
     padding: 10px 14px;
