@@ -611,6 +611,16 @@ body.sidebar-collapsed .workspace {
   margin-bottom: 0;
 }
 
+.owner-note-date {
+  margin-top: 12px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
 /* 首页五大主题突出长方形区块（含父级标题与下方子级选项整体放大） */
 .home-theme-block {
   margin-top: 30px;
