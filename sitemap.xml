@@ -16,49 +16,9 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://innersparx.xyz/articles.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://innersparx.xyz/manuals.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/resources.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/nepal-aid.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/articles/acquaintance-rape-warning-signs.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/articles/tonic-immobility-trauma.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/articles/memory-fragmentation-trauma.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/articles/vicarious-trauma-protection.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://innersparx.xyz/articles/apa2026-psychiatric-safety.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://innersparx.xyz/horizons.html</loc>
@@ -82,6 +42,46 @@
   </url>
   <url>
     <loc>https://innersparx.xyz/horizons/day-01.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/acquaintance-rape-warning-signs.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/tonic-immobility-trauma.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/memory-fragmentation-trauma.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/appeasement-post-assault-contact.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/vicarious-trauma-protection.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/articles/apa2026-psychiatric-safety.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://innersparx.xyz/resources.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,64 +9,36 @@
 <meta property="og:description" content="InnerSparx 页面未找到，请返回个人工作站主页。">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  min-height: 100vh;
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  display: flex;
-  flex-direction: column;
-}
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(118,150,133,.16), transparent 65%);
-}
-a { color: inherit; text-decoration: none; }
-a:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
-main {
-  position: relative; z-index: 1; flex: 1;
-  display: flex; justify-content: center; align-items: center;
-  text-align: center; padding: 2rem;
-}
-.wrap { max-width: 34rem; }
-.code { font-size: .9rem; letter-spacing: .3em; color: #93a99b; }
-h1 { margin-top: 1rem; font-size: clamp(2rem, 5vw, 3rem); font-weight: 500; }
-p { margin-top: 1.2rem; line-height: 1.9; color: #a9b8ad; }
-.actions { margin-top: 2.2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.btn {
-  display: inline-block; padding: .8rem 1.5rem; border-radius: 999px;
-  background: rgba(168,191,174,.14); border: 1px solid rgba(168,191,174,.35);
-  color: #e8efe9; font-size: .92rem; letter-spacing: .16em;
-  transition: background .25s, color .25s;
-}
-.btn:hover { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }
-footer {
-  position: relative; z-index: 1;
-  border-top: 1px solid rgba(241,237,225,.1);
-  padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  font-size: .85rem; color: #7f8d84;
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
+<link rel="stylesheet" href="/css/workstation.css">
 </head>
-<body>
-  <main>
-    <div class="wrap">
-      <div class="code">404</div>
+<body data-page="404" data-root="/" data-crumb="404">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
+
+<div class="workspace">
+  <main class="ws-main">
+    <section class="error-panel" id="sec-404" data-outline-item data-outline-href="/index.html" data-outline-label="返回工作站首页">
+      <div class="error-code">HTTP 404</div>
       <h1>此处暂无内容</h1>
-      <p>你访问的页面可能已迁移、更名，或链接拼写有误。可以从下方返回工作站主页继续浏览。</p>
-      <div class="actions">
-        <a class="btn" href="/index.html">返回主页</a>
-        <a class="btn" href="/scales.html">心理测量</a>
-        <a class="btn" href="/articles.html">Brumal Spark专栏</a>
+      <p>你访问的页面可能已迁移、更名，或链接拼写有误。可以从下方或左侧目录返回工作站继续浏览。</p>
+      <div class="error-actions">
+        <a class="btn btn--primary btn--lg" href="/index.html">返回工作站首页</a>
+        <a class="btn btn--lg" href="/scales.html" data-outline-item data-outline-href="/scales.html" data-outline-label="心理测量平台">心理测量平台</a>
+        <a class="btn btn--lg" href="/articles.html" data-outline-item data-outline-href="/articles.html" data-outline-label="BrumalSpark防侵犯专栏">BrumalSpark防侵犯专栏</a>
       </div>
-    </div>
+    </section>
   </main>
-  <footer>
+
+  <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
+</div>
+
+<script src="/js/workstation-shell.js" defer></script>
 <script src="/js/site-tracker.js" defer></script>
 </body>
 </html>

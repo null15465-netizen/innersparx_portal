@@ -1,706 +1,722 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>在线标准化心理测量工具 - InnerSparx</title>
-<meta name="description" content="InnerSparx 在线标准化心理测量工具：涵盖跨诊断筛查、情绪、焦虑恐惧、社交焦虑、强迫、创伤解离、双相、睡眠躯体、物质使用、人格特质与情绪智力等 46 项可在线作答心理量表（含 21 项 DSM-5-TR 收录量表），全部免费且严格保密。">
-<meta property="og:title" content="在线标准化心理测量工具 - InnerSparx">
+<title>心理测量平台 - InnerSparx</title>
+<meta name="description" content="InnerSparx 心理测量平台：涵盖跨诊断筛查、情绪、焦虑恐惧、社交焦虑、强迫、创伤解离、双相、睡眠躯体、物质使用、人格特质与情绪智力等 46 项可在线作答心理量表（含 21 项 DSM-5-TR 收录量表），全部免费且严格保密。">
+<meta property="og:title" content="心理测量平台 - InnerSparx">
 <meta property="og:description" content="严谨、客观、符合学术标准的 46 项在线标准化心理测量工具入口，含 21 项 DSM-5-TR 官方授权中文版成人自评量表。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-/* =========================================
-   基调：深墨绿黑 + 米白 + 鼠尾草绿，柔和、安静、不刺激
-========================================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}
-::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}
-.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
-
-/* 导航 */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}
-.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
-.nav-links { display: flex; gap: 1.6rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; flex-wrap: wrap; justify-content: flex-end; }
-.nav-links a { transition: color .2s; white-space: nowrap; }
-.nav-links a:hover { color: #f1ede1; }
-
-/* 页头与筛选控件 */
-header { padding: 8rem 6vw 2rem; max-width: 82rem; width: 100%; margin: 0 auto; }
-header h1 { margin-top: .6rem; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 500; line-height: 1.2; }
-header .intro { margin-top: 1.2rem; max-width: 54rem; font-size: 1.02rem; line-height: 1.95; color: #b9b4a6; }
-
-.controls-panel {
-  max-width: 82rem; width: 100%; margin: 0 auto; padding: 0 6vw 1.6rem;
-  display: flex; flex-direction: column; gap: 1rem;
-}
-.search-row {
-  display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: space-between;
-}
-.search-box {
-  flex: 1 1 280px; max-width: 460px; position: relative;
-}
-.search-box input {
-  width: 100%; padding: .78rem 1.2rem; border-radius: 999px;
-  border: 1px solid rgba(241,237,225,.2);
-  background: rgba(241,237,225,.05); color: #f1ede1;
-  font-family: inherit; font-size: .95rem;
-  transition: border-color .2s, background .2s;
-}
-.search-box input::placeholder { color: #8c9a91; }
-.search-box input:focus { border-color: #a8bfae; background: rgba(241,237,225,.08); }
-
-.mode-filters, .cat-filters {
-  display: flex; gap: .55rem; flex-wrap: wrap; align-items: center;
-}
-.filter-btn {
-  padding: .48rem 1rem; border-radius: 999px; cursor: pointer;
-  border: 1px solid rgba(241,237,225,.16);
-  background: rgba(241,237,225,.04); color: #b9c5bd;
-  font-family: inherit; font-size: .86rem; letter-spacing: .04em;
-  transition: background .2s, color .2s, border-color .2s;
-}
-.filter-btn:hover { border-color: rgba(168,191,174,.5); color: #f1ede1; }
-.filter-btn.active {
-  background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; font-weight: 600;
-}
-.filter-btn.dsm-toggle.active {
-  background: #d8be89; color: #0a0e0c; border-color: #d8be89; font-weight: 600;
-}
-.result-meta { font-size: .88rem; color: #8fa196; letter-spacing: .04em; }
-
-/* 内容区 */
-main { max-width: 82rem; width: 100%; margin: 0 auto; padding: 1rem 6vw 5rem; flex: 1; }
-.category { margin-top: 3rem; }
-.category:first-child { margin-top: .5rem; }
-.category.hidden { display: none; }
-.category h2 {
-  font-size: 1.45rem; font-weight: 600; letter-spacing: .06em;
-  padding-bottom: .75rem; border-bottom: 1px solid rgba(241,237,225,.14);
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
-}
-.cat-count { font-size: .86rem; font-weight: 400; color: #8fa196; }
-
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 1.4rem; margin-top: 1.6rem; }
-.scale-card {
-  position: relative; border-radius: 22px; padding: 1.75rem 1.65rem;
-  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.1);
-  transform-style: preserve-3d; transition: transform .18s ease-out, border-color .25s, background .25s;
-  overflow: hidden; display: flex; flex-direction: column; gap: .72rem;
-}
-.scale-card.hidden { display: none; }
-.scale-card:hover { border-color: rgba(168,191,174,.45); background: rgba(241,237,225,.068); }
-.scale-card::before {
-  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(168,191,174,.10), transparent 45%);
-}
-.scale-card:hover::before { opacity: 1; }
-
-.card-badges {
-  display: flex; flex-wrap: wrap; gap: .45rem; align-items: center;
-  transform: translateZ(20px);
-}
-.badge {
-  display: inline-flex; align-items: center;
-  padding: .18rem .62rem; border-radius: 999px;
-  font-size: .74rem; letter-spacing: .05em; line-height: 1.4;
-}
-.badge-dsm {
-  background: rgba(201,168,106,.16);
-  border: 1px solid rgba(201,168,106,.45);
-  color: #e8cfa0;
-  font-weight: 600;
-}
-.badge-clinician {
-  background: rgba(168,191,174,.12);
-  border: 1px solid rgba(168,191,174,.35);
-  color: #c5d6ca;
-}
-
-.scale-card h3 { font-size: 1.2rem; font-weight: 600; line-height: 1.4; transform: translateZ(26px); }
-.scale-card p { font-size: .9rem; line-height: 1.8; color: #a9b8ad; transform: translateZ(16px); }
-.scale-card .start {
-  margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between;
-  padding: .8rem 1.25rem; border-radius: 999px;
-  background: rgba(168,191,174,.14); border: 1px solid rgba(168,191,174,.35);
-  color: #e8efe9; font-size: .9rem; letter-spacing: .14em;
-  transition: background .25s, color .25s; transform: translateZ(30px);
-}
-.scale-card .start::after { content: "→"; font-family: Arial, sans-serif; }
-.scale-card:hover .start { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }
-.badge-done {
-  background: rgba(134, 182, 146, .2);
-  border: 1px solid rgba(168, 191, 174, .48);
-  color: #d6eadb;
-}
-.card-last-meta {
-  font-size: .8rem;
-  color: #b7cdb9;
-  line-height: 1.5;
-  margin-top: -.25rem;
-  transform: translateZ(18px);
-}
-
-/* 本设备本地缓存记录 */
-.local-history {
-  display: none;
-  margin-bottom: 2.8rem;
-  padding: 1.45rem 1.6rem;
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(168,191,174,.09), rgba(168,191,174,.03));
-  border: 1px solid rgba(168,191,174,.32);
-}
-.local-history.visible { display: block; }
-.local-history-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.15rem;
-}
-.local-history-title-wrap h2 {
-  font-size: 1.18rem;
-  font-weight: 400;
-  letter-spacing: .08em;
-  color: #f4efe4;
-  display: flex;
-  align-items: center;
-  gap: .65rem;
-  flex-wrap: wrap;
-}
-.local-history-count {
-  font-size: .78rem;
-  padding: .16rem .62rem;
-  border-radius: 999px;
-  background: rgba(168,191,174,.16);
-  border: 1px solid rgba(168,191,174,.35);
-  color: #d4e4d8;
-  letter-spacing: .06em;
-}
-.local-history-privacy {
-  margin-top: .38rem;
-  font-size: .84rem;
-  color: #9eac9f;
-  line-height: 1.6;
-}
-.local-history-clear {
-  padding: .46rem .95rem;
-  border-radius: 999px;
-  border: 1px solid rgba(241,237,225,.22);
-  background: rgba(255,255,255,.04);
-  color: #c8d2cb;
-  font-family: inherit;
-  font-size: .82rem;
-  letter-spacing: .06em;
-  cursor: pointer;
-  transition: background .2s, border-color .2s, color .2s;
-}
-.local-history-clear:hover {
-  border-color: rgba(235,146,146,.55);
-  background: rgba(235,146,146,.12);
-  color: #f6d4d4;
-}
-.local-history-clear.confirming {
-  border-color: rgba(235,146,146,.78);
-  background: rgba(235,146,146,.22);
-  color: #ffe3e3;
-}
-.history-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: .85rem;
-}
-.history-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: .85rem;
-  flex-wrap: wrap;
-  padding: .9rem 1.1rem;
-  border-radius: 14px;
-  background: rgba(10,14,12,.55);
-  border: 1px solid rgba(241,237,225,.12);
-}
-.history-info {
-  flex: 1 1 180px;
-  min-width: 0;
-}
-.history-name {
-  font-size: .95rem;
-  color: #f4efe4;
-  line-height: 1.45;
-  word-break: break-word;
-}
-.history-meta {
-  margin-top: .25rem;
-  font-size: .8rem;
-  color: #9eac9f;
-  line-height: 1.5;
-}
-.history-actions {
-  display: flex;
-  align-items: center;
-  gap: .45rem;
-  flex-shrink: 0;
-}
-.history-view-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: .42rem .9rem;
-  border-radius: 999px;
-  background: rgba(168,191,174,.16);
-  border: 1px solid rgba(168,191,174,.4);
-  color: #e8efe9;
-  font-size: .8rem;
-  letter-spacing: .06em;
-  transition: background .2s, color .2s;
-}
-.history-view-btn:hover {
-  background: #a8bfae;
-  color: #0a0e0c;
-}
-.history-del-btn {
-  padding: .42rem .72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(241,237,225,.16);
-  background: transparent;
-  color: #9eac9f;
-  font-family: inherit;
-  font-size: .78rem;
-  cursor: pointer;
-  transition: border-color .2s, color .2s, background .2s;
-}
-.history-del-btn:hover {
-  border-color: rgba(235,146,146,.55);
-  background: rgba(235,146,146,.12);
-  color: #f6d4d4;
-}
-
-.empty-state {
-  display: none; text-align: center; padding: 3.5rem 1.5rem;
-  border: 1px dashed rgba(241,237,225,.2); border-radius: 20px; color: #9eac9f;
-  margin-top: 1.5rem;
-}
-.empty-state.visible { display: block; }
-
-/* 页脚 */
-footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .85rem; color: #7f8d84; }
-
-@media (max-width: 640px) {
-  nav { padding: 1rem 1.1rem; }
-  .nav-links { gap: .9rem; font-size: .84rem; letter-spacing: .06em; }
-  header { padding-top: 6.5rem; }
-  .grid { grid-template-columns: 1fr; }
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css">
 </head>
-<body>
-<div class="page">
-  <nav>
-    <a href="index.html" class="brand">InnerSparx</a>
-    <div class="nav-links">
-      <a href="manuals.html">资料收录</a>
-      <a href="articles.html">Brumal Spark专栏</a>
-      <a href="index.html">返回主页</a>
+<body data-page="scales" data-root="" data-crumb="心理测量平台">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
+
+<div class="workspace">
+  <main class="ws-main">
+    <div class="page-header">
+      <h1>心理测量平台</h1>
     </div>
-  </nav>
 
-  <header>
-    <h1>在线标准化心理测量工具</h1>
-    <p class="intro">收录 46 项可在线作答的心理测量工具（含 21 项带有「DSM-5-TR 收录」标签的 APA 官方授权中文成人量表），按临床症状与人格维度统一归类。自评结果仅供科研与自我了解，他评量表须由专业人员结合临床访谈评定，均不构成临床诊断。</p>
-  </header>
-
-  <section class="controls-panel" aria-label="量表分类与检索控制">
-    <div class="search-row">
-      <div class="search-box">
-        <input id="scaleSearch" type="search" placeholder="检索量表简称、中文名或维度（如 PHQ-9、DSM-5、PROMIS、PID-5、惊恐、解离）" aria-label="检索量表">
+    <div class="toolbar" aria-label="量表分类与检索控制">
+      <div class="toolbar-row">
+        <input class="input-search" id="scaleSearch" type="search" placeholder="检索代码、名称或适用场景（如 PHQ-9、DSM-5、PID-5、解离）" aria-label="检索量表">
+        <button class="filter-tab active" type="button" data-mode="all" aria-pressed="true">全部模式</button>
+        <button class="filter-tab" type="button" data-mode="self" aria-pressed="false">自评量表</button>
+        <button class="filter-tab" type="button" data-mode="clinician" aria-pressed="false">临床他评</button>
+        <button class="filter-tab dsm-toggle" type="button" id="dsmOnlyBtn" aria-pressed="false">仅看 DSM-5-TR 收录</button>
+        <span class="result-meta" id="resultMeta">当前显示 46 项</span>
       </div>
-      <div class="mode-filters" role="group" aria-label="按施测模式与来源筛选">
-        <button class="filter-btn active" type="button" data-mode="all" aria-pressed="true">全部模式</button>
-        <button class="filter-btn" type="button" data-mode="self" aria-pressed="false">自评量表 (41)</button>
-        <button class="filter-btn" type="button" data-mode="clinician" aria-pressed="false">临床他评 (5)</button>
-        <button class="filter-btn dsm-toggle" type="button" id="dsmOnlyBtn" aria-pressed="false">仅看 DSM-5-TR 收录 (21)</button>
+      <div class="toolbar-row cat-filters" role="group" aria-label="按类别筛选">
+          <button class="filter-tab active" type="button" data-cat="全部量表" aria-pressed="true">全部类别</button>
+          <button class="filter-tab" type="button" data-cat="综合与跨诊断筛查" aria-pressed="false">综合与跨诊断筛查</button>
+          <button class="filter-tab" type="button" data-cat="抑郁与情绪" aria-pressed="false">抑郁与情绪</button>
+          <button class="filter-tab" type="button" data-cat="焦虑、惊恐与恐惧" aria-pressed="false">焦虑、惊恐与恐惧</button>
+          <button class="filter-tab" type="button" data-cat="社交焦虑" aria-pressed="false">社交焦虑</button>
+          <button class="filter-tab" type="button" data-cat="强迫相关" aria-pressed="false">强迫相关</button>
+          <button class="filter-tab" type="button" data-cat="创伤、应激与解离" aria-pressed="false">创伤、应激与解离</button>
+          <button class="filter-tab" type="button" data-cat="双相谱系" aria-pressed="false">双相谱系</button>
+          <button class="filter-tab" type="button" data-cat="睡眠与躯体" aria-pressed="false">睡眠与躯体</button>
+          <button class="filter-tab" type="button" data-cat="物质使用" aria-pressed="false">物质使用</button>
+          <button class="filter-tab" type="button" data-cat="人格与职业倾向" aria-pressed="false">人格与职业倾向</button>
+          <button class="filter-tab" type="button" data-cat="情绪智力" aria-pressed="false">情绪智力</button>
       </div>
-      <span class="result-meta" id="resultMeta">当前显示 46 项</span>
     </div>
-    <div class="cat-filters" role="group" aria-label="按类别导航筛选">
-      <button class="filter-btn active" type="button" data-cat="全部量表" aria-pressed="true">全部类别</button>
-      <button class="filter-btn" type="button" data-cat="综合与跨诊断筛查" aria-pressed="false">综合与跨诊断筛查</button>
-      <button class="filter-btn" type="button" data-cat="抑郁与情绪" aria-pressed="false">抑郁与情绪</button>
-      <button class="filter-btn" type="button" data-cat="焦虑、惊恐与恐惧" aria-pressed="false">焦虑、惊恐与恐惧</button>
-      <button class="filter-btn" type="button" data-cat="社交焦虑" aria-pressed="false">社交焦虑</button>
-      <button class="filter-btn" type="button" data-cat="强迫相关" aria-pressed="false">强迫相关</button>
-      <button class="filter-btn" type="button" data-cat="创伤、应激与解离" aria-pressed="false">创伤、应激与解离</button>
-      <button class="filter-btn" type="button" data-cat="双相谱系" aria-pressed="false">双相谱系</button>
-      <button class="filter-btn" type="button" data-cat="睡眠与躯体" aria-pressed="false">睡眠与躯体</button>
-      <button class="filter-btn" type="button" data-cat="物质使用" aria-pressed="false">物质使用</button>
-      <button class="filter-btn" type="button" data-cat="人格与职业倾向" aria-pressed="false">人格与职业倾向</button>
-      <button class="filter-btn" type="button" data-cat="情绪智力" aria-pressed="false">情绪智力</button>
-    </div>
-  </section>
 
-  <main>
     <section id="localHistorySection" class="local-history" aria-label="本设备测评记录">
-      <div class="local-history-head">
-        <div class="local-history-title-wrap">
-          <h2>本设备近期测评记录 <span id="localHistoryCount" class="local-history-count">0 项</span></h2>
-          <p class="local-history-privacy">记录仅保存在当前设备的浏览器本地，可随时直接回看上次完整评估报告、导出离线文件或手动清除。</p>
+      <div class="section-bar">
+        <h2>本设备近期测评记录</h2>
+        <div class="section-bar-actions">
+          <span class="page-header-meta" id="localHistoryCount">0 项</span>
+          <button id="clearAllHistoryBtn" class="btn btn--ghost btn--danger" type="button">清空全部本地记录</button>
         </div>
-        <button id="clearAllHistoryBtn" class="local-history-clear" type="button">清空全部本地记录</button>
       </div>
-      <div id="localHistoryList" class="history-list"></div>
+      <div id="localHistoryList" class="list-table"></div>
     </section>
 
-    <!-- 1. 综合与跨诊断筛查 (3) -->
-    <section class="category" data-category="综合与跨诊断筛查">
-      <h2><span>综合与跨诊断筛查</span><span class="cat-count">3 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="综合与跨诊断筛查" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-l1-adult dsm-5 level1 一级 跨诊断 综合 13领域" href="scale.html?scale=DSM5-L1-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>DSM-5-TR 一级跨诊断症状自评量表 (成人版)</h3>
-          <p>APA 官方 23 题跨诊断全景初筛工具，覆盖抑郁、愤怒、躁狂、焦虑、躯体、自杀意念、精神病性、睡眠、记忆、强迫、解离、人格与物质 13 个领域，自动指引二级追踪量表。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="综合与跨诊断筛查" data-mode="self" data-keywords="scl-90 scl90 症状自评量表 综合 90题" href="scale.html?scale=SCL-90">
-          <h3>症状自评量表 (SCL-90)</h3>
-          <p>包含 90 道自评条目，覆盖躯体化、强迫、人际敏感、抑郁、焦虑、敌对、恐怖、偏执与精神病性等 10 大临床因子的全面筛查。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="综合与跨诊断筛查" data-mode="clinician" data-keywords="bprs 简明精神病评定量表 精神病性 他评" href="scale.html?scale=BPRS">
-          <div class="card-badges"><span class="badge badge-clinician">临床他评</span></div>
-          <h3>简明精神病评定量表 (BPRS 18 项版)</h3>
-          <p>Overall 与 Gorham 编制的 18 项（1–7 分制）精神医学临床他评量表，涵盖焦虑忧郁、缺乏活力、思维障碍、激活性及敌对猜疑五类因子。</p>
-          <span class="start">进入他评录入</span>
-        </a>
+    <section class="section-block category" id="cat-1" data-category="综合与跨诊断筛查" data-outline-item data-outline-always="true" data-outline-label="综合与跨诊断筛查">
+      <div class="section-bar">
+        <h2>综合与跨诊断筛查</h2>
+        <span class="page-header-meta cat-count">3 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-L1-Adult" data-category="综合与跨诊断筛查" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-l1-adult dsm-5 level1 一级 跨诊断 综合 13领域">
+          <div><span class="code-tag">DSM5-L1</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-L1-Adult">DSM-5-TR 一级跨诊断症状自评量表 (成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">APA 官方 23 题跨诊断全景初筛工具，覆盖抑郁、愤怒、躁狂、焦虑、躯体、自杀意念、精神病性、睡眠、记忆、强迫、解离、人格与物质 13 个领域，自动指引二级追踪量表。</div>
+          </div>
+          <div class="count-cell">23 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-L1-Adult">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SCL-90" data-category="综合与跨诊断筛查" data-mode="self" data-keywords="scl-90 scl90 症状自评量表 综合 90题">
+          <div><span class="code-tag">SCL-90</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SCL-90">症状自评量表 (SCL-90)</a></div>
+            <div class="sub-desc">包含 90 道自评条目，覆盖躯体化、强迫、人际敏感、抑郁、焦虑、敌对、恐怖、偏执与精神病性等 10 大临床因子的全面筛查。</div>
+          </div>
+          <div class="count-cell">90 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SCL-90">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="BPRS" data-category="综合与跨诊断筛查" data-mode="clinician" data-keywords="bprs 简明精神病评定量表 精神病性 他评">
+          <div><span class="code-tag">BPRS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=BPRS">简明精神病评定量表 (BPRS 18 项版)</a><span class="badge-row"><span class="badge badge-clinician">临床他评</span></span></div>
+            <div class="sub-desc">Overall 与 Gorham 编制的 18 项（1–7 分制）精神医学临床他评量表，涵盖焦虑忧郁、缺乏活力、思维障碍、激活性及敌对猜疑五类因子。</div>
+          </div>
+          <div class="count-cell">18 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=BPRS">他评录入</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 2. 抑郁与情绪 (5) -->
-    <section class="category" data-category="抑郁与情绪">
-      <h2><span>抑郁与情绪</span><span class="cat-count">5 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="phq-9 phq9 抑郁 患者健康问卷 dsm-5" href="scale.html?scale=PHQ-9">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>患者健康问卷抑郁量表 (PHQ-9)</h3>
-          <p>国际公认的 9 题抑郁快速筛查与严重度追踪工具，亦为 APA DSM-5-TR 成人抑郁严重程度标准量表，适用于过去两周内抑郁症状评估。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="抑郁与情绪" data-mode="self" data-keywords="sds 抑郁自评量表 zung" href="scale.html?scale=SDS">
-          <h3>抑郁自评量表 (SDS)</h3>
-          <p>由 William W. K. Zung 编制。包含 20 项自评陈述与 10 道反向计分题，按标准分换算准确评估抑郁情绪与躯体衍生症状。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="抑郁与情绪" data-mode="clinician" data-keywords="hamd-17 hamd 汉密尔顿抑郁 他评" href="scale.html?scale=HAMD-17">
-          <div class="card-badges"><span class="badge badge-clinician">临床他评</span></div>
-          <h3>汉密尔顿抑郁量表 17 项版 (HAMD-17)</h3>
-          <p>精神科临床评定抑郁严重程度及抗抑郁治疗疗效的金标准他评工具，涵盖焦虑/躯体化、体重、认知障碍、迟滞与睡眠障碍五类因子。</p>
-          <span class="start">进入他评录入</span>
-        </a>
-        <a class="scale-card" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="promis-dep-8b promis-dep-8a promis 抑郁 简表 level2 dsm-5 t分" href="scale.html?scale=PROMIS-Dep-8b">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>PROMIS 情绪痛苦—抑郁简表 (8 题成人版)</h3>
-          <p>APA DSM-5-TR 二级抑郁追踪量表（PROMIS Short Form 8b），评估过去 7 天内无价值感、无助、悲伤与绝望等纯粹抑郁维度，自动换算标准化 T 分与标准误。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="promis-ang-5a promis 愤怒 易激惹 情绪 level2 dsm-5 t分" href="scale.html?scale=PROMIS-Ang-5a">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>PROMIS 情绪痛苦—愤怒简表 (5 题成人版)</h3>
-          <p>APA DSM-5-TR 二级愤怒评估工具（PROMIS Short Form 5a），聚焦过去 7 天内易怒、恼怒与失控感频率，自动查表换算标准 T 分分级。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-2" data-category="抑郁与情绪" data-outline-item data-outline-always="true" data-outline-label="抑郁与情绪">
+      <div class="section-bar">
+        <h2>抑郁与情绪</h2>
+        <span class="page-header-meta cat-count">5 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PHQ-9" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="phq-9 phq9 抑郁 患者健康问卷 dsm-5">
+          <div><span class="code-tag">PHQ-9</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PHQ-9">患者健康问卷抑郁量表 (PHQ-9)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">国际公认的 9 题抑郁快速筛查与严重度追踪工具，亦为 APA DSM-5-TR 成人抑郁严重程度标准量表，适用于过去两周内抑郁症状评估。</div>
+          </div>
+          <div class="count-cell">9 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PHQ-9">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SDS" data-category="抑郁与情绪" data-mode="self" data-keywords="sds 抑郁自评量表 zung">
+          <div><span class="code-tag">SDS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SDS">抑郁自评量表 (SDS)</a></div>
+            <div class="sub-desc">由 William W. K. Zung 编制。包含 20 项自评陈述与 10 道反向计分题，按标准分换算准确评估抑郁情绪与躯体衍生症状。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SDS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="HAMD-17" data-category="抑郁与情绪" data-mode="clinician" data-keywords="hamd-17 hamd 汉密尔顿抑郁 他评">
+          <div><span class="code-tag">HAMD-17</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=HAMD-17">汉密尔顿抑郁量表 17 项版 (HAMD-17)</a><span class="badge-row"><span class="badge badge-clinician">临床他评</span></span></div>
+            <div class="sub-desc">精神科临床评定抑郁严重程度及抗抑郁治疗疗效的金标准他评工具，涵盖焦虑/躯体化、体重、认知障碍、迟滞与睡眠障碍五类因子。</div>
+          </div>
+          <div class="count-cell">17 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=HAMD-17">他评录入</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PROMIS-Dep-8b" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="promis-dep-8b promis-dep-8a promis 抑郁 简表 level2 dsm-5 t分">
+          <div><span class="code-tag">PROMIS-Dep-8b</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PROMIS-Dep-8b">PROMIS 情绪痛苦—抑郁简表 (8 题成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">APA DSM-5-TR 二级抑郁追踪量表（PROMIS Short Form 8b），评估过去 7 天内无价值感、无助、悲伤与绝望等纯粹抑郁维度，自动换算标准化 T 分与标准误。</div>
+          </div>
+          <div class="count-cell">8 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PROMIS-Dep-8b">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PROMIS-Ang-5a" data-category="抑郁与情绪" data-mode="self" data-dsm5tr="true" data-keywords="promis-ang-5a promis 愤怒 易激惹 情绪 level2 dsm-5 t分">
+          <div><span class="code-tag">PROMIS-Ang-5a</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PROMIS-Ang-5a">PROMIS 情绪痛苦—愤怒简表 (5 题成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">APA DSM-5-TR 二级愤怒评估工具（PROMIS Short Form 5a），聚焦过去 7 天内易怒、恼怒与失控感频率，自动查表换算标准 T 分分级。</div>
+          </div>
+          <div class="count-cell">5 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PROMIS-Ang-5a">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 3. 焦虑、惊恐与恐惧 (9) -->
-    <section class="category" data-category="焦虑、惊恐与恐惧">
-      <h2><span>焦虑、惊恐与恐惧</span><span class="cat-count">9 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-keywords="gad-7 gad7 广泛性焦虑" href="scale.html?scale=GAD-7">
-          <h3>广泛性焦虑障碍量表 (GAD-7)</h3>
-          <p>国际公认的 7 题焦虑快速筛查工具，评估个体在过去两周内经历的过度担忧、紧张坐立不安与预期恐惧水平。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-keywords="sas 焦虑自评量表 zung" href="scale.html?scale=SAS">
-          <h3>焦虑自评量表 (SAS)</h3>
-          <p>Zung 编制的 20 题焦虑自评工具，包含 5 道反向题与标准分转换模型，兼顾主观焦虑感与植物神经躯体反应。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="clinician" data-keywords="hama 汉密尔顿焦虑 他评" href="scale.html?scale=HAMA">
-          <div class="card-badges"><span class="badge badge-clinician">临床他评</span></div>
-          <h3>汉密尔顿焦虑量表 (HAMA)</h3>
-          <p>由 Hamilton 编制的 14 项临床他评量表，区分精神性焦虑因子与躯体性焦虑因子，用于辅助判断焦虑障碍严重度与药物疗效。</p>
-          <span class="start">进入他评录入</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="promis-anx-7a promis 焦虑 简表 level2 dsm-5 t分" href="scale.html?scale=PROMIS-Anx-7a">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>PROMIS 情绪痛苦—焦虑简表 (7 题成人版)</h3>
-          <p>APA DSM-5-TR 二级焦虑评估量表（PROMIS Short Form 7a），评估过去 7 天内害怕、紧张、担忧与心神不宁的严重程度，自动换算官方标准 T 分。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-gad-adult 广泛性焦虑 严重程度 dsm-5 craske" href="scale.html?scale=DSM5-GAD-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>广泛性焦虑障碍严重程度量表 (DSM-5 10 题版)</h3>
-          <p>Craske 等编制的 DSM-5 特定障碍严重度量表，全面覆盖认知担忧、自主神经症状、回避及寻求确认行为，输出总分与 0–4 五级均分。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-pd-adult 惊恐障碍 惊恐发作 panic dsm-5" href="scale.html?scale=DSM5-PD-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>惊恐障碍严重程度量表 (DSM-5 成人版)</h3>
-          <p>评估过去 7 天内突发性惊恐发作、对再次发作的预期恐惧、濒死/失控念头、躯体反应与回避保护行为的 10 题标准化量表。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-ag-adult 场所恐惧症 广场恐惧 agoraphobia dsm-5" href="scale.html?scale=DSM5-AG-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>场所恐惧症严重程度量表 (DSM-5 成人版)</h3>
-          <p>聚焦人群、公共场合、公共交通或独自远行等场所恐惧情境下的惊恐感、躯体症状、提前离场与回避程度（10 题五级均分评定）。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-sp-adult 特定恐惧症 密闭 飞行 动物 恐高 晕血 dsm-5" href="scale.html?scale=DSM5-SP-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>特定恐惧症严重程度量表 (DSM-5 成人版)</h3>
-          <p>针对密闭/飞行、动物昆虫、高处/水、血液注射或窒息呕吐等特定恐惧对象，定量评估过去 7 天内的恐惧强度、躯体唤醒与回避拖延。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-sad-adult 分离焦虑 成人分离焦虑 dsm-5" href="scale.html?scale=DSM5-SAD-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>分离焦虑障碍严重程度量表 (DSM-5 成人版)</h3>
-          <p>评估成年人在离开家或与重要依恋对象分离时的突发性惊慌、灾难化担忧、躯体紧绷与回避行为（10 题，输出总分与 0–4 五级均分）。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-3" data-category="焦虑、惊恐与恐惧" data-outline-item data-outline-always="true" data-outline-label="焦虑、惊恐与恐惧">
+      <div class="section-bar">
+        <h2>焦虑、惊恐与恐惧</h2>
+        <span class="page-header-meta cat-count">9 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="GAD-7" data-category="焦虑、惊恐与恐惧" data-mode="self" data-keywords="gad-7 gad7 广泛性焦虑">
+          <div><span class="code-tag">GAD-7</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=GAD-7">广泛性焦虑障碍量表 (GAD-7)</a></div>
+            <div class="sub-desc">国际公认的 7 题焦虑快速筛查工具，评估个体在过去两周内经历的过度担忧、紧张坐立不安与预期恐惧水平。</div>
+          </div>
+          <div class="count-cell">7 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=GAD-7">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SAS" data-category="焦虑、惊恐与恐惧" data-mode="self" data-keywords="sas 焦虑自评量表 zung">
+          <div><span class="code-tag">SAS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SAS">焦虑自评量表 (SAS)</a></div>
+            <div class="sub-desc">Zung 编制的 20 题焦虑自评工具，包含 5 道反向题与标准分转换模型，兼顾主观焦虑感与植物神经躯体反应。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SAS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="HAMA" data-category="焦虑、惊恐与恐惧" data-mode="clinician" data-keywords="hama 汉密尔顿焦虑 他评">
+          <div><span class="code-tag">HAMA</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=HAMA">汉密尔顿焦虑量表 (HAMA)</a><span class="badge-row"><span class="badge badge-clinician">临床他评</span></span></div>
+            <div class="sub-desc">由 Hamilton 编制的 14 项临床他评量表，区分精神性焦虑因子与躯体性焦虑因子，用于辅助判断焦虑障碍严重度与药物疗效。</div>
+          </div>
+          <div class="count-cell">14 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=HAMA">他评录入</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PROMIS-Anx-7a" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="promis-anx-7a promis 焦虑 简表 level2 dsm-5 t分">
+          <div><span class="code-tag">PROMIS-Anx-7a</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PROMIS-Anx-7a">PROMIS 情绪痛苦—焦虑简表 (7 题成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">APA DSM-5-TR 二级焦虑评估量表（PROMIS Short Form 7a），评估过去 7 天内害怕、紧张、担忧与心神不宁的严重程度，自动换算官方标准 T 分。</div>
+          </div>
+          <div class="count-cell">7 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PROMIS-Anx-7a">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-GAD-Adult" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-gad-adult 广泛性焦虑 严重程度 dsm-5 craske">
+          <div><span class="code-tag">DSM5-GAD-Adult</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-GAD-Adult">广泛性焦虑障碍严重程度量表 (DSM-5 10 题版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">Craske 等编制的 DSM-5 特定障碍严重度量表，全面覆盖认知担忧、自主神经症状、回避及寻求确认行为，输出总分与 0–4 五级均分。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-GAD-Adult">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-PD-Adult" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-pd-adult 惊恐障碍 惊恐发作 panic dsm-5">
+          <div><span class="code-tag">DSM5-PD-Adult</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-PD-Adult">惊恐障碍严重程度量表 (DSM-5 成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">评估过去 7 天内突发性惊恐发作、对再次发作的预期恐惧、濒死/失控念头、躯体反应与回避保护行为的 10 题标准化量表。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-PD-Adult">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-AG-Adult" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-ag-adult 场所恐惧症 广场恐惧 agoraphobia dsm-5">
+          <div><span class="code-tag">DSM5-AG-Adult</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-AG-Adult">场所恐惧症严重程度量表 (DSM-5 成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">聚焦人群、公共场合、公共交通或独自远行等场所恐惧情境下的惊恐感、躯体症状、提前离场与回避程度（10 题五级均分评定）。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-AG-Adult">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-SP-Adult" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-sp-adult 特定恐惧症 密闭 飞行 动物 恐高 晕血 dsm-5">
+          <div><span class="code-tag">DSM5-SP-Adult</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-SP-Adult">特定恐惧症严重程度量表 (DSM-5 成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">针对密闭/飞行、动物昆虫、高处/水、血液注射或窒息呕吐等特定恐惧对象，定量评估过去 7 天内的恐惧强度、躯体唤醒与回避拖延。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-SP-Adult">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-SAD-Adult" data-category="焦虑、惊恐与恐惧" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-sad-adult 分离焦虑 成人分离焦虑 dsm-5">
+          <div><span class="code-tag">DSM5-SAD-Adult</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-SAD-Adult">分离焦虑障碍严重程度量表 (DSM-5 成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">评估成年人在离开家或与重要依恋对象分离时的突发性惊慌、灾难化担忧、躯体紧绷与回避行为（10 题，输出总分与 0–4 五级均分）。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-SAD-Adult">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 4. 社交焦虑 (4) -->
-    <section class="category" data-category="社交焦虑">
-      <h2><span>社交焦虑</span><span class="cat-count">4 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="社交焦虑" data-mode="self" data-keywords="sad 社交回避及苦恼 社交焦虑" href="scale.html?scale=SAD">
-          <h3>社交回避及苦恼量表 (SAD)</h3>
-          <p>Watson 与 Friend 编制的 28 题是非评估，分别测量社交场合中的主观痛苦情绪（社交苦恼）与实际退缩行为（社交回避）。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="社交焦虑" data-mode="self" data-keywords="sias 社交互动焦虑 社交" href="scale.html?scale=SIAS">
-          <h3>社交互动焦虑量表 (SIAS)</h3>
-          <p>聚焦在双方交谈、聚会与日常人际互动过程中体验到的紧张与不自在，常与 SPS 配对用于区分互动型与观察型社交焦虑。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="社交焦虑" data-mode="self" data-keywords="sps 社交恐惧 社交焦虑 被观察" href="scale.html?scale=SPS">
-          <h3>社交恐惧量表 (SPS)</h3>
-          <p>评估个体在他人注视下执行日常动作（如当众书写、进食、发言或排队）时担心暴露窘态或受审视的恐惧程度。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="社交焦虑" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-socad-adult 社交焦虑障碍 社交恐惧 严重程度 dsm-5" href="scale.html?scale=DSM5-SocAD-Adult">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>社交焦虑障碍严重程度量表 (DSM-5 成人版)</h3>
-          <p>DSM-5-TR 官方 10 题社交焦虑严重度追踪量表，评估过去 7 天内社交场合的羞辱/拒绝担忧、躯体反应、提前离场与回避准备行为。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-4" data-category="社交焦虑" data-outline-item data-outline-always="true" data-outline-label="社交焦虑">
+      <div class="section-bar">
+        <h2>社交焦虑</h2>
+        <span class="page-header-meta cat-count">4 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SAD" data-category="社交焦虑" data-mode="self" data-keywords="sad 社交回避及苦恼 社交焦虑">
+          <div><span class="code-tag">SAD</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SAD">社交回避及苦恼量表 (SAD)</a></div>
+            <div class="sub-desc">Watson 与 Friend 编制的 28 题是非评估，分别测量社交场合中的主观痛苦情绪（社交苦恼）与实际退缩行为（社交回避）。</div>
+          </div>
+          <div class="count-cell">28 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SAD">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SIAS" data-category="社交焦虑" data-mode="self" data-keywords="sias 社交互动焦虑 社交">
+          <div><span class="code-tag">SIAS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SIAS">社交互动焦虑量表 (SIAS)</a></div>
+            <div class="sub-desc">聚焦在双方交谈、聚会与日常人际互动过程中体验到的紧张与不自在，常与 SPS 配对用于区分互动型与观察型社交焦虑。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SIAS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SPS" data-category="社交焦虑" data-mode="self" data-keywords="sps 社交恐惧 社交焦虑 被观察">
+          <div><span class="code-tag">SPS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SPS">社交恐惧量表 (SPS)</a></div>
+            <div class="sub-desc">评估个体在他人注视下执行日常动作（如当众书写、进食、发言或排队）时担心暴露窘态或受审视的恐惧程度。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SPS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DSM5-SocAD-Adult" data-category="社交焦虑" data-mode="self" data-dsm5tr="true" data-keywords="dsm5-socad-adult 社交焦虑障碍 社交恐惧 严重程度 dsm-5">
+          <div><span class="code-tag">DSM5-SocAD-Adult</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DSM5-SocAD-Adult">社交焦虑障碍严重程度量表 (DSM-5 成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">DSM-5-TR 官方 10 题社交焦虑严重度追踪量表，评估过去 7 天内社交场合的羞辱/拒绝担忧、躯体反应、提前离场与回避准备行为。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-SocAD-Adult">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 5. 强迫相关 (4) -->
-    <section class="category" data-category="强迫相关">
-      <h2><span>强迫相关</span><span class="cat-count">4 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="强迫相关" data-mode="clinician" data-keywords="ybocs y-bocs 耶鲁布朗 强迫症 他评" href="scale.html?scale=Y-BOCS">
-          <div class="card-badges"><span class="badge badge-clinician">临床他评</span></div>
-          <h3>耶鲁—布朗强迫量表 (Y-BOCS)</h3>
-          <p>临床强迫症严重程度评估的黄金标准他评量表（10 题核心计分），分别评定强迫思维与强迫行为的时间占用、干扰及控制能力。</p>
-          <span class="start">进入他评录入</span>
-        </a>
-        <a class="scale-card" data-category="强迫相关" data-mode="self" data-keywords="oci-r ocir 强迫症状 强迫症" href="scale.html?scale=OCI-R">
-          <h3>强迫症状问卷修订版 (OCI-R)</h3>
-          <p>Foa 等编制的 18 题简版自评，输出清洗、强迫思维、囤积、排序、检查与精神中和六大症状维度剖面及 21 分筛查参考。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="强迫相关" data-mode="self" data-keywords="obq-44 obq44 强迫信念 认知" href="scale.html?scale=OBQ-44">
-          <h3>强迫信念问卷 44 项版 (OBQ-44)</h3>
-          <p>由国际强迫认知工作组（OCCWG）编制，剖析责任感与危险高估、完美主义与确定性需求、思维重要性与控制三大深层强迫认知。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="强迫相关" data-mode="self" data-dsm5tr="true" data-keywords="foci-b foci 佛罗里达强迫 重复思维 行为 level2 dsm-5" href="scale.html?scale=FOCI-B">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>重复思维与行为严重度量表 (FOCI Part B)</h3>
-          <p>改编自佛罗里达强迫问卷严重度分量表（APA DSM-5-TR 二级量表），5 题直击时间占用、痛苦、失控、回避与功能干扰（>= 8 分提示进一步 OCD 评估）。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-5" data-category="强迫相关" data-outline-item data-outline-always="true" data-outline-label="强迫相关">
+      <div class="section-bar">
+        <h2>强迫相关</h2>
+        <span class="page-header-meta cat-count">4 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="Y-BOCS" data-category="强迫相关" data-mode="clinician" data-keywords="ybocs y-bocs 耶鲁布朗 强迫症 他评">
+          <div><span class="code-tag">Y-BOCS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=Y-BOCS">耶鲁—布朗强迫量表 (Y-BOCS)</a><span class="badge-row"><span class="badge badge-clinician">临床他评</span></span></div>
+            <div class="sub-desc">临床强迫症严重程度评估的黄金标准他评量表（10 题核心计分），分别评定强迫思维与强迫行为的时间占用、干扰及控制能力。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=Y-BOCS">他评录入</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="OCI-R" data-category="强迫相关" data-mode="self" data-keywords="oci-r ocir 强迫症状 强迫症">
+          <div><span class="code-tag">OCI-R</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=OCI-R">强迫症状问卷修订版 (OCI-R)</a></div>
+            <div class="sub-desc">Foa 等编制的 18 题简版自评，输出清洗、强迫思维、囤积、排序、检查与精神中和六大症状维度剖面及 21 分筛查参考。</div>
+          </div>
+          <div class="count-cell">18 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=OCI-R">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="OBQ-44" data-category="强迫相关" data-mode="self" data-keywords="obq-44 obq44 强迫信念 认知">
+          <div><span class="code-tag">OBQ-44</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=OBQ-44">强迫信念问卷 44 项版 (OBQ-44)</a></div>
+            <div class="sub-desc">由国际强迫认知工作组（OCCWG）编制，剖析责任感与危险高估、完美主义与确定性需求、思维重要性与控制三大深层强迫认知。</div>
+          </div>
+          <div class="count-cell">44 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=OBQ-44">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="FOCI-B" data-category="强迫相关" data-mode="self" data-dsm5tr="true" data-keywords="foci-b foci 佛罗里达强迫 重复思维 行为 level2 dsm-5">
+          <div><span class="code-tag">FOCI-B</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=FOCI-B">重复思维与行为严重度量表 (FOCI Part B)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">改编自佛罗里达强迫问卷严重度分量表（APA DSM-5-TR 二级量表），5 题直击时间占用、痛苦、失控、回避与功能干扰（>= 8 分提示进一步 OCD 评估）。</div>
+          </div>
+          <div class="count-cell">5 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=FOCI-B">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 6. 创伤、应激与解离 (4) -->
-    <section class="category" data-category="创伤、应激与解离">
-      <h2><span>创伤、应激与解离</span><span class="cat-count">4 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="创伤、应激与解离" data-mode="self" data-keywords="pcl-5 pcl5 ptsd 创伤后应激障碍 dsm-5" href="scale.html?scale=PCL-5">
-          <h3>DSM-5 创伤后应激障碍检查表 (PCL-5)</h3>
-          <p>对应 DSM-5 B/C/D/E 四大 PTSD 症状群（闯入、回避、认知心境负性改变、警觉唤醒增高），美国国家 PTSD 中心公有领域标准自评。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="创伤、应激与解离" data-mode="self" data-dsm5tr="true" data-keywords="nsesss-ptsd nsess 创伤后应激 ptsd 简版 dsm-5" href="scale.html?scale=NSESSS-PTSD">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>创伤后应激症状严重程度量表 (NSESSS-PTSD)</h3>
-          <p>Kilpatrick 等编制的 9 题 DSM-5-TR 简版 PTSD 严重度追踪工具，聚焦过去 7 天内闪回、回避、负性情绪与高警觉唤醒水平。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="创伤、应激与解离" data-mode="self" data-dsm5tr="true" data-keywords="nsesss-asd nsess 急性应激 asd 创伤 dsm-5" href="scale.html?scale=NSESSS-ASD">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>急性应激症状严重程度量表 (NSESSS-ASD)</h3>
-          <p>DSM-5-TR 官方 7 题急性应激症状简版量表，评估极端应激事件后过去 7 天内的闪回、疏离感、回避与惊跳激惹严重度。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="创伤、应激与解离" data-mode="self" data-dsm5tr="true" data-keywords="des-b desb 解离 人格解体 现实解体 dsm-5" href="scale.html?scale=DES-B">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>简明解离体验量表 (DES-B 修订版)</h3>
-          <p>Dalenberg 与 Carlson 编制的 8 题 DSM-5-TR 解离症状快速自评（基于美国联邦资助公有领域版本），评估过去 7 天内不真实感、遗忘与身份疏离体验。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-6" data-category="创伤、应激与解离" data-outline-item data-outline-always="true" data-outline-label="创伤、应激与解离">
+      <div class="section-bar">
+        <h2>创伤、应激与解离</h2>
+        <span class="page-header-meta cat-count">4 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PCL-5" data-category="创伤、应激与解离" data-mode="self" data-keywords="pcl-5 pcl5 ptsd 创伤后应激障碍 dsm-5">
+          <div><span class="code-tag">PCL-5</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PCL-5">DSM-5 创伤后应激障碍检查表 (PCL-5)</a></div>
+            <div class="sub-desc">对应 DSM-5 B/C/D/E 四大 PTSD 症状群（闯入、回避、认知心境负性改变、警觉唤醒增高），美国国家 PTSD 中心公有领域标准自评。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PCL-5">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="NSESSS-PTSD" data-category="创伤、应激与解离" data-mode="self" data-dsm5tr="true" data-keywords="nsesss-ptsd nsess 创伤后应激 ptsd 简版 dsm-5">
+          <div><span class="code-tag">NSESSS-PTSD</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=NSESSS-PTSD">创伤后应激症状严重程度量表 (NSESSS-PTSD)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">Kilpatrick 等编制的 9 题 DSM-5-TR 简版 PTSD 严重度追踪工具，聚焦过去 7 天内闪回、回避、负性情绪与高警觉唤醒水平。</div>
+          </div>
+          <div class="count-cell">9 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=NSESSS-PTSD">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="NSESSS-ASD" data-category="创伤、应激与解离" data-mode="self" data-dsm5tr="true" data-keywords="nsesss-asd nsess 急性应激 asd 创伤 dsm-5">
+          <div><span class="code-tag">NSESSS-ASD</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=NSESSS-ASD">急性应激症状严重程度量表 (NSESSS-ASD)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">DSM-5-TR 官方 7 题急性应激症状简版量表，评估极端应激事件后过去 7 天内的闪回、疏离感、回避与惊跳激惹严重度。</div>
+          </div>
+          <div class="count-cell">7 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=NSESSS-ASD">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="DES-B" data-category="创伤、应激与解离" data-mode="self" data-dsm5tr="true" data-keywords="des-b desb 解离 人格解体 现实解体 dsm-5">
+          <div><span class="code-tag">DES-B</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=DES-B">简明解离体验量表 (DES-B 修订版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">Dalenberg 与 Carlson 编制的 8 题 DSM-5-TR 解离症状快速自评（基于美国联邦资助公有领域版本），评估过去 7 天内不真实感、遗忘与身份疏离体验。</div>
+          </div>
+          <div class="count-cell">8 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DES-B">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 7. 双相谱系 (5) -->
-    <section class="category" data-category="双相谱系">
-      <h2><span>双相谱系</span><span class="cat-count">5 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="双相谱系" data-mode="clinician" data-keywords="ymrs 杨氏躁狂 躁狂 双相 他评" href="scale.html?scale=YMRS">
-          <div class="card-badges"><span class="badge badge-clinician">临床他评</span></div>
-          <h3>杨氏躁狂评定量表 (YMRS)</h3>
-          <p>临床评估躁狂急性期严重度与药效监测的 11 项专业他评量表，第 5、6、8、9 项采用 0–8 双倍加权评分标准。</p>
-          <span class="start">进入他评录入</span>
-        </a>
-        <a class="scale-card" data-category="双相谱系" data-mode="self" data-keywords="hcl-32 hcl32 轻躁狂 双相" href="scale.html?scale=HCL-32">
-          <h3>32 项轻躁狂症状清单 (HCL-32)</h3>
-          <p>Jules Angst 开发的敏感筛查清单，专门识别“精力充沛、思维敏捷期”表现，区分活动精力升高与激惹冒险两个亚因子。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="双相谱系" data-mode="self" data-keywords="mdq 心境障碍问卷 双相" href="scale.html?scale=MDQ">
-          <h3>心境障碍问卷 (MDQ)</h3>
-          <p>经典三条件联合阳性双相筛查工具（13 项躁狂症状 >= 7 项、同一时期共现且导致中重度功能影响），避免单一总分误判。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="双相谱系" data-mode="self" data-keywords="bsds 双相谱系诊断 双相" href="scale.html?scale=BSDS">
-          <h3>双相谱系诊断量表 (BSDS)</h3>
-          <p>Nassir Ghaemi 编制，采用情绪两极周期波动的叙事逐句比对加整体契合度评分，对识别双相 II 型及非典型双相谱系尤为敏感。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="双相谱系" data-mode="self" data-dsm5tr="true" data-keywords="asrm altman 自评躁狂 轻躁狂 level2 dsm-5" href="scale.html?scale=ASRM">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>Altman 自评躁狂量表 (ASRM)</h3>
-          <p>Altman 等（1997）编制并收录于 APA DSM-5-TR 二级躁狂评估，仅 5 组渐进陈述覆盖高涨、自信、少眠、多语与活动增多（总分 0–20，>= 6 分提示高风险）。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-7" data-category="双相谱系" data-outline-item data-outline-always="true" data-outline-label="双相谱系">
+      <div class="section-bar">
+        <h2>双相谱系</h2>
+        <span class="page-header-meta cat-count">5 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="YMRS" data-category="双相谱系" data-mode="clinician" data-keywords="ymrs 杨氏躁狂 躁狂 双相 他评">
+          <div><span class="code-tag">YMRS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=YMRS">杨氏躁狂评定量表 (YMRS)</a><span class="badge-row"><span class="badge badge-clinician">临床他评</span></span></div>
+            <div class="sub-desc">临床评估躁狂急性期严重度与药效监测的 11 项专业他评量表，第 5、6、8、9 项采用 0–8 双倍加权评分标准。</div>
+          </div>
+          <div class="count-cell">11 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=YMRS">他评录入</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="HCL-32" data-category="双相谱系" data-mode="self" data-keywords="hcl-32 hcl32 轻躁狂 双相">
+          <div><span class="code-tag">HCL-32</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=HCL-32">32 项轻躁狂症状清单 (HCL-32)</a></div>
+            <div class="sub-desc">Jules Angst 开发的敏感筛查清单，专门识别“精力充沛、思维敏捷期”表现，区分活动精力升高与激惹冒险两个亚因子。</div>
+          </div>
+          <div class="count-cell">32 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=HCL-32">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="MDQ" data-category="双相谱系" data-mode="self" data-keywords="mdq 心境障碍问卷 双相">
+          <div><span class="code-tag">MDQ</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=MDQ">心境障碍问卷 (MDQ)</a></div>
+            <div class="sub-desc">经典三条件联合阳性双相筛查工具（13 项躁狂症状 >= 7 项、同一时期共现且导致中重度功能影响），避免单一总分误判。</div>
+          </div>
+          <div class="count-cell">15 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=MDQ">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="BSDS" data-category="双相谱系" data-mode="self" data-keywords="bsds 双相谱系诊断 双相">
+          <div><span class="code-tag">BSDS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=BSDS">双相谱系诊断量表 (BSDS)</a></div>
+            <div class="sub-desc">Nassir Ghaemi 编制，采用情绪两极周期波动的叙事逐句比对加整体契合度评分，对识别双相 II 型及非典型双相谱系尤为敏感。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=BSDS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="ASRM" data-category="双相谱系" data-mode="self" data-dsm5tr="true" data-keywords="asrm altman 自评躁狂 轻躁狂 level2 dsm-5">
+          <div><span class="code-tag">ASRM</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=ASRM">Altman 自评躁狂量表 (ASRM)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">Altman 等（1997）编制并收录于 APA DSM-5-TR 二级躁狂评估，仅 5 组渐进陈述覆盖高涨、自信、少眠、多语与活动增多（总分 0–20，>= 6 分提示高风险）。</div>
+          </div>
+          <div class="count-cell">5 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=ASRM">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 8. 睡眠与躯体 (5) -->
-    <section class="category" data-category="睡眠与躯体">
-      <h2><span>睡眠与躯体</span><span class="cat-count">5 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="睡眠与躯体" data-mode="self" data-keywords="ais 阿森斯失眠 失眠 睡眠" href="scale.html?scale=AIS">
-          <h3>阿森斯失眠量表 (AIS)</h3>
-          <p>依据 ICD-10 失眠诊断规范编制的 8 题简明工具，评估过去一个月入睡困难、夜醒、早醒及日间疲劳困倦等睡眠干扰负荷。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="睡眠与躯体" data-mode="self" data-keywords="psqi 匹兹堡睡眠质量指数 睡眠" href="scale.html?scale=PSQI">
-          <h3>匹兹堡睡眠质量指数 (PSQI)</h3>
-          <p>国际睡眠研究最经典的多维睡眠指数，按七个独立成分（睡眠效率、入睡潜伏期、睡眠障碍、安眠药与日间功能）自动合算总分。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="睡眠与躯体" data-mode="self" data-dsm5tr="true" data-keywords="promis-sleep-8b promis 睡眠障碍 简表 level2 dsm-5 t分" href="scale.html?scale=PROMIS-Sleep-8b">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>PROMIS 睡眠障碍简表 (8 题成人版)</h3>
-          <p>APA DSM-5-TR 二级睡眠追踪工具（PROMIS Short Form 8b），内置 4 道正向题自动反向校准，按官方常模换算标准化 T 分与分级。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="睡眠与躯体" data-mode="self" data-keywords="sss 躯体化症状 心身 心内科" href="scale.html?scale=SSS">
-          <h3>躯体化症状自评量表 (SSS)</h3>
-          <p>毛家亮教授等专为综合医院心身症状筛查验证的 20 题量表，剖析躯体化症状、焦虑、抑郁及焦虑抑郁混合四重维度。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="睡眠与躯体" data-mode="self" data-dsm5tr="true" data-keywords="phq-15 phq15 躯体症状 躯体化 level2 dsm-5" href="scale.html?scale=PHQ-15">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>患者健康问卷躯体症状量表 (PHQ-15)</h3>
-          <p>Kroenke 与 Spitzer 编制的 15 题经典躯体症状负担筛查量表（APA DSM-5-TR 二级量表），涵盖疼痛、胃肠、心肺与疲乏睡眠四类常见不适。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-8" data-category="睡眠与躯体" data-outline-item data-outline-always="true" data-outline-label="睡眠与躯体">
+      <div class="section-bar">
+        <h2>睡眠与躯体</h2>
+        <span class="page-header-meta cat-count">5 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="AIS" data-category="睡眠与躯体" data-mode="self" data-keywords="ais 阿森斯失眠 失眠 睡眠">
+          <div><span class="code-tag">AIS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=AIS">阿森斯失眠量表 (AIS)</a></div>
+            <div class="sub-desc">依据 ICD-10 失眠诊断规范编制的 8 题简明工具，评估过去一个月入睡困难、夜醒、早醒及日间疲劳困倦等睡眠干扰负荷。</div>
+          </div>
+          <div class="count-cell">8 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=AIS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PSQI" data-category="睡眠与躯体" data-mode="self" data-keywords="psqi 匹兹堡睡眠质量指数 睡眠">
+          <div><span class="code-tag">PSQI</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PSQI">匹兹堡睡眠质量指数 (PSQI)</a></div>
+            <div class="sub-desc">国际睡眠研究最经典的多维睡眠指数，按七个独立成分（睡眠效率、入睡潜伏期、睡眠障碍、安眠药与日间功能）自动合算总分。</div>
+          </div>
+          <div class="count-cell">18 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PSQI">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PROMIS-Sleep-8b" data-category="睡眠与躯体" data-mode="self" data-dsm5tr="true" data-keywords="promis-sleep-8b promis 睡眠障碍 简表 level2 dsm-5 t分">
+          <div><span class="code-tag">PROMIS-Sleep-8b</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PROMIS-Sleep-8b">PROMIS 睡眠障碍简表 (8 题成人版)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">APA DSM-5-TR 二级睡眠追踪工具（PROMIS Short Form 8b），内置 4 道正向题自动反向校准，按官方常模换算标准化 T 分与分级。</div>
+          </div>
+          <div class="count-cell">8 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PROMIS-Sleep-8b">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="SSS" data-category="睡眠与躯体" data-mode="self" data-keywords="sss 躯体化症状 心身 心内科">
+          <div><span class="code-tag">SSS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=SSS">躯体化症状自评量表 (SSS)</a></div>
+            <div class="sub-desc">毛家亮教授等专为综合医院心身症状筛查验证的 20 题量表，剖析躯体化症状、焦虑、抑郁及焦虑抑郁混合四重维度。</div>
+          </div>
+          <div class="count-cell">20 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SSS">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PHQ-15" data-category="睡眠与躯体" data-mode="self" data-dsm5tr="true" data-keywords="phq-15 phq15 躯体症状 躯体化 level2 dsm-5">
+          <div><span class="code-tag">PHQ-15</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PHQ-15">患者健康问卷躯体症状量表 (PHQ-15)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">Kroenke 与 Spitzer 编制的 15 题经典躯体症状负担筛查量表（APA DSM-5-TR 二级量表），涵盖疼痛、胃肠、心肺与疲乏睡眠四类常见不适。</div>
+          </div>
+          <div class="count-cell">15 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PHQ-15">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 9. 物质使用 (1) -->
-    <section class="category" data-category="物质使用">
-      <h2><span>物质使用</span><span class="cat-count">1 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="物质使用" data-mode="self" data-dsm5tr="true" data-keywords="nida-assist nida assist 物质使用 处方药 成瘾 level2 dsm-5" href="scale.html?scale=NIDA-ASSIST">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>物质与处方药非医疗使用筛查量表 (NIDA-Modified ASSIST)</h3>
-          <p>美国国家药物滥用研究所（NIDA）修订并收入 APA DSM-5-TR 二级评估的 10 类物质筛查工具，逐项独立评估处方镇痛/兴奋/镇静剂及非医疗物质近两周使用风险。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-9" data-category="物质使用" data-outline-item data-outline-always="true" data-outline-label="物质使用">
+      <div class="section-bar">
+        <h2>物质使用</h2>
+        <span class="page-header-meta cat-count">1 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="NIDA-ASSIST" data-category="物质使用" data-mode="self" data-dsm5tr="true" data-keywords="nida-assist nida assist 物质使用 处方药 成瘾 level2 dsm-5">
+          <div><span class="code-tag">NIDA-ASSIST</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=NIDA-ASSIST">物质与处方药非医疗使用筛查量表 (NIDA-Modified ASSIST)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">美国国家药物滥用研究所（NIDA）修订并收入 APA DSM-5-TR 二级评估的 10 类物质筛查工具，逐项独立评估处方镇痛/兴奋/镇静剂及非医疗物质近两周使用风险。</div>
+          </div>
+          <div class="count-cell">10 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=NIDA-ASSIST">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 10. 人格与职业倾向 (5) -->
-    <section class="category" data-category="人格与职业倾向">
-      <h2><span>人格与职业倾向</span><span class="cat-count">5 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-dsm5tr="true" data-keywords="pid-5-bf pid5bf 人格障碍 替代模型 ampd 25题 dsm-5" href="scale.html?scale=PID-5-BF">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>DSM-5 人格特质量表简版 (PID-5-BF, 25 题)</h3>
-          <p>Krueger 等编制的 DSM-5 替代人格障碍模型（AMPD）25 题快速筛查版，输出负性情绪、疏离、对抗、去抑制与精神病性五大病理性人格特质维度均分。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-dsm5tr="true" data-keywords="pid-5-full pid5 人格障碍 完整版 220题 25特质面 ampd dsm-5" href="scale.html?scale=PID-5-Full">
-          <div class="card-badges"><span class="badge badge-dsm">DSM-5-TR 收录</span></div>
-          <h3>DSM-5 人格特质量表完整版 (PID-5, 220 题)</h3>
-          <p>APA 官方 220 题完整深度版（含 16 道反向计分题自动校准），严格按 APA 三元组计分手册输出全部 25 个下位特质面与五大高阶人格维度剖面。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="big-five bigfive ipip-50 大五人格 人格" href="scale.html?scale=Big-Five">
-          <h3>大五人格量表 (Big Five)</h3>
-          <p>Goldberg 公共领域 50 题大五人格因子标记问卷，提供外向性、宜人性、尽责性、情绪稳定性与开放性五维正反向校准剖面。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="onet-ip holland riasec 霍兰德 职业兴趣" href="scale.html?scale=ONET-IP">
-          <h3>霍兰德职业兴趣测验 (RIASEC)</h3>
-          <p>基于美国劳工部 O*NET 标准短版职业兴趣框架（CC BY 4.0），精准测算 RIASEC 六维得分并生成三字母霍兰德职业兴趣代码。</p>
-          <span class="start">开始评估</span>
-        </a>
-        <a class="scale-card" data-category="人格与职业倾向" data-mode="self" data-keywords="enneagram enneagram-open 九型人格 翼型" href="scale.html?scale=Enneagram-Open">
-          <h3>九型人格量表 (Enneagram)</h3>
-          <p>依据 Riso-Hudson 核心恐惧与核心动机理论编制的 36 题量表，完整呈现 1–9 号得分分布、主型判定与相邻主导侧翼（Wing）。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-10" data-category="人格与职业倾向" data-outline-item data-outline-always="true" data-outline-label="人格与职业倾向">
+      <div class="section-bar">
+        <h2>人格与职业倾向</h2>
+        <span class="page-header-meta cat-count">5 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PID-5-BF" data-category="人格与职业倾向" data-mode="self" data-dsm5tr="true" data-keywords="pid-5-bf pid5bf 人格障碍 替代模型 ampd 25题 dsm-5">
+          <div><span class="code-tag">PID-5-BF</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PID-5-BF">DSM-5 人格特质量表简版 (PID-5-BF, 25 题)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">Krueger 等编制的 DSM-5 替代人格障碍模型（AMPD）25 题快速筛查版，输出负性情绪、疏离、对抗、去抑制与精神病性五大病理性人格特质维度均分。</div>
+          </div>
+          <div class="count-cell">25 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PID-5-BF">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="PID-5-Full" data-category="人格与职业倾向" data-mode="self" data-dsm5tr="true" data-keywords="pid-5-full pid5 人格障碍 完整版 220题 25特质面 ampd dsm-5">
+          <div><span class="code-tag">PID-5-Full</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=PID-5-Full">DSM-5 人格特质量表完整版 (PID-5, 220 题)</a><span class="badge-row"><span class="badge badge-dsm">DSM-5-TR 收录</span></span></div>
+            <div class="sub-desc">APA 官方 220 题完整深度版（含 16 道反向计分题自动校准），严格按 APA 三元组计分手册输出全部 25 个下位特质面与五大高阶人格维度剖面。</div>
+          </div>
+          <div class="count-cell">220 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=PID-5-Full">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="Big-Five" data-category="人格与职业倾向" data-mode="self" data-keywords="big-five bigfive ipip-50 大五人格 人格">
+          <div><span class="code-tag">Big-Five</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=Big-Five">大五人格量表 (Big Five)</a></div>
+            <div class="sub-desc">Goldberg 公共领域 50 题大五人格因子标记问卷，提供外向性、宜人性、尽责性、情绪稳定性与开放性五维正反向校准剖面。</div>
+          </div>
+          <div class="count-cell">50 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=Big-Five">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="ONET-IP" data-category="人格与职业倾向" data-mode="self" data-keywords="onet-ip holland riasec 霍兰德 职业兴趣">
+          <div><span class="code-tag">ONET-IP</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=ONET-IP">霍兰德职业兴趣测验 (RIASEC)</a></div>
+            <div class="sub-desc">基于美国劳工部 O*NET 标准短版职业兴趣框架（CC BY 4.0），精准测算 RIASEC 六维得分并生成三字母霍兰德职业兴趣代码。</div>
+          </div>
+          <div class="count-cell">30 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=ONET-IP">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="Enneagram-Open" data-category="人格与职业倾向" data-mode="self" data-keywords="enneagram enneagram-open 九型人格 翼型">
+          <div><span class="code-tag">Enneagram-Open</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=Enneagram-Open">九型人格量表 (Enneagram)</a></div>
+            <div class="sub-desc">依据 Riso-Hudson 核心恐惧与核心动机理论编制的 36 题量表，完整呈现 1–9 号得分分布、主型判定与相邻主导侧翼（Wing）。</div>
+          </div>
+          <div class="count-cell">36 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=Enneagram-Open">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 11. 情绪智力 (1) -->
-    <section class="category" data-category="情绪智力">
-      <h2><span>情绪智力</span><span class="cat-count">1 项</span></h2>
-      <div class="grid">
-        <a class="scale-card" data-category="情绪智力" data-mode="self" data-keywords="eis schutte 情绪智力 情商 eq" href="scale.html?scale=EIS">
-          <h3>情绪智力量表 (Schutte EIS 33 题)</h3>
-          <p>Schutte 等（1998）编制的情绪智力自评量表，涵盖情绪知觉、自我调控、他人理解及情绪利用四个核心能力维度。</p>
-          <span class="start">开始评估</span>
-        </a>
+    <section class="section-block category" id="cat-11" data-category="情绪智力" data-outline-item data-outline-always="true" data-outline-label="情绪智力">
+      <div class="section-bar">
+        <h2>情绪智力</h2>
+        <span class="page-header-meta cat-count">1 项</span>
+      </div>
+      <div class="list-table">
+        <div class="list-row list-row--head grid-scales-table">
+          <span>代码</span>
+          <span>量表名称与适用说明</span>
+          <span>题数</span>
+          <span style="text-align:right;">操作</span>
+        </div>
+        <div class="list-row grid-scales-table scale-row" data-scale-key="EIS" data-category="情绪智力" data-mode="self" data-keywords="eis schutte 情绪智力 情商 eq">
+          <div><span class="code-tag">EIS</span></div>
+          <div>
+            <div class="row-title-line"><a class="row-title" href="scale.html?scale=EIS">情绪智力量表 (Schutte EIS 33 题)</a></div>
+            <div class="sub-desc">Schutte 等（1998）编制的情绪智力自评量表，涵盖情绪知觉、自我调控、他人理解及情绪利用四个核心能力维度。</div>
+          </div>
+          <div class="count-cell">33 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=EIS">开始评估</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -709,18 +725,19 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
     </div>
   </main>
 
-  <footer>
+  <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 
 <script>
 (function () {
-  const cards = Array.from(document.querySelectorAll('.scale-card'));
+  const rows = Array.from(document.querySelectorAll('.scale-row'));
   const sections = Array.from(document.querySelectorAll('section.category'));
-  const catBtns = Array.from(document.querySelectorAll('.cat-filters .filter-btn'));
-  const modeBtns = Array.from(document.querySelectorAll('.mode-filters .filter-btn[data-mode]'));
+  const catBtns = Array.from(document.querySelectorAll('.cat-filters .filter-tab'));
+  const modeBtns = Array.from(document.querySelectorAll('.filter-tab[data-mode]'));
   const dsmOnlyBtn = document.getElementById('dsmOnlyBtn');
   const searchInput = document.getElementById('scaleSearch');
   const resultMeta = document.getElementById('resultMeta');
@@ -731,29 +748,31 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
   let dsmOnly = false;
   let query = '';
 
-  // 检索文本只取卡片静态内容，排除本地缓存动态注入的「已完成」徽标与上次结果摘要，
-  // 避免按上次测评的严重度文字（如“抑郁”“重度”）误命中无关量表
-  const haystacks = new Map(cards.map(card => {
-    const clone = card.cloneNode(true);
-    clone.querySelectorAll('.badge-done, .card-last-meta').forEach(el => el.remove());
-    return [card, (clone.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase()];
+  const haystacks = new Map(rows.map((row) => {
+    const clone = row.cloneNode(true);
+    clone.querySelectorAll('.badge-done, .btn-last-toggle').forEach((el) => el.remove());
+    return [row, (clone.textContent + ' ' + (row.dataset.keywords || '')).toLowerCase()];
   }));
 
   function applyFilters() {
     let visibleCount = 0;
-    cards.forEach(card => {
-      const matchCat = activeCat === '全部量表' || card.dataset.category === activeCat;
-      const matchMode = activeMode === 'all' || card.dataset.mode === activeMode;
-      const matchDsm = !dsmOnly || card.dataset.dsm5tr === 'true';
-      const haystack = haystacks.get(card) || '';
+    rows.forEach((row) => {
+      const matchCat = activeCat === '全部量表' || row.dataset.category === activeCat;
+      const matchMode = activeMode === 'all' || row.dataset.mode === activeMode;
+      const matchDsm = !dsmOnly || row.dataset.dsm5tr === 'true';
+      const haystack = haystacks.get(row) || '';
       const matchQuery = !query || haystack.includes(query);
       const show = matchCat && matchMode && matchDsm && matchQuery;
-      card.classList.toggle('hidden', !show);
+      row.classList.toggle('hidden', !show);
+      const drawer = row.nextElementSibling;
+      if (drawer && drawer.classList.contains('history-drawer') && !show) {
+        drawer.classList.remove('open');
+      }
       if (show) visibleCount += 1;
     });
 
-    sections.forEach(sec => {
-      const visibleInSec = sec.querySelectorAll('.scale-card:not(.hidden)').length;
+    sections.forEach((sec) => {
+      const visibleInSec = sec.querySelectorAll('.scale-row:not(.hidden)').length;
       sec.classList.toggle('hidden', visibleInSec === 0);
       const countEl = sec.querySelector('.cat-count');
       if (countEl) countEl.textContent = visibleInSec + ' 项';
@@ -763,22 +782,24 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
     if (emptyState) emptyState.classList.toggle('visible', visibleCount === 0);
   }
 
-  catBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activeCat = btn.dataset.cat;
-      catBtns.forEach(b => {
-        const isOn = b === btn;
-        b.classList.toggle('active', isOn);
-        b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-      });
-      applyFilters();
+  function setCategoryFilter(cat) {
+    activeCat = cat;
+    catBtns.forEach((b) => {
+      const isOn = b.dataset.cat === cat;
+      b.classList.toggle('active', isOn);
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     });
+    applyFilters();
+  }
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setCategoryFilter(btn.dataset.cat));
   });
 
-  modeBtns.forEach(btn => {
+  modeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeMode = btn.dataset.mode;
-      modeBtns.forEach(b => {
+      modeBtns.forEach((b) => {
         const isOn = b === btn;
         b.classList.toggle('active', isOn);
         b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
@@ -803,22 +824,12 @@ footer { border-top: 1px solid rgba(241,237,225,.1); padding: 2.2rem; display: f
     });
   }
 
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!canHover || reducedMotion) return;
-
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--mx', ((nx + 0.5) * 100) + '%');
-      card.style.setProperty('--my', ((ny + 0.5) * 100) + '%');
-      card.style.transform = `perspective(900px) rotateX(${-ny * 5}deg) rotateY(${nx * 6}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-    });
+  // 侧边栏页面详情点击某个分类时，若当前筛选隐藏了该分类则自动切回全部类别
+  window.addEventListener('isx:outline-category', (ev) => {
+    const targetCat = ev.detail && ev.detail.category;
+    if (targetCat && activeCat !== '全部量表' && activeCat !== targetCat) {
+      setCategoryFilter('全部量表');
+    }
   });
 })();
 </script>
@@ -834,7 +845,7 @@ const historySection = document.getElementById('localHistorySection');
 const historyCount = document.getElementById('localHistoryCount');
 const historyList = document.getElementById('localHistoryList');
 const clearAllBtn = document.getElementById('clearAllHistoryBtn');
-const scaleCards = Array.from(document.querySelectorAll('.scale-card'));
+const scaleRows = Array.from(document.querySelectorAll('.scale-row'));
 
 let clearConfirmTimer = null;
 
@@ -850,16 +861,6 @@ function formatRecordDate(rec) {
   return '近期';
 }
 
-function getCardScaleKey(card) {
-  try {
-    const href = card.getAttribute('href') || '';
-    const u = new URL(href, window.location.href);
-    return (u.searchParams.get('scale') || '').trim();
-  } catch (_) {
-    return '';
-  }
-}
-
 function resetClearConfirm() {
   if (clearConfirmTimer) {
     clearTimeout(clearConfirmTimer);
@@ -872,7 +873,6 @@ function resetClearConfirm() {
 }
 
 function restoreHistoryFocus(idx) {
-  // 删除按钮随列表重绘被移除，将键盘焦点转移到相邻记录或检索框，避免焦点丢失到页面顶部
   const delBtns = historyList ? historyList.querySelectorAll('.history-del-btn') : [];
   if (delBtns.length > 0) {
     delBtns[Math.min(Math.max(idx, 0), delBtns.length - 1)].focus();
@@ -897,17 +897,15 @@ function renderLocalHistory() {
       historyCount.textContent = `${records.length} 项`;
       records.forEach((rec) => {
         const item = document.createElement('div');
-        item.className = 'history-item';
+        item.className = 'list-row grid-local-history';
 
         const info = document.createElement('div');
-        info.className = 'history-info';
-
         const nameEl = document.createElement('div');
-        nameEl.className = 'history-name';
+        nameEl.className = 'row-title';
         nameEl.textContent = rec.scaleName || rec.scaleKey;
 
         const metaEl = document.createElement('div');
-        metaEl.className = 'history-meta';
+        metaEl.className = 'sub-desc mono';
         const parts = [`${formatRecordDate(rec)}`];
         if (Number.isFinite(rec.totalScore)) parts.push(`总分 ${rec.totalScore}`);
         if (rec.severity) parts.push(rec.severity);
@@ -917,16 +915,16 @@ function renderLocalHistory() {
         info.appendChild(metaEl);
 
         const actions = document.createElement('div');
-        actions.className = 'history-actions';
+        actions.className = 'action-group';
 
         const viewLink = document.createElement('a');
-        viewLink.className = 'history-view-btn';
+        viewLink.className = 'btn btn--ghost';
         viewLink.href = `scale.html?scale=${encodeURIComponent(rec.scaleKey)}&view=last`;
-        viewLink.textContent = '查看上次报告';
+        viewLink.textContent = '查看报告';
 
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
-        delBtn.className = 'history-del-btn';
+        delBtn.className = 'btn btn--ghost btn--danger history-del-btn';
         delBtn.textContent = '删除';
         delBtn.setAttribute('aria-label', `删除 ${rec.scaleName || rec.scaleKey} 本地记录`);
         delBtn.addEventListener('click', () => {
@@ -946,45 +944,84 @@ function renderLocalHistory() {
     }
   }
 
-  // 同步更新目录卡片的「已完成」徽章与上次摘要
-  scaleCards.forEach((card) => {
-    const existingBadge = card.querySelector('.badge-done');
-    if (existingBadge) existingBadge.remove();
-    const existingMeta = card.querySelector('.card-last-meta');
-    if (existingMeta) existingMeta.remove();
-
-    const badgesWrap = card.querySelector('.card-badges');
-    if (badgesWrap && badgesWrap.children.length === 0) {
-      badgesWrap.remove();
+  // 同步更新每行量表的「上次记录」展开按钮与抽屉面板
+  scaleRows.forEach((row) => {
+    const prevBtn = row.querySelector('.btn-last-toggle');
+    if (prevBtn) prevBtn.remove();
+    const prevBadge = row.querySelector('.badge-done');
+    if (prevBadge) prevBadge.remove();
+    const nextEl = row.nextElementSibling;
+    if (nextEl && nextEl.classList.contains('history-drawer')) {
+      nextEl.remove();
     }
 
-    const key = getCardScaleKey(card);
+    const key = row.dataset.scaleKey;
     const rec = key ? map[key] : null;
     if (!rec) return;
 
-    let wrap = card.querySelector('.card-badges');
-    if (!wrap) {
-      wrap = document.createElement('div');
-      wrap.className = 'card-badges';
-      card.insertBefore(wrap, card.firstChild);
-    }
-    const doneBadge = document.createElement('span');
-    doneBadge.className = 'badge badge-done';
-    doneBadge.textContent = '已完成';
-    wrap.appendChild(doneBadge);
+    const actions = row.querySelector('.action-group');
+    if (!actions) return;
 
-    const metaLine = document.createElement('div');
-    metaLine.className = 'card-last-meta';
-    const shortDate = formatRecordDate(rec).slice(0, 10);
-    const metaText = rec.severity ? `上次：${shortDate} · ${rec.severity}` : `上次：${shortDate}`;
-    metaLine.textContent = metaText;
+    const drawer = document.createElement('div');
+    drawer.className = 'history-drawer';
 
-    const startEl = card.querySelector('.start');
-    if (startEl) {
-      card.insertBefore(metaLine, startEl);
-    } else {
-      card.appendChild(metaLine);
+    const kv = document.createElement('div');
+    kv.className = 'history-kv';
+
+    const timeSpan = document.createElement('span');
+    timeSpan.textContent = '最近完成：';
+    const timeStrong = document.createElement('strong');
+    timeStrong.className = 'mono';
+    timeStrong.textContent = formatRecordDate(rec);
+    timeSpan.appendChild(timeStrong);
+    kv.appendChild(timeSpan);
+
+    if (Number.isFinite(rec.totalScore) || rec.severity) {
+      const resSpan = document.createElement('span');
+      resSpan.textContent = '结果：';
+      const resStrong = document.createElement('strong');
+      const parts = [];
+      if (Number.isFinite(rec.totalScore)) parts.push(`总分 ${rec.totalScore}`);
+      if (rec.severity) parts.push(rec.severity);
+      resStrong.textContent = parts.join(' · ');
+      resSpan.appendChild(resStrong);
+      kv.appendChild(resSpan);
     }
+
+    const drawerActions = document.createElement('div');
+    drawerActions.className = 'action-group';
+
+    const reportLink = document.createElement('a');
+    reportLink.className = 'btn btn--ghost';
+    reportLink.href = `scale.html?scale=${encodeURIComponent(rec.scaleKey)}&view=last`;
+    reportLink.textContent = '查看完整报告';
+
+    const delRowBtn = document.createElement('button');
+    delRowBtn.type = 'button';
+    delRowBtn.className = 'btn btn--ghost btn--danger';
+    delRowBtn.textContent = '删除记录';
+    delRowBtn.addEventListener('click', () => {
+      removeLocalResult(rec.scaleKey);
+      renderLocalHistory();
+    });
+
+    drawerActions.appendChild(reportLink);
+    drawerActions.appendChild(delRowBtn);
+    drawer.appendChild(kv);
+    drawer.appendChild(drawerActions);
+
+    row.insertAdjacentElement('afterend', drawer);
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.className = 'btn btn--ghost btn-last-toggle';
+    toggleBtn.textContent = '上次记录';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.addEventListener('click', () => {
+      const opened = drawer.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+    actions.insertBefore(toggleBtn, actions.firstChild);
   });
 }
 
@@ -1007,6 +1044,7 @@ renderLocalHistory();
 window.addEventListener('pageshow', renderLocalHistory);
 window.addEventListener('storage', renderLocalHistory);
 </script>
+<script src="js/workstation-shell.js" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

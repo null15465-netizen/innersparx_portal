@@ -1,426 +1,172 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InnerSparx - 个人工作站</title>
-<meta name="description" content="InnerSparx 个人工作站：收录 46 项在线标准化心理自评量表、DSM-5/ICD-11 诊断手册资料、Brumal Spark 专栏、近界地平线每日笔记与公益援助导航。">
+<title>InnerSparx个人工作站</title>
+<meta name="description" content="InnerSparx个人工作站：心理测量平台（46 项在线标准化量表）、临床精神障碍诊疗手册收录（DSM-5/ICD-11）、Proximal Horizons 近界地平线、BrumalSpark防侵犯专栏与 end gender apartheid 阿富汗妇女权益维护专站。">
 <link rel="canonical" href="https://innersparx.xyz/">
-<meta property="og:title" content="InnerSparx - 个人工作站">
-<meta property="og:description" content="InnerSparx 个人工作站：收录 46 项在线标准化心理自评量表、DSM-5/ICD-11 诊断手册资料、Brumal Spark 专栏、近界地平线每日笔记与公益援助导航。">
+<meta property="og:title" content="InnerSparx个人工作站">
+<meta property="og:description" content="InnerSparx个人工作站：心理测量平台（46 项在线标准化量表）、临床精神障碍诊疗手册收录（DSM-5/ICD-11）、Proximal Horizons 近界地平线、BrumalSpark防侵犯专栏与 end gender apartheid 阿富汗妇女权益维护专站。">
 <meta property="og:url" content="https://innersparx.xyz/">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-/* =========================================
-   基础：深墨绿黑 + 米白 + 鼠尾草绿，全站无 emoji
-========================================= */
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}
-::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
-
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}
-.page { position: relative; z-index: 1; }
-
-/* =========================================
-   顶部导航
-========================================= */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}
-.brand { font-size: 1.25rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
-.nav-links { display: flex; gap: 1.8rem; font-size: .94rem; color: #b7c2ba; }
-.nav-links a { transition: color .2s; white-space: nowrap; }
-.nav-links a:hover { color: #f1ede1; }
-@media (max-width: 960px) {
-  nav { padding: 1rem 1.2rem; }
-  .nav-links {
-    gap: 1.1rem; font-size: .86rem;
-    overflow-x: auto; max-width: 72vw; scrollbar-width: none;
-  }
-  .nav-links::-webkit-scrollbar { display: none; }
-}
-
-/* =========================================
-   3D 主卡片区
-========================================= */
-.cards-section {
-  min-height: 100vh; display: flex; flex-direction: column;
-  justify-content: center; align-items: center;
-  padding: 6.8rem 4vw 4rem;
-}
-.cards-intro { margin-bottom: 2.4rem; text-align: center; }
-.cards-intro h1 {
-  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-  font-weight: 500;
-  letter-spacing: .28em;
-  color: #f1ede1;
-}
-.section-head {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  margin-bottom: 2.4rem; padding: 0 2vw;
-}
-.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 500; }
-.section-head .more { font-size: .9rem; color: #93a99b; letter-spacing: .2em; transition: color .2s; white-space: nowrap; }
-.section-head .more:hover { color: #f1ede1; }
-.section-more-group { display: flex; align-items: baseline; gap: 1.8rem; flex-wrap: wrap; }
-
-.cards-row {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.2rem;
-  width: 100%;
-  max-width: 96rem;
-}
-.gl-card {
-  position: relative; width: 100%; height: clamp(24rem, 62vh, 36rem);
-  border-radius: 30px; overflow: hidden; background: rgba(241,237,225,.05);
-  cursor: pointer; touch-action: pan-y;
-  transform-style: preserve-3d; transform: perspective(1200px) rotateX(0deg) rotateY(0deg);
-  transition: transform .2s ease-out, box-shadow .3s ease;
-  will-change: transform;
-}
-.gl-card::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  opacity: 0; transition: opacity .35s ease;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, .11), transparent 55%);
-}
-.gl-card:hover::before { opacity: 1; }
-.gl-card .card-bg-watermark {
-  position: absolute; inset: -4%; width: 108%; height: 108%;
-  object-fit: cover; object-position: center 45%;
-  z-index: 1; pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: .2;
-  filter: grayscale(1) contrast(1.16) blur(0.45px);
-  transition: opacity .35s ease, transform .35s ease;
-  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, rgba(0,0,0,.92) 28%, rgba(0,0,0,.48) 72%, rgba(0,0,0,0) 100%);
-  mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, rgba(0,0,0,.92) 28%, rgba(0,0,0,.48) 72%, rgba(0,0,0,0) 100%);
-}
-.gl-card--violet .card-bg-watermark {
-  object-position: center 42%;
-  filter: invert(1) grayscale(1) contrast(1.22) blur(0.8px);
-}
-.gl-card--emerald .card-bg-watermark { opacity: .17; }
-.gl-card--indigo .card-bg-watermark { opacity: .19; }
-.gl-card--red .card-bg-watermark { opacity: .18; }
-.gl-card--ash .card-bg-watermark { opacity: .18; }
-.gl-card:hover .card-bg-watermark { opacity: .28; transform: scale(1.03); }
-.gl-card .card-text {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  display: flex; align-items: center; justify-content: center;
-  text-align: center; padding: 1.4rem;
-}
-.gl-card .card-text h2 {
-  color: #fff;
-  font-size: clamp(1.42rem, 2.15vw, 2.15rem);
-  font-weight: 500;
-  line-height: 1.32;
-  letter-spacing: .04em;
-}
-.gl-card::after {
-  content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-  border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
-}
-
-/* 五大色块秩序（低饱和克制矿石色调）：灰墨松绿（量表）→ 烟暮藏青（资料）→ 烟熏暮紫（专栏）→ 沉郁绛红（阿富汗）→ 悼念炭灰黑（尼泊尔） */
-.gl-card--emerald {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(132, 162, 147, 0.20), transparent 48%),
-    linear-gradient(160deg, #1e332c 0%, #12201c 50%, #09110e 100%);
-  box-shadow: 0 0 38px rgba(28, 58, 48, 0.16), inset 0 0 70px rgba(0, 0, 0, 0.36);
-}
-.gl-card--emerald::after { box-shadow: inset 0 0 0 1px rgba(154, 182, 168, 0.22); }
-.gl-card--emerald .card-text h2 { text-shadow: 0 2px 16px rgba(5, 16, 12, 0.92), 0 0 28px rgba(5, 16, 12, 0.78); }
-
-.gl-card--indigo {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(126, 148, 176, 0.20), transparent 48%),
-    linear-gradient(160deg, #1e2b3b 0%, #131c27 50%, #090e15 100%);
-  box-shadow: 0 0 38px rgba(28, 48, 72, 0.16), inset 0 0 70px rgba(0, 0, 0, 0.38);
-}
-.gl-card--indigo::after { box-shadow: inset 0 0 0 1px rgba(146, 168, 194, 0.22); }
-.gl-card--indigo .card-text h2 { text-shadow: 0 2px 16px rgba(5, 10, 20, 0.92), 0 0 28px rgba(5, 10, 20, 0.78); }
-
-.gl-card--violet {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(154, 126, 178, 0.22), transparent 48%),
-    linear-gradient(160deg, #342342 0%, #21152c 50%, #100a16 100%);
-  box-shadow: 0 0 40px rgba(64, 38, 88, 0.18), inset 0 0 70px rgba(0, 0, 0, 0.38);
-}
-.gl-card--violet::after { box-shadow: inset 0 0 0 1px rgba(174, 148, 196, 0.24); }
-.gl-card--violet .card-text h2 { text-shadow: 0 2px 16px rgba(14, 6, 22, 0.92), 0 0 28px rgba(14, 6, 22, 0.78); }
-
-/* 沉郁绛红：End gender apartheid 专用 */
-.gl-card--red {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(188, 78, 82, 0.28), transparent 48%),
-    linear-gradient(160deg, #6e1f24 0%, #481317 50%, #21070a 100%);
-  box-shadow: 0 0 44px rgba(132, 32, 38, 0.22), inset 0 0 76px rgba(0, 0, 0, 0.38);
-  animation: redPulse 3.6s ease-in-out infinite;
-}
-.gl-card--red::after { box-shadow: inset 0 0 0 1px rgba(198, 118, 122, 0.30); }
-
-/* 悼念冥炭灰黑：Nepal disaster relief */
-.gl-card--ash {
-  background:
-    radial-gradient(circle at 28% 18%, rgba(166, 172, 176, 0.16), transparent 46%),
-    linear-gradient(160deg, #25282a 0%, #151719 50%, #090a0b 100%);
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.52), inset 0 0 76px rgba(0, 0, 0, 0.44);
-}
-.gl-card--ash::after { box-shadow: inset 0 0 0 1px rgba(182, 188, 192, 0.18); }
-
-.gl-card--red .card-text h2,
-.gl-card--en-stack .card-text h2 {
-  color: #fff;
-  font-size: clamp(1.48rem, 2.3vw, 2.35rem);
-  font-weight: 700;
-  letter-spacing: .01em;
-  text-transform: uppercase;
-}
-.gl-card--red .card-text h2 {
-  text-shadow: 0 2px 18px rgba(42, 6, 10, .92), 0 0 28px rgba(168, 44, 50, .42);
-}
-.gl-card--en-stack .card-text h2 {
-  text-shadow: 0 2px 16px rgba(0, 0, 0, .95), 0 0 30px rgba(0, 0, 0, .82);
-}
-@keyframes redPulse {
-  0%, 100% { box-shadow: 0 0 34px rgba(132, 32, 38, 0.18), inset 0 0 76px rgba(0, 0, 0, 0.38); }
-  50% { box-shadow: 0 0 56px rgba(156, 38, 44, 0.32), inset 0 0 76px rgba(0, 0, 0, 0.38); }
-}
-
-/* =========================================
-   倾斜 3D 小卡片（量表、文章与知识资源）
-========================================= */
-.tilt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; padding: 0 2vw; }
-.tilt-card {
-  position: relative; border-radius: 22px; padding: 2rem 1.8rem;
-  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.1);
-  transform-style: preserve-3d; transition: transform .18s ease-out, border-color .25s, background .25s;
-  overflow: hidden; display: flex; flex-direction: column; gap: .9rem;
-}
-.tilt-card:hover { border-color: rgba(168,191,174,.4); background: rgba(241,237,225,.065); }
-.tilt-card::before {
-  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(168,191,174,.10), transparent 45%);
-  pointer-events: none;
-}
-.tilt-card:hover::before { opacity: 1; }
-.tilt-card .num { font-size: .8rem; letter-spacing: .32em; color: #93a99b; }
-.tilt-card h3 { font-size: 1.32rem; font-weight: 600; transform: translateZ(24px); line-height: 1.38; }
-.tilt-card p { font-size: .92rem; line-height: 1.85; color: #a9b8ad; transform: translateZ(16px); }
-.tilt-card .go {
-  margin-top: auto; padding-top: .5rem;
-  font-size: .85rem; letter-spacing: .2em; color: #e8efe9;
-  transform: translateZ(30px); display: flex; justify-content: space-between; align-items: center;
-}
-.tilt-card .go::after { content: "→"; font-family: Arial, sans-serif; }
-
-/* =========================================
-   鼠标跟随浮标
-========================================= */
-.cursor-orb {
-  position: fixed; z-index: 998; width: 9rem; height: 9rem; border-radius: 50%;
-  pointer-events: none; opacity: 0; visibility: hidden;
-  background: radial-gradient(circle at 35% 30%, rgba(209,224,214,.26), rgba(168,191,174,.06) 55%, transparent 70%);
-  filter: blur(2px);
-  transform: translate(-50%,-50%);
-  transition: opacity .3s, transform .25s ease-out;
-}
-
-/* =========================================
-   页脚与通用
-========================================= */
-footer {
-  border-top: 1px solid rgba(241,237,225,.1);
-  padding: 2.4rem 2.2rem; display: flex; justify-content: space-between; gap: 1rem;
-  font-size: .85rem; color: #7f8d84; flex-wrap: wrap;
-}
-.module { padding: 2vh 0 8vh; scroll-margin-top: 4.5rem; }
-
-@media (max-width: 1120px) {
-  .cards-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gl-card { height: clamp(22rem, 52vh, 30rem); }
-}
-@media (max-width: 768px) {
-  .cards-section { padding: 6.2rem 4vw 3rem; justify-content: flex-start; }
-  .cards-row { grid-template-columns: 1fr; }
-  .gl-card { height: min(64vh, 28rem); }
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css">
 </head>
-<body>
+<body data-page="home" data-root="" data-crumb="">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
 
-<div class="cursor-orb" id="orb"></div>
+<div class="workspace">
+  <main class="ws-main">
+    <div class="page-header">
+      <h1>InnerSparx个人工作站</h1>
+    </div>
 
-<div class="page">
-  <nav>
-    <a class="brand" href="index.html">InnerSparx</a>
-    <div class="nav-links">
-      <a href="#scales">量表聚合</a>
-      <a href="#archive">资料收录</a>
-      <a href="#brumalspark">Brumal Spark专栏</a>
-      <a href="resources.html" lang="en">End gender apartheid</a>
-      <a href="nepal-aid.html" lang="en">Nepal disaster relief</a>
-    </div>
-  </nav>
-
-  <!-- 3D 主卡片：五大代表色块（量表、资料、专栏、阿富汗、尼泊尔） -->
-  <section class="cards-section">
-    <div class="cards-intro">
-      <h1>InnerSparx 个人工作站</h1>
-    </div>
-    <div class="cards-row">
-      <a class="gl-card gl-card--emerald" href="#scales">
-        <img class="card-bg-watermark" src="img/wm-scales.jpg" alt="" aria-hidden="true">
-        <div class="card-text"><div><h2>量表聚合</h2></div></div>
-      </a>
-      <a class="gl-card gl-card--indigo" href="#archive">
-        <img class="card-bg-watermark" src="img/wm-archive.jpg" alt="" aria-hidden="true">
-        <div class="card-text"><div><h2>资料收录</h2></div></div>
-      </a>
-      <a class="gl-card gl-card--violet" href="#brumalspark">
-        <img class="card-bg-watermark" src="img/card-brumalspark.jpg" alt="" aria-hidden="true">
-        <div class="card-text"><div><h2>Brumal Spark<br>专栏</h2></div></div>
-      </a>
-      <a class="gl-card gl-card--red" href="resources.html">
-        <img class="card-bg-watermark" src="img/wm-afghan.jpg" alt="" aria-hidden="true">
-        <div class="card-text"><div><h2 lang="en">End<br> gender<br> apartheid</h2></div></div>
-      </a>
-      <a class="gl-card gl-card--ash gl-card--en-stack" href="nepal-aid.html">
-        <img class="card-bg-watermark" src="img/wm-nepal.jpg" alt="" aria-hidden="true">
-        <div class="card-text"><div><h2 lang="en">Nepal<br> disaster<br> relief</h2></div></div>
-      </a>
-    </div>
-  </section>
-
-  <!-- 量表聚合 -->
-  <section id="scales" class="module">
-    <div class="section-head">
-      <h2>量表聚合</h2>
-      <a href="scales.html" class="more">全部量表 →</a>
-    </div>
-    <div class="tilt-grid">
-      <a class="tilt-card" href="scale.html?scale=DSM5-L1-Adult">
-        <h3>DSM-5-TR 一级跨诊断症状自评量表 (成人版)</h3>
-        <p>APA 官方 23 题跨诊断全景初筛工具，覆盖抑郁、焦虑、躁狂、躯体、睡眠、强迫、解离与人格等 13 个领域，自动指引二级追踪量表。</p>
-        <span class="go">开始评估</span>
-      </a>
-      <a class="tilt-card" href="scale.html?scale=SCL-90">
-        <h3>SCL-90 症状自评量表</h3>
-        <p>包含 90 道经典自评条目与 10 大临床症状因子，协助您对近期综合心理健康水平进行系统盘点。</p>
-        <span class="go">开始评估</span>
-      </a>
-      <a class="tilt-card" href="scales.html">
-        <h3>浏览全部量表</h3>
-        <p>查看全部 46 项在线标准化心理测量工具，按跨诊断、情绪、焦虑、强迫、创伤、双相、睡眠与人格等 11 大维度分类查找。</p>
-        <span class="go">查看全部量表</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 资料收录 -->
-  <section id="archive" class="module">
-    <div class="section-head">
-      <h2>资料收录</h2>
-      <a href="manuals.html" class="more">查看全部 →</a>
-    </div>
-    <div class="tilt-grid">
-      <a class="tilt-card" href="manuals.html#dsm5">
-        <h3>DSM-5 / DSM-5-TR 诊断手册参考</h3>
-        <p>汇总 APA 官方出版信息、中文权威译本出处、全 22 大类诊断章目结构化导读与免费开放评估量表入口。</p>
-        <span class="go">查阅 DSM-5 参考</span>
-      </a>
-      <a class="tilt-card" href="manuals.html#icd11">
-        <h3>ICD-11 诊断手册参考</h3>
-        <p>汇总 WHO 官方中英文在线浏览器、2024 版 CDDR 完整临床指南（CC BY-NC-SA 3.0 IGO 开放许可 PDF）及第 06 章核心诊断群组导读。</p>
-        <span class="go">查阅 ICD-11 参考</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Brumal Spark专栏 -->
-  <section id="brumalspark" class="module">
-    <div class="section-head">
-      <h2>Brumal Spark专栏</h2>
-      <a href="articles.html" class="more">全部文章 →</a>
-    </div>
-    <div class="tilt-grid">
-      <!-- ARTICLES_START -->
-      <a class="tilt-card" href="articles/acquaintance-rape-warning-signs.html">
-        <span class="num">2026-07-28</span>
-        <h3>熟人强奸：当“安全”信号沦为侵犯的前奏曲</h3>
-        <p>超过八成的施暴者是受害者认识的人。请在感到不适时永远把直觉置于逻辑之上。</p>
-        <span class="go">阅读全文</span>
-      </a>
-      <a class="tilt-card" href="articles/tonic-immobility-trauma.html">
-        <span class="num">2026-03-22</span>
-        <h3>强直性不动：当身体替你按下暂停</h3>
-        <p>面对极度恐惧时，僵住与失声是身体为了保护生命而启动的本能暂停键，而非默认或同意。</p>
-        <span class="go">阅读全文</span>
-      </a>
-      <a class="tilt-card" href="articles/memory-fragmentation-trauma.html">
-        <span class="num">2026-04-14</span>
-        <h3>记忆碎片化：为什么受害者会记不清细节？</h3>
-        <p>创伤瞬间海马体受抑、杏仁核超载，记忆混乱与碎片化是大脑的自我保护机制，而非编造。</p>
-        <span class="go">阅读全文</span>
-      </a>
-      <a class="tilt-card" href="articles/appeasement-post-assault-contact.html">
-        <span class="num">2026-12-26</span>
-        <h3>安抚与顺从：为什么受害者会在事后依然联系施暴者？</h3>
-        <p>现场的顺从与事后的联系并非同意或软弱，而是人在困局里护着自己活下来的本能。</p>
-        <span class="go">阅读全文</span>
-      </a>
-      <a class="tilt-card" href="articles/vicarious-trauma-protection.html">
-        <span class="num">2026-05-17</span>
-        <h3>替代性创伤：围观者与援助者的心理防护</h3>
-        <p>反复接触她人创伤叙述后，内在经验发生的负性转变，需要被看见。</p>
-        <span class="go">阅读全文</span>
-      </a>
-      <a class="tilt-card" href="articles/apa2026-psychiatric-safety.html">
-        <span class="num">2026-06-09</span>
-        <h3>APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境</h3>
-        <p>照护者本身，也需要被照护；保护他人的人，也同样需要被保护。</p>
-        <span class="go">阅读全文</span>
-      </a>
-      <!-- ARTICLES_END -->
-    </div>
-  </section>
-
-  <!-- Proximal Horizons | 近界地平线 -->
-  <section id="horizons" class="module">
-    <div class="section-head" style="margin-bottom: 0;">
-      <h2>Proximal Horizons | 近界地平线</h2>
-      <div class="section-more-group">
-        <!-- HORIZON_LATEST_START -->
-        <a href="horizons/day-04.html" class="more">今日探索</a>
-        <!-- HORIZON_LATEST_END -->
-        <a href="horizons.html" class="more">往日回顾 →</a>
+    <!-- 1. 心理测量平台 -->
+    <section class="section-block" id="sec-scales" data-outline-item data-outline-label="心理测量平台">
+      <div class="section-bar">
+        <h2>心理测量平台</h2>
+        <div class="section-bar-actions">
+          <a class="link-action" href="scales.html">全部 46 项量表 →</a>
+        </div>
       </div>
-    </div>
-  </section>
+      <div class="list-table">
+        <div class="list-row grid-home-scale" data-home-scale="DSM5-L1-Adult">
+          <div><span class="code-tag">DSM5-L1</span></div>
+          <div>
+            <a class="row-title" href="scale.html?scale=DSM5-L1-Adult">DSM-5-TR 一级跨诊断症状自评量表 (成人版)</a>
+            <div class="sub-desc">APA 官方 23 题跨诊断全景初筛工具，覆盖抑郁、焦虑、躁狂、睡眠、强迫、解离与人格等 13 个领域，自动指引二级追踪量表。</div>
+          </div>
+          <div class="count-cell">23 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=DSM5-L1-Adult">开始评估</a>
+          </div>
+        </div>
+        <div class="list-row grid-home-scale" data-home-scale="SCL-90">
+          <div><span class="code-tag">SCL-90</span></div>
+          <div>
+            <a class="row-title" href="scale.html?scale=SCL-90">症状自评量表 (SCL-90)</a>
+            <div class="sub-desc">包含 90 道经典自评条目与 10 大临床症状因子，用于对近期综合心理健康水平进行系统盘点。</div>
+          </div>
+          <div class="count-cell">90 题</div>
+          <div class="action-group">
+            <a class="btn btn--primary" href="scale.html?scale=SCL-90">开始评估</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <footer>
+    <!-- 2. 临床精神障碍诊疗手册收录 -->
+    <section class="section-block" id="sec-manuals" data-outline-item data-outline-label="临床精神障碍诊疗手册收录">
+      <div class="section-bar">
+        <h2>临床精神障碍诊疗手册收录</h2>
+        <div class="section-bar-actions">
+          <a class="link-action" href="manuals.html">查看全部 →</a>
+        </div>
+      </div>
+      <div class="list-table">
+        <div class="list-row grid-home-manual">
+          <div><span class="code-tag">DSM-5-TR</span></div>
+          <div>
+            <a class="row-title" href="manuals.html#dsm5">DSM-5 / DSM-5-TR 诊断手册参考</a>
+            <div class="sub-desc">汇总 APA 官方出版信息、中文权威译本出处、全 22 大类诊断章目结构化导读与免费开放评估量表入口。</div>
+          </div>
+          <div class="action-group">
+            <a class="btn" href="manuals.html#dsm5">查阅</a>
+          </div>
+        </div>
+        <div class="list-row grid-home-manual">
+          <div><span class="code-tag">ICD-11</span></div>
+          <div>
+            <a class="row-title" href="manuals.html#icd11">ICD-11 诊断手册参考</a>
+            <div class="sub-desc">汇总 WHO 官方中英文在线浏览器、2024 版 CDDR 完整临床指南（CC BY-NC-SA 3.0 IGO 开放许可 PDF）及第 06 章核心诊断群组导读。</div>
+          </div>
+          <div class="action-group">
+            <a class="btn" href="manuals.html#icd11">查阅</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Proximal Horizons 近界地平线 -->
+    <section class="horizon-inline-bar" id="sec-horizons" data-outline-item data-outline-label="Proximal Horizons 近界地平线">
+      <h2>Proximal Horizons 近界地平线</h2>
+      <div class="horizon-links">
+        <!-- HORIZON_LATEST_START -->
+        <a href="horizons/day-04.html" class="link-action">今日探索</a>
+        <!-- HORIZON_LATEST_END -->
+        <a href="horizons.html" class="link-action">往日回顾 →</a>
+      </div>
+    </section>
+
+    <!-- 4. BrumalSpark防侵犯专栏 -->
+    <section class="section-block" id="brumalspark" data-outline-item data-outline-label="BrumalSpark防侵犯专栏">
+      <div class="section-bar">
+        <h2>BrumalSpark防侵犯专栏</h2>
+        <div class="section-bar-actions">
+          <a class="link-action" href="articles.html">全部文章 →</a>
+        </div>
+      </div>
+      <div class="list-table">
+        <!-- ARTICLES_START -->
+        <div class="list-row grid-home-article">
+          <span class="date-cell">2026-07-28</span>
+          <a class="row-title" href="articles/acquaintance-rape-warning-signs.html">熟人强奸：当“安全”信号沦为侵犯的前奏曲</a>
+          <div class="action-group"><a class="btn btn--ghost" href="articles/acquaintance-rape-warning-signs.html">阅读</a></div>
+        </div>
+        <div class="list-row grid-home-article">
+          <span class="date-cell">2026-03-22</span>
+          <a class="row-title" href="articles/tonic-immobility-trauma.html">强直性不动：当身体替你按下暂停</a>
+          <div class="action-group"><a class="btn btn--ghost" href="articles/tonic-immobility-trauma.html">阅读</a></div>
+        </div>
+        <div class="list-row grid-home-article">
+          <span class="date-cell">2026-04-14</span>
+          <a class="row-title" href="articles/memory-fragmentation-trauma.html">记忆碎片化：为什么受害者会记不清细节？</a>
+          <div class="action-group"><a class="btn btn--ghost" href="articles/memory-fragmentation-trauma.html">阅读</a></div>
+        </div>
+        <div class="list-row grid-home-article">
+          <span class="date-cell">2026-12-26</span>
+          <a class="row-title" href="articles/appeasement-post-assault-contact.html">安抚与顺从：为什么受害者会在事后依然联系施暴者？</a>
+          <div class="action-group"><a class="btn btn--ghost" href="articles/appeasement-post-assault-contact.html">阅读</a></div>
+        </div>
+        <div class="list-row grid-home-article">
+          <span class="date-cell">2026-05-17</span>
+          <a class="row-title" href="articles/vicarious-trauma-protection.html">替代性创伤：围观者与援助者的心理防护</a>
+          <div class="action-group"><a class="btn btn--ghost" href="articles/vicarious-trauma-protection.html">阅读</a></div>
+        </div>
+        <div class="list-row grid-home-article">
+          <span class="date-cell">2026-06-09</span>
+          <a class="row-title" href="articles/apa2026-psychiatric-safety.html">APA2026快报 | 针对精神科医务人员个人安全的重要建议及其揭示的女性医护处境</a>
+          <div class="action-group"><a class="btn btn--ghost" href="articles/apa2026-psychiatric-safety.html">阅读</a></div>
+        </div>
+        <!-- ARTICLES_END -->
+      </div>
+    </section>
+
+    <!-- 5. end gender apartheid 阿富汗妇女权益维护专站 -->
+    <section class="section-block" id="sec-afghan" data-outline-item data-outline-label="end gender apartheid 阿富汗妇女权益维护专站">
+      <div class="section-bar section-bar--afghan">
+        <h2>end gender apartheid 阿富汗妇女权益维护专站</h2>
+      </div>
+      <div class="list-table list-table--afghan">
+        <div class="list-row grid-home-afghan row-afghan">
+          <div class="afghan-name" lang="en">END GENDER APARTHEID</div>
+          <div class="afghan-desc">阿富汗妇女与女童教育、工作与行动自由维护：捐助组织、志愿渠道与国际请愿直达。</div>
+          <div class="action-group">
+            <a class="btn btn--afghan" href="resources.html">进入专站 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
     <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
     <span>仅保留基础安全访问日志用于防范恶意攻击</span>
@@ -428,63 +174,31 @@ footer {
   </footer>
 </div>
 
-<script>
-(function () {
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!canHover || reducedMotion) return;
+<script type="module">
+import { getLocalResult } from "./js/scale-cache.js";
 
-  const orb = document.getElementById('orb');
-  let orbVisible = false;
-
-  function hideOrb() {
-    if (!orbVisible) return;
-    orbVisible = false;
-    orb.style.opacity = 0;
-    setTimeout(() => { if (!orbVisible) orb.style.visibility = 'hidden'; }, 350);
-  }
-
-  document.addEventListener('mousemove', (e) => {
-    if (e.target.closest('.gl-card') || e.target.closest('.tilt-card')) {
-      if (!orbVisible) { orbVisible = true; orb.style.opacity = 1; orb.style.visibility = 'visible'; }
-      orb.style.left = e.clientX + 'px';
-      orb.style.top = e.clientY + 'px';
-    } else {
-      hideOrb();
-    }
+function syncHomeScaleHistory() {
+  document.querySelectorAll("[data-home-scale]").forEach((row) => {
+    const key = row.dataset.homeScale;
+    const actions = row.querySelector(".action-group");
+    if (!key || !actions) return;
+    const existing = actions.querySelector(".btn-last-rec");
+    if (existing) existing.remove();
+    const rec = getLocalResult(key);
+    if (!rec) return;
+    const lastLink = document.createElement("a");
+    lastLink.className = "btn btn--ghost btn-last-rec";
+    lastLink.href = `scale.html?scale=${encodeURIComponent(key)}&view=last`;
+    lastLink.textContent = "上次记录";
+    actions.insertBefore(lastLink, actions.firstChild);
   });
-  document.documentElement.addEventListener('mouseleave', hideOrb);
-  window.addEventListener('scroll', hideOrb, { passive: true });
+}
 
-  document.querySelectorAll('.tilt-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--mx', ((nx + 0.5) * 100) + '%');
-      card.style.setProperty('--my', ((ny + 0.5) * 100) + '%');
-      card.style.transform = `perspective(900px) rotateX(${-ny * 8}deg) rotateY(${nx * 10}deg) translateY(-3px)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
-    });
-  });
-
-  document.querySelectorAll('.gl-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const r = card.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--mx', ((nx + 0.5) * 100) + '%');
-      card.style.setProperty('--my', ((ny + 0.5) * 100) + '%');
-      card.style.transform = `perspective(1200px) rotateX(${-ny * 7}deg) rotateY(${nx * 9}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
-    });
-  });
-})();
+syncHomeScaleHistory();
+window.addEventListener("pageshow", syncHomeScaleHistory);
+window.addEventListener("storage", syncHomeScaleHistory);
 </script>
+<script src="js/workstation-shell.js" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

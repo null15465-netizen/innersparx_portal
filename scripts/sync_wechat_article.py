@@ -486,13 +486,13 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
     if include_source_link and meta.get("source_url"):
         src_esc = html.escape(meta["source_url"], quote=True)
         source_block = (
-            f'<div class="article-source">'
+            f'<div class="notice-box" style="margin-top:24px;">'
             f'<a href="{src_esc}" target="_blank" rel="noopener noreferrer">查看原始出处</a>'
             f"</div>"
         )
 
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -502,259 +502,44 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 <meta property="og:description" content="{summary_esc}">
 <meta property="og:type" content="article">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>
-* {{ margin: 0; padding: 0; box-sizing: border-box; }}
-html {{ scroll-behavior: smooth; }}
-body {{
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}}
-::selection {{ background: rgba(209,224,214,.85); color: #0a0e0c; }}
-a {{ color: inherit; text-decoration: none; }}
-a:focus-visible, button:focus-visible {{ outline: 2px solid #a8bfae; outline-offset: 3px; }}
-body::before {{
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.15), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}}
-.page {{ position: relative; z-index: 1; }}
-nav {{
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}}
-.brand {{ font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }}
-.nav-links {{ display: flex; gap: 1.8rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; }}
-.nav-links a {{ transition: color .2s; white-space: nowrap; }}
-.nav-links a:hover {{ color: #f1ede1; }}
-article {{
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 8.5rem 1.8rem 5rem;
-}}
-.article-title {{
-  font-size: clamp(1.8rem, 4.2vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.35;
-  color: #f5f2e9;
-}}
-.article-meta {{
-  margin-top: 1.3rem;
-  padding-bottom: 1.8rem;
-  border-bottom: 1px solid rgba(241,237,225,.12);
-  font-size: .88rem;
-  letter-spacing: .12em;
-  color: #8f9e94;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-}}
-.article-body {{
-  margin-top: 2.4rem;
-  font-size: 1.06rem;
-  line-height: 2.02;
-  color: #dfd9ca;
-  word-break: break-word;
-}}
-.article-body p {{ margin: 1.35rem 0; }}
-.article-body h2, .article-body h3, .article-body h4 {{
-  color: #f5f2e9;
-  font-weight: 600;
-  line-height: 1.45;
-}}
-.article-body h2 {{
-  margin: 2.8rem 0 1.15rem;
-  font-size: 1.44rem;
-  padding-left: .9rem;
-  border-left: 3px solid #93a99b;
-  letter-spacing: .03em;
-}}
-.article-body h3 {{
-  margin: 2.1rem 0 .85rem;
-  font-size: 1.18rem;
-  color: #e8efe9;
-  padding-left: .85rem;
-  border-left: 2px solid rgba(147, 169, 155, .42);
-}}
-.article-body h4 {{
-  margin: 1.65rem 0 .65rem;
-  font-size: 1.05rem;
-  color: #d6e0d9;
-  padding-left: .85rem;
-}}
-.article-body .sec-num {{
-  color: #a8bfae;
-  margin-right: .55rem;
-  font-variant-numeric: tabular-nums;
-}}
-.article-body h3 .sec-num {{
-  color: #93a99b;
-  margin-right: .5rem;
-}}
-.article-body h4 .sec-num {{
-  color: #849a8c;
-  margin-right: .45rem;
-}}
-.article-body h2.section-appendix {{
-  margin: 3rem 0 1rem;
-  padding: 1.45rem 0 0;
-  border-left: none;
-  border-top: 1px solid rgba(241, 237, 225, .12);
-  font-size: 1.14rem;
-  color: #c8d3cb;
-  letter-spacing: .1em;
-}}
-.article-body strong {{ color: #f5f2e9; font-weight: 600; }}
-.article-body blockquote, .article-warning {{
-  margin: 1.8rem 0;
-  padding: 1.1rem 1.4rem;
-  border-left: 3px solid #93a99b;
-  background: rgba(168,191,174,.07);
-  color: #d4ddd6;
-  border-radius: 0 12px 12px 0;
-  font-size: .98rem;
-  line-height: 1.9;
-}}
-.article-warning p {{ margin: .5rem 0; }}
-.article-warning p:first-child {{ margin-top: 0; }}
-.article-warning p:last-child {{ margin-bottom: 0; }}
-.article-body ul, .article-body ol {{
-  margin: 1.3rem 0 1.3rem 1.5rem;
-}}
-.article-body li {{ margin: .55rem 0; }}
-.article-body hr {{
-  border: none;
-  border-top: 1px solid rgba(241,237,225,.14);
-  margin: 2.2rem 0;
-}}
-.article-body table {{
-  width: 100%; border-collapse: collapse; margin: 1.8rem 0; font-size: .95rem;
-}}
-.article-body th, .article-body td {{
-  border: 1px solid rgba(241,237,225,.16); padding: .65rem .8rem; text-align: left;
-}}
-.article-body th {{ background: rgba(168,191,174,.14); color: #f5f2e9; }}
-.article-body pre {{
-  margin: 1.5rem 0; padding: 1rem; border-radius: 12px;
-  background: rgba(241,237,225,.06); overflow-x: auto; font-size: .9rem;
-}}
-.article-body a {{
-  color: #a8bfae;
-  border-bottom: 1px solid rgba(168,191,174,.45);
-}}
-.article-body a:hover {{ color: #f1ede1; border-bottom-color: #f1ede1; }}
-.article-figure {{
-  margin: 2.2rem 0;
-  text-align: center;
-}}
-.article-figure img {{
-  max-width: 100%;
-  height: auto;
-  border-radius: 14px;
-  border: 1px solid rgba(241,237,225,.12);
-}}
-.article-figure figcaption {{
-  margin-top: .7rem;
-  font-size: .86rem;
-  color: #8f9e94;
-  line-height: 1.6;
-}}
-.article-refs p {{
-  font-size: .9rem;
-  line-height: 1.75;
-  color: #a9b8ad;
-  margin: .7rem 0;
-}}
-.article-credits {{
-  margin-top: 2rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid rgba(241,237,225,.1);
-  font-size: .9rem;
-  color: #8f9e94;
-}}
-.article-credits p {{ margin: .35rem 0; }}
-.article-source {{
-  margin-top: 3rem;
-  padding: 1.2rem 1.4rem;
-  border-radius: 14px;
-  background: rgba(241,237,225,.04);
-  border: 1px solid rgba(241,237,225,.1);
-  font-size: .9rem;
-  color: #a9b8ad;
-}}
-.article-nav {{
-  margin-top: 2.8rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}}
-.btn-back {{
-  display: inline-block;
-  padding: .75rem 1.4rem;
-  border-radius: 999px;
-  background: rgba(168,191,174,.14);
-  border: 1px solid rgba(168,191,174,.35);
-  color: #e8efe9;
-  font-size: .9rem;
-  letter-spacing: .16em;
-  transition: background .25s, color .25s;
-}}
-.btn-back:hover {{ background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }}
-footer {{
-  border-top: 1px solid rgba(241,237,225,.1);
-  padding: 2.2rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  font-size: .85rem;
-  color: #7f8d84;
-}}
-@media (max-width: 640px) {{
-  nav {{ padding: 1rem 1.1rem; }}
-  .nav-links {{ gap: 1rem; font-size: .85rem; letter-spacing: .08em; }}
-  article {{ padding: 6.8rem 1.25rem 4rem; }}
-  .article-body {{ font-size: 1rem; }}
-}}
-</style>
+<script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(_){{}}}})();</script>
+<link rel="stylesheet" href="../css/workstation.css">
 </head>
-<body>
-<div class="page">
-  <nav>
-    <a href="../index.html" class="brand">InnerSparx</a>
-    <div class="nav-links">
-      <a href="../articles.html">全部文章</a>
-      <a href="../index.html#brumalspark">返回主页</a>
-    </div>
-  </nav>
+<body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
 
-  <article>
-    <h1 class="article-title">{title_esc}</h1>
-    <div class="article-meta">
-      <span>作者：{author_esc}</span>
-      <span>发布日期：{date_esc}</span>
-      <span>预计阅读约 {read_min} 分钟</span>
-    </div>
-    <div class="article-body">
-      {body_html}
-    </div>
-    {source_block}
-    <div class="article-nav">
-      <a href="../index.html#brumalspark" class="btn-back">返回首页专栏</a>
-      <a href="../articles.html" class="btn-back">浏览全部文章</a>
-    </div>
-  </article>
+<div class="workspace">
+  <main class="ws-main ws-main--reading">
+    <article class="ws-article">
+      <h1 class="article-title">{title_esc}</h1>
+      <div class="article-meta">
+        <span>作者：{author_esc}</span>
+        <span>发布日期：{date_esc}</span>
+        <span>预计阅读约 {read_min} 分钟</span>
+      </div>
 
-  <footer>
+      <div class="article-body">
+        {body_html}
+      </div>
+      {source_block}
+
+      <div class="article-nav">
+        <a href="../index.html#brumalspark" class="btn btn--lg">返回首页专栏</a>
+        <a href="../articles.html" class="btn btn--ghost btn--lg">浏览全部文章</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="ws-footer">
     <span>© {year} InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
+
+<script src="../js/workstation-shell.js" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -763,123 +548,70 @@ footer {{
 
 def render_archive_page(articles: list[dict[str, Any]]) -> str:
     year = _current_year()
-    cards: list[str] = []
-    for idx, item in enumerate(articles, start=1):
+    rows: list[str] = []
+    for item in articles:
         href = item["href"]
         is_ext = href.startswith("http://") or href.startswith("https://")
         target_attr = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
         date_str = item.get("date", "")
-        meta_line = date_str
-        cards.append(
-            f'      <a class="article-card" href="{html.escape(href, quote=True)}"{target_attr}>\n'
-            f'        <span class="meta">{html.escape(meta_line)}</span>\n'
-            f'        <h2>{html.escape(item["title"])}</h2>\n'
-            f'        <p>{html.escape(item["summary"])}</p>\n'
-            f'        <span class="read">阅读全文</span>\n'
-            f'      </a>'
+        title_esc = html.escape(item["title"])
+        title_attr = html.escape(item["title"], quote=True)
+        href_esc = html.escape(href, quote=True)
+        summary_esc = html.escape(item["summary"])
+        rows.append(
+            f'        <div class="list-row grid-archive-article" data-outline-item data-outline-href="{href_esc}" data-outline-label="{title_attr}">\n'
+            f'          <span class="date-cell">{html.escape(date_str)}</span>\n'
+            f'          <div>\n'
+            f'            <a class="row-title" href="{href_esc}"{target_attr}>{title_esc}</a>\n'
+            f'            <div class="sub-desc">{summary_esc}</div>\n'
+            f'          </div>\n'
+            f'          <div class="action-group"><a class="btn btn--ghost" href="{href_esc}"{target_attr}>阅读</a></div>\n'
+            f'        </div>'
         )
-    cards_html = "\n".join(cards)
+    rows_html = "\n".join(rows)
     return f"""<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brumal Spark专栏 - InnerSparx</title>
-<meta name="description" content="InnerSparx Brumal Spark专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
-<meta property="og:title" content="Brumal Spark专栏 - InnerSparx">
-<meta property="og:description" content="InnerSparx Brumal Spark专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
+<title>BrumalSpark防侵犯专栏 - InnerSparx</title>
+<meta name="description" content="InnerSparx BrumalSpark防侵犯专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
+<meta property="og:title" content="BrumalSpark防侵犯专栏 - InnerSparx">
+<meta property="og:description" content="InnerSparx BrumalSpark防侵犯专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-* {{ margin: 0; padding: 0; box-sizing: border-box; }}
-html {{ scroll-behavior: smooth; }}
-body {{
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}}
-::selection {{ background: rgba(209,224,214,.85); color: #0a0e0c; }}
-a {{ color: inherit; text-decoration: none; }}
-a:focus-visible, button:focus-visible {{ outline: 2px solid #a8bfae; outline-offset: 3px; }}
-body::before {{
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}}
-.page {{ position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }}
-nav {{
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}}
-.brand {{ font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }}
-.nav-links {{ display: flex; gap: 1.6rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; flex-wrap: wrap; justify-content: flex-end; }}
-.nav-links a {{ transition: color .2s; white-space: nowrap; }}
-.nav-links a:hover {{ color: #f1ede1; }}
-header {{ padding: 8rem 6vw 3rem; max-width: 78rem; width: 100%; margin: 0 auto; }}
-header h1 {{ font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; line-height: 1.2; }}
-header .intro {{ margin-top: 1.4rem; max-width: 46rem; font-size: 1.02rem; line-height: 2; color: #b9b4a6; }}
-main {{ max-width: 78rem; width: 100%; margin: 0 auto; padding: 1rem 4vw 5rem; flex: 1; }}
-.grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; }}
-.article-card {{
-  position: relative; border-radius: 22px; padding: 2rem 1.8rem;
-  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.1);
-  transition: transform .18s ease-out, border-color .25s, background .25s;
-  display: flex; flex-direction: column; gap: .9rem;
-}}
-.article-card:hover {{ border-color: rgba(168,191,174,.4); background: rgba(241,237,225,.065); transform: translateY(-3px); }}
-.article-card .meta {{ font-size: .8rem; letter-spacing: .22em; color: #93a99b; }}
-.article-card h2 {{ font-size: 1.32rem; font-weight: 600; line-height: 1.4; }}
-.article-card p {{ font-size: .92rem; line-height: 1.85; color: #a9b8ad; }}
-.article-card .read {{
-  margin-top: auto; padding-top: .6rem;
-  font-size: .86rem; letter-spacing: .2em; color: #e8efe9;
-  display: flex; justify-content: space-between; align-items: center;
-}}
-.article-card .read::after {{ content: "→"; font-family: Arial, sans-serif; }}
-footer {{
-  border-top: 1px solid rgba(241,237,225,.1);
-  padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  font-size: .85rem; color: #7f8d84;
-}}
-@media (max-width: 640px) {{
-  nav {{ padding: 1rem 1.1rem; }}
-  .nav-links {{ gap: .9rem; font-size: .84rem; letter-spacing: .06em; }}
-  header {{ padding-top: 6.5rem; }}
-  .grid {{ grid-template-columns: 1fr; }}
-}}
-</style>
+<script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(_){{}}}})();</script>
+<link rel="stylesheet" href="css/workstation.css">
 </head>
-<body>
-<div class="page">
-  <nav>
-    <a href="index.html" class="brand">InnerSparx</a>
-    <div class="nav-links">
-      <a href="scales.html">心理测量</a>
-      <a href="manuals.html">资料收录</a>
-      <a href="index.html">返回主页</a>
-    </div>
-  </nav>
+<body data-page="articles" data-root="" data-crumb="BrumalSpark防侵犯专栏">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
 
-  <header>
-    <h1>Brumal Spark专栏</h1>
-    <p class="intro">聚焦临床心理、创伤机制、职场安全与反性暴力科普的站内文章。</p>
-  </header>
-
-  <main>
-    <div class="grid">
-{cards_html}
+<div class="workspace">
+  <main class="ws-main">
+    <div class="page-header">
+      <h1>BrumalSpark防侵犯专栏</h1>
     </div>
+
+    <section class="section-block" id="sec-articles-list">
+      <div class="section-bar">
+        <h2>全部文章</h2>
+      </div>
+      <div class="list-table">
+{rows_html}
+      </div>
+    </section>
   </main>
 
-  <footer>
+  <footer class="ws-footer">
     <span>© {year} InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
+
+<script src="js/workstation-shell.js" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -893,13 +625,14 @@ def render_index_cards(articles: list[dict[str, Any]]) -> str:
         is_ext = href.startswith("http://") or href.startswith("https://")
         target_attr = ' target="_blank" rel="noopener noreferrer"' if is_ext else ""
         date_str = item.get("date", "")
-        meta_line = f'\n        <span class="num">{html.escape(date_str)}</span>' if date_str else ""
+        href_esc = html.escape(href, quote=True)
+        title_esc = html.escape(item["title"])
         lines.append(
-            f'      <a class="tilt-card" href="{html.escape(href, quote=True)}"{target_attr}>{meta_line}\n'
-            f'        <h3>{html.escape(item["title"])}</h3>\n'
-            f'        <p>{html.escape(item["summary"])}</p>\n'
-            f'        <span class="go">阅读全文</span>\n'
-            f'      </a>'
+            f'        <div class="list-row grid-home-article">\n'
+            f'          <span class="date-cell">{html.escape(date_str)}</span>\n'
+            f'          <a class="row-title" href="{href_esc}"{target_attr}>{title_esc}</a>\n'
+            f'          <div class="action-group"><a class="btn btn--ghost" href="{href_esc}"{target_attr}>阅读</a></div>\n'
+            f'        </div>'
         )
     return "\n".join(lines)
 
@@ -912,22 +645,13 @@ def update_index_html(articles: list[dict[str, Any]]) -> None:
         flags=re.S,
     )
     if marker_re.search(content):
-        # 使用 lambda 避免正文/摘要含反斜杠时 re.sub 转义崩溃
         new_content = marker_re.sub(
-            lambda m: f"{m.group(1)}\n{cards_html}\n      {m.group(2)}",
+            lambda m: f"{m.group(1)}\n{cards_html}\n        {m.group(2)}",
             content,
             count=1,
         )
     else:
-        sec_re = re.compile(
-            r'(<section id="brumalspark" class="module">.*?<div class="tilt-grid">)(.*?)(</div>\s*</section>)',
-            flags=re.S,
-        )
-        m = sec_re.search(content)
-        if not m:
-            raise RuntimeError("未能在 index.html 中找到 #brumalspark 的 .tilt-grid 区块。")
-        replacement = f"{m.group(1)}\n      <!-- ARTICLES_START -->\n{cards_html}\n      <!-- ARTICLES_END -->\n    {m.group(3)}"
-        new_content = content[:m.start()] + replacement + content[m.end():]
+        raise RuntimeError("未能在 index.html 中找到 <!-- ARTICLES_START --> 标记。")
     INDEX_HTML.write_text(new_content, encoding="utf-8", newline="\n")
 
 

@@ -1,161 +1,68 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proximal Horizons | 近界地平线 - 往日回顾 - InnerSparx</title>
-<meta name="description" content="Proximal Horizons | 近界地平线 往日回顾归档，按发布日期降序排列。">
-<meta property="og:title" content="Proximal Horizons | 近界地平线 - 往日回顾">
-<meta property="og:description" content="Proximal Horizons | 近界地平线 往日回顾归档。">
+<title>Proximal Horizons 近界地平线 - InnerSparx</title>
+<meta name="description" content="Proximal Horizons 近界地平线 往日回顾归档，按发布日期降序排列。">
+<meta property="og:title" content="Proximal Horizons 近界地平线 - InnerSparx">
+<meta property="og:description" content="Proximal Horizons 近界地平线 往日回顾归档。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}
-::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}
-.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}
-.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
-.nav-links { display: flex; gap: 1.8rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; }
-.nav-links a { transition: color .2s; white-space: nowrap; }
-.nav-links a:hover { color: #f1ede1; }
-header { padding: 8rem 6vw 2.4rem; max-width: 58rem; width: 100%; margin: 0 auto; }
-header h1 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 500; line-height: 1.25; }
-header .intro { margin-top: 1rem; font-size: .96rem; letter-spacing: .1em; color: #8f9e94; }
-main { max-width: 58rem; width: 100%; margin: 0 auto; padding: .6rem 6vw 5rem; flex: 1; }
-.archive-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid rgba(241,237,225,.12);
-}
-.archive-item {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.4rem;
-  padding: 1.5rem 1rem;
-  border-bottom: 1px solid rgba(241,237,225,.12);
-  transition: background .2s, border-color .2s;
-}
-.archive-item:hover {
-  background: rgba(168,191,174,.06);
-  border-bottom-color: rgba(168,191,174,.35);
-}
-.archive-main {
-  display: flex;
-  flex-direction: column;
-  gap: .45rem;
-  min-width: 0;
-}
-.archive-date {
-  font-size: .82rem;
-  letter-spacing: .2em;
-  color: #93a99b;
-  font-variant-numeric: tabular-nums;
-}
-.archive-title {
-  font-size: 1.22rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: #f1ede1;
-}
-.archive-meta {
-  flex-shrink: 0;
-  font-size: .86rem;
-  letter-spacing: .14em;
-  color: #a9b8ad;
-  white-space: nowrap;
-}
-.archive-item:hover .archive-meta { color: #f1ede1; }
-footer {
-  border-top: 1px solid rgba(241,237,225,.1);
-  padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  font-size: .85rem; color: #7f8d84;
-}
-@media (max-width: 640px) {
-  nav { padding: 1rem 1.1rem; }
-  .nav-links { gap: 1rem; font-size: .85rem; letter-spacing: .08em; }
-  header { padding: 6.6rem 1.25rem 2rem; }
-  main { padding: .6rem 1.25rem 4rem; }
-  .archive-item { flex-direction: column; gap: .6rem; padding: 1.25rem .4rem; }
-  .archive-title { font-size: 1.1rem; }
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css">
 </head>
-<body>
-<div class="page">
-  <nav>
-    <a href="index.html" class="brand">InnerSparx</a>
-    <div class="nav-links">
-      <a href="index.html">返回主页</a>
-      <a href="horizons/day-04.html">今日探索</a>
-    </div>
-  </nav>
+<body data-page="horizons" data-root="" data-crumb="Proximal Horizons 近界地平线">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
 
-  <header>
-    <h1>Proximal Horizons | 近界地平线</h1>
-    <p class="intro">往日回顾 · 按发布日期降序排列</p>
-  </header>
-
-  <main>
-    <div class="archive-list">
-      <!-- HORIZONS_START -->
-      <a class="archive-item" href="horizons/day-04.html">
-        <div class="archive-main">
-          <span class="archive-date">2026-12-31</span>
-          <span class="archive-title">Day 4：为什么总觉得“是我这个人不行”？——从福柯的规训凝视到叙事疗法的「外化对话」</span>
-        </div>
-        <span class="archive-meta">约 4 分钟 →</span>
-      </a>
-      <a class="archive-item" href="horizons/day-03.html">
-        <div class="archive-main">
-          <span class="archive-date">2026-12-30</span>
-          <span class="archive-title">Day 3：为什么越想把痛苦赶走，它反而咬得越紧？——从功能性语境主义到 ACT 的「认知解离」</span>
-        </div>
-        <span class="archive-meta">约 7 分钟 →</span>
-      </a>
-      <a class="archive-item" href="horizons/day-02.html">
-        <div class="archive-main">
-          <span class="archive-date">2026-12-27</span>
-          <span class="archive-title">Day 2：为什么“道理我都懂，但根本进不去”？——从婴儿用头点灯到心理治疗的「认识论信任」</span>
-        </div>
-        <span class="archive-meta">约 7 分钟 →</span>
-      </a>
-      <a class="archive-item" href="horizons/day-01.html">
-        <div class="archive-main">
-          <span class="archive-date">2026-12-26</span>
-          <span class="archive-title">Day 1：为什么系统崩溃前会先“变慢”？——从控制论极点、电网失稳到心理症状网络的「临界慢化」</span>
-        </div>
-        <span class="archive-meta">约 8 分钟 →</span>
-      </a>
-      <!-- HORIZONS_END -->
+<div class="workspace">
+  <main class="ws-main">
+    <div class="page-header">
+      <h1>Proximal Horizons 近界地平线</h1>
+      <a class="btn btn--primary" href="horizons/day-04.html">今日探索</a>
     </div>
+
+    <section class="section-block" id="sec-horizon-archive">
+      <div class="section-bar">
+        <h2>往日回顾</h2>
+      </div>
+      <div class="list-table">
+        <!-- HORIZONS_START -->
+        <a class="list-row grid-archive-horizon" href="horizons/day-04.html" data-outline-item data-outline-href="horizons/day-04.html" data-outline-label="Day 4：叙事疗法「外化对话」">
+          <span class="date-cell">2026-12-31</span>
+          <span class="row-title">Day 4：为什么总觉得“是我这个人不行”？——从福柯的规训凝视到叙事疗法的「外化对话」</span>
+          <span class="count-cell" style="text-align:right;">约 4 分钟 →</span>
+        </a>
+        <a class="list-row grid-archive-horizon" href="horizons/day-03.html" data-outline-item data-outline-href="horizons/day-03.html" data-outline-label="Day 3：ACT「认知解离」">
+          <span class="date-cell">2026-12-30</span>
+          <span class="row-title">Day 3：为什么越想把痛苦赶走，它反而咬得越紧？——从功能性语境主义到 ACT 的「认知解离」</span>
+          <span class="count-cell" style="text-align:right;">约 7 分钟 →</span>
+        </a>
+        <a class="list-row grid-archive-horizon" href="horizons/day-02.html" data-outline-item data-outline-href="horizons/day-02.html" data-outline-label="Day 2：心理治疗「认识论信任」">
+          <span class="date-cell">2026-12-27</span>
+          <span class="row-title">Day 2：为什么“道理我都懂，但根本进不去”？——从婴儿用头点灯到心理治疗的「认识论信任」</span>
+          <span class="count-cell" style="text-align:right;">约 7 分钟 →</span>
+        </a>
+        <a class="list-row grid-archive-horizon" href="horizons/day-01.html" data-outline-item data-outline-href="horizons/day-01.html" data-outline-label="Day 1：心理症状网络「临界慢化」">
+          <span class="date-cell">2026-12-26</span>
+          <span class="row-title">Day 1：为什么系统崩溃前会先“变慢”？——从控制论极点、电网失稳到心理症状网络的「临界慢化」</span>
+          <span class="count-cell" style="text-align:right;">约 8 分钟 →</span>
+        </a>
+        <!-- HORIZONS_END -->
+      </div>
+    </section>
   </main>
 
-  <footer>
+  <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
+
+<script src="js/workstation-shell.js" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

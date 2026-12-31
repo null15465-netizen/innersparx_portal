@@ -1,166 +1,53 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>资料收录 - InnerSparx</title>
+<title>临床精神障碍诊疗手册收录 - InnerSparx</title>
 <meta name="description" content="整理 DSM-5（22 大类结构化导读、APA 官方出版与免费评估量表）与 ICD-11（WHO 官方浏览器与 CC BY-NC-SA 3.0 IGO 完整 CDDR 手册资源）。">
-<meta property="og:title" content="资料收录 - InnerSparx">
+<meta property="og:title" content="临床精神障碍诊疗手册收录 - InnerSparx">
 <meta property="og:description" content="DSM-5 与 ICD-11 精神障碍诊断体系官方出处、完整目录导读与开放评估工具索引。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}
-::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, summary:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.16), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}
-.page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}
-.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
-.nav-links { display: flex; gap: 1.6rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; flex-wrap: wrap; justify-content: flex-end; }
-.nav-links a { transition: color .2s; white-space: nowrap; }
-.nav-links a:hover { color: #f1ede1; }
-
-header { padding: 8rem 6vw 2.4rem; max-width: 78rem; width: 100%; margin: 0 auto; }
-header h1 { font-size: clamp(2.1rem, 4.8vw, 3.5rem); font-weight: 500; line-height: 1.22; }
-header .intro { margin-top: 1.3rem; max-width: 54rem; font-size: 1.02rem; line-height: 1.95; color: #b9b4a6; }
-
-main { max-width: 78rem; width: 100%; margin: 0 auto; padding: .5rem 6vw 5rem; flex: 1; }
-.notice-card {
-  border-radius: 16px; padding: 1.3rem 1.5rem;
-  background: rgba(168,191,174,.07); border: 1px solid rgba(168,191,174,.25);
-  border-left: 4px solid #a8bfae;
-  color: #d4ddd6; font-size: .94rem; line-height: 1.85;
-}
-.manual-section { margin-top: 3.2rem; }
-.sec-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
-  padding-bottom: .8rem; border-bottom: 1px solid rgba(241,237,225,.14);
-}
-.sec-head h2 { font-size: 1.55rem; font-weight: 600; color: #f5f2e9; }
-
-.meta-grid {
-  margin-top: 1.4rem;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem;
-}
-.meta-card {
-  border-radius: 18px; padding: 1.5rem;
-  background: rgba(241,237,225,.045); border: 1px solid rgba(241,237,225,.12);
-  display: flex; flex-direction: column; gap: .65rem;
-}
-.meta-card h3 { font-size: 1.12rem; color: #f5f2e9; }
-.meta-card p { font-size: .9rem; line-height: 1.8; color: #b7c2ba; }
-.ext-link {
-  margin-top: auto; padding-top: .4rem;
-  display: inline-flex; align-items: center; justify-content: space-between;
-  color: #a8bfae; font-size: .88rem; letter-spacing: .08em;
-  border-top: 1px solid rgba(241,237,225,.08);
-  transition: color .2s;
-}
-.ext-link:hover { color: #f1ede1; }
-.ext-link::after { content: "→"; font-family: Arial, sans-serif; margin-left: .5rem; }
-
-details.chapter-box {
-  margin-top: 1.6rem;
-  border-radius: 18px;
-  background: rgba(241,237,225,.035);
-  border: 1px solid rgba(241,237,225,.12);
-  overflow: hidden;
-}
-details.chapter-box summary {
-  cursor: pointer; padding: 1.15rem 1.4rem;
-  font-size: 1.05rem; font-weight: 600; color: #e8efe9;
-  list-style: none; display: flex; justify-content: space-between; align-items: center;
-}
-details.chapter-box summary::-webkit-details-marker { display: none; }
-details.chapter-box summary::after { content: "展开 / 收起"; font-size: .82rem; color: #93a99b; font-weight: 400; letter-spacing: .12em; }
-.chapter-grid {
-  padding: 0 1.4rem 1.4rem;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .85rem;
-}
-.chapter-item {
-  padding: .95rem 1rem; border-radius: 12px;
-  background: rgba(10,14,12,.55); border: 1px solid rgba(241,237,225,.08);
-}
-.chapter-num { font-size: .76rem; letter-spacing: .18em; color: #93a99b; }
-.chapter-item h4 { margin-top: .3rem; font-size: .98rem; color: #f5f2e9; }
-.chapter-en { margin-top: .2rem; font-size: .8rem; color: #8f9e94; }
-.chapter-item p { margin-top: .45rem; font-size: .85rem; line-height: 1.68; color: #b7c2ba; }
-
-footer {
-  border-top: 1px solid rgba(241,237,225,.1);
-  padding: 2.2rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  font-size: .85rem; color: #7f8d84;
-}
-@media (max-width: 640px) {
-  nav { padding: 1rem 1.1rem; }
-  .nav-links { gap: .9rem; font-size: .84rem; letter-spacing: .06em; }
-  header { padding: 6.5rem 5vw 1.8rem; }
-  main { padding-left: 5vw; padding-right: 5vw; }
-  .meta-grid, .chapter-grid { grid-template-columns: 1fr; }
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css">
 </head>
-<body>
-<div class="page">
-  <nav>
-    <a href="index.html" class="brand">InnerSparx</a>
-    <div class="nav-links">
-      <a href="scales.html">心理测量</a>
-      <a href="articles.html">Brumal Spark专栏</a>
-      <a href="index.html">返回主页</a>
+<body data-page="manuals" data-root="" data-crumb="临床精神障碍诊疗手册收录">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
+
+<div class="workspace">
+  <main class="ws-main">
+    <div class="page-header">
+      <h1>临床精神障碍诊疗手册收录</h1>
     </div>
-  </nav>
 
-  <header>
-    <h1>资料收录</h1>
-    <p class="intro">分别收录 DSM-5 / DSM-5-TR 与 ICD-11 精神、行为和神经发育障碍官方出处、完整分类章目导读与开放许可电子手册资源。</p>
-  </header>
-
-  <main>
-    <div class="notice-card">
+    <div class="notice-box" id="manual-notice" style="margin-top:16px;" data-outline-item data-outline-label="使用与版权说明">
       <strong>使用与版权说明：</strong>本页面尊重国际与国内出版版权，不托管受商业版权限制的 DSM-5 完整扫描版 PDF；内容仅作科研学习与索引参考，临床诊断须由执业精神科医师或临床心理学专业人员完成。DSM-5 部分提供官方及中文权威译本出版信息、全 22 大类导读以及 APA 官方免费开放评估工具；ICD-11 部分完整链接世界卫生组织（WHO）官方在线浏览器与遵循 <strong>CC BY-NC-SA 3.0 IGO</strong> 协议公开发布的 2024 版 CDDR 完整诊断需求手册，所有资源均清晰标注出处。
     </div>
 
     <!-- DSM-5 -->
-    <section class="manual-section" id="dsm5">
-      <div class="sec-head">
+    <section class="section-block" id="dsm5" data-outline-item data-outline-label="一、DSM-5 / DSM-5-TR">
+      <div class="section-bar">
         <h2>一、DSM-5 / DSM-5-TR（精神障碍诊断与统计手册第 5 版）</h2>
       </div>
 
-      <div class="meta-grid">
-        <div class="meta-card">
+      <div class="manual-cards-grid">
+        <div class="manual-card">
           <h3>APA 官方出版与修订信息</h3>
           <p>由美国精神医学学会（American Psychiatric Association, APA）编撰出版，2013 年发布第五版（DSM-5），2022 年发布文本修订版（DSM-5-TR），是全球精神医学科研与临床实践的核心分类参考之一。</p>
-          <a class="ext-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm" target="_blank" rel="noopener noreferrer">访问 APA DSM 官方页面</a>
+          <a class="ext-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm" target="_blank" rel="noopener noreferrer">访问 APA DSM 官方页面 →</a>
         </div>
-        <div class="meta-card">
+        <div class="manual-card">
           <h3>中文权威译本出处</h3>
           <p>书名：《精神障碍诊断与统计手册（第5版）》<br>主译：张道龙 等 · 出版：北京大学出版社（2015）<br>ISBN：978-7-301-25812-5（建议通过正规图书馆或官方出版渠道查阅完整条文）。</p>
-          <a class="ext-link" href="https://www.pup.cn/" target="_blank" rel="noopener noreferrer">北京大学出版社官网</a>
+          <a class="ext-link" href="https://www.pup.cn/" target="_blank" rel="noopener noreferrer">北京大学出版社官网 →</a>
         </div>
-        <div class="meta-card">
+        <div class="manual-card">
           <h3>APA 官方免费开放评估量表</h3>
           <p>APA 在官网向临床医师与科研人员免费开放部分第 3 部分评估工具，包括成人/儿童横断面症状量表（Level 1 / Level 2）、WHODAS 2.0 残疾评估及 DSM-5 人格问卷（PID-5）等。</p>
-          <a class="ext-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures" target="_blank" rel="noopener noreferrer">获取 APA 免费评估量表</a>
+          <a class="ext-link" href="https://www.psychiatry.org/psychiatrists/practice/dsm/educational-resources/assessment-measures" target="_blank" rel="noopener noreferrer">获取 APA 免费评估量表 →</a>
         </div>
       </div>
 
@@ -194,26 +81,26 @@ footer {
     </section>
 
     <!-- ICD-11 -->
-    <section class="manual-section" id="icd11">
-      <div class="sec-head">
+    <section class="section-block" id="icd11" data-outline-item data-outline-label="二、ICD-11">
+      <div class="section-bar">
         <h2>二、ICD-11（第 06 章：精神、行为和神经发育障碍）</h2>
       </div>
 
-      <div class="meta-grid">
-        <div class="meta-card">
+      <div class="manual-cards-grid">
+        <div class="manual-card">
           <h3>WHO ICD-11 官方在线浏览器（中文 / 英文）</h3>
           <p>世界卫生组织官方维护的国际疾病分类第 11 次修订本实时编码浏览平台，可直接检索第 06 章（6A00–6E8Z）完整中英文条目与诊断层级。</p>
-          <a class="ext-link" href="https://icd.who.int/browse/2024-01/mms/zh" target="_blank" rel="noopener noreferrer">打开 ICD-11 官方中文浏览器</a>
+          <a class="ext-link" href="https://icd.who.int/browse/2024-01/mms/zh" target="_blank" rel="noopener noreferrer">打开 ICD-11 官方中文浏览器 →</a>
         </div>
-        <div class="meta-card">
+        <div class="manual-card">
           <h3>WHO 2024 完整临床指南（CDDR 官方出版页）</h3>
           <p>《Clinical descriptions and diagnostic requirements for ICD-11 mental, behavioural and neurodevelopmental disorders》（ISBN 978-92-4-007726-3）。由 WHO 于 2024 年 3 月正式发布，含全部临床描述与诊断要求。</p>
-          <a class="ext-link" href="https://www.who.int/publications/i/item/9789240077263" target="_blank" rel="noopener noreferrer">访问 WHO 官方出版页面</a>
+          <a class="ext-link" href="https://www.who.int/publications/i/item/9789240077263" target="_blank" rel="noopener noreferrer">访问 WHO 官方出版页面 →</a>
         </div>
-        <div class="meta-card">
+        <div class="manual-card">
           <h3>WHO IRIS 完整版 PDF 官方下载（开放许可）</h3>
           <p>授权协议：<strong>CC BY-NC-SA 3.0 IGO</strong>（署名—非商业性使用—相同方式共享）。可通过世界卫生组织机构知识库（IRIS）免费获取完整英文原版 PDF。</p>
-          <a class="ext-link" href="https://iris.who.int/handle/10665/375767" target="_blank" rel="noopener noreferrer">前往 WHO IRIS 下载完整 PDF</a>
+          <a class="ext-link" href="https://iris.who.int/handle/10665/375767" target="_blank" rel="noopener noreferrer">前往 WHO IRIS 下载完整 PDF →</a>
         </div>
       </div>
 
@@ -237,11 +124,14 @@ footer {
     </section>
   </main>
 
-  <footer>
+  <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
+
+<script src="js/workstation-shell.js" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

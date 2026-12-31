@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,285 +9,24 @@
 <meta property="og:description" content="从功能性语境主义到 ACT 的「认知解离」。">
 <meta property="og:type" content="article">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  background: #0a0e0c;
-  color: #f1ede1;
-  font-family: 'STZhongsong', '华文中宋', 'Songti SC', 'Noto Serif SC', 'SimSun', serif;
-  overflow-x: hidden;
-}
-::selection { background: rgba(209,224,214,.85); color: #0a0e0c; }
-a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 2px solid #a8bfae; outline-offset: 3px; }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(118,150,133,.15), transparent 60%),
-    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(201,168,106,.05), transparent 60%);
-}
-.page { position: relative; z-index: 1; }
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: 1.4rem 2.2rem;
-  background: linear-gradient(to bottom, rgba(10,14,12,.92), rgba(10,14,12,.45) 75%, transparent);
-}
-.brand { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; flex-shrink: 0; }
-.nav-links { display: flex; gap: 1.8rem; font-size: .92rem; letter-spacing: .14em; color: #a9b8ad; }
-.nav-links a { transition: color .2s; white-space: nowrap; }
-.nav-links a:hover { color: #f1ede1; }
-article {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 8.5rem 1.8rem 5rem;
-}
-.article-title {
-  font-size: clamp(1.7rem, 3.8vw, 2.55rem);
-  font-weight: 500;
-  line-height: 1.38;
-  color: #f5f2e9;
-}
-.article-meta {
-  margin-top: 1.3rem;
-  padding-bottom: 1.8rem;
-  border-bottom: 1px solid rgba(241,237,225,.12);
-  font-size: .88rem;
-  letter-spacing: .12em;
-  color: #8f9e94;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-}
-.article-body {
-  margin-top: 2.4rem;
-  font-size: 1.06rem;
-  line-height: 2.02;
-  color: #dfd9ca;
-  word-break: break-word;
-}
-.article-body p { margin: 1.35rem 0; }
-.article-body h2 {
-  margin: 2.8rem 0 1.15rem;
-  font-size: 1.44rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: #f5f2e9;
-  padding-left: .9rem;
-  border-left: 3px solid #93a99b;
-  letter-spacing: .03em;
-}
-.article-body h2.section-appendix {
-  margin: 3rem 0 1rem;
-  padding: 1.45rem 0 0;
-  border-left: none;
-  border-top: 1px solid rgba(241, 237, 225, .12);
-  font-size: 1.14rem;
-  color: #c8d3cb;
-  letter-spacing: .1em;
-}
-.article-body strong { color: #f5f2e9; font-weight: 600; }
-.article-body em { font-style: italic; }
-.article-body ul, .article-body ol {
-  margin: 1.2rem 0 1.4rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: .7rem;
-}
-.article-body li { line-height: 1.95; }
-.article-body blockquote {
-  margin: 1.8rem 0;
-  padding: 1.1rem 1.4rem;
-  border-left: 3px solid #93a99b;
-  background: rgba(168,191,174,.07);
-  color: #d4ddd6;
-  border-radius: 0 12px 12px 0;
-  font-size: .98rem;
-  line-height: 1.9;
-}
-.article-refs p {
-  font-size: .9rem;
-  line-height: 1.75;
-  color: #a9b8ad;
-  margin: .75rem 0;
-  word-break: break-word;
-}
-.article-refs a {
-  color: #93a99b;
-  border-bottom: 1px dotted rgba(147,169,155,.45);
-  transition: color .2s, border-color .2s;
-}
-.article-refs a:hover { color: #e8efe9; border-color: #e8efe9; }
-.recap-card {
-  margin: 1.2rem 0 .4rem;
-  padding: 1.35rem 1.5rem;
-  border-radius: 16px;
-  background: rgba(168,191,174,.06);
-  border: 1px solid rgba(168,191,174,.22);
-  font-size: .96rem;
-  line-height: 1.9;
-  color: #d4ddd6;
-}
-.recap-card p { margin: .65rem 0; }
-.recap-card p:first-child { margin-top: 0; }
-.recap-card p:last-child { margin-bottom: 0; }
-.recap-chain {
-  margin: 1rem 0;
-  padding: 1rem 1.15rem;
-  border-radius: 10px;
-  background: rgba(10,14,12,.55);
-  border: 1px solid rgba(241,237,225,.1);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Songti SC', monospace;
-  font-size: .88rem;
-  line-height: 1.78;
-  color: #cbd8cf;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-.quiz-head {
-  margin: 3rem 0 1rem;
-  padding: 1.45rem 0 0;
-  border-top: 1px solid rgba(241, 237, 225, .12);
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-.article-body .quiz-head h2.section-appendix {
-  margin: 0;
-  padding: 0;
-  border-top: none;
-}
-.answer-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  cursor: pointer;
-  user-select: none;
-  font-size: .88rem;
-  letter-spacing: .08em;
-  color: #a9b8ad;
-  transition: color .2s;
-}
-.answer-toggle:hover { color: #f1ede1; }
-.answer-toggle input {
-  position: absolute;
-  opacity: 0;
-  width: 1px;
-  height: 1px;
-  pointer-events: none;
-}
-.toggle-track {
-  position: relative;
-  width: 2.2rem;
-  height: 1.22rem;
-  border-radius: 999px;
-  background: rgba(241, 237, 225, .14);
-  border: 1px solid rgba(168, 191, 174, .32);
-  transition: background .2s, border-color .2s;
-  flex-shrink: 0;
-}
-.toggle-track::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: .18rem;
-  width: .82rem;
-  height: .82rem;
-  border-radius: 50%;
-  background: #cbd8cf;
-  transform: translateY(-50%);
-  transition: transform .2s, background .2s;
-}
-.answer-toggle input:checked + .toggle-track {
-  background: rgba(147, 169, 155, .42);
-  border-color: #a8bfae;
-}
-.answer-toggle input:checked + .toggle-track::after {
-  transform: translate(.94rem, -50%);
-  background: #f5f2e9;
-}
-.answer-toggle input:focus-visible + .toggle-track {
-  outline: 2px solid #a8bfae;
-  outline-offset: 3px;
-}
-.article-quiz {
-  margin-top: .4rem;
-  font-size: .96rem;
-  line-height: 1.9;
-  color: #d4ddd6;
-}
-.article-quiz li { margin: .75rem 0 1.2rem; }
-.quiz-question { font-size: inherit; line-height: inherit; }
-.quiz-answer {
-  margin-top: 1.9em;
-  font-size: inherit;
-  line-height: inherit;
-  color: #d4ddd6;
-}
-.quiz-answer[hidden] { display: none; }
-.quiz-answer p { margin: .85rem 0; font-size: inherit; line-height: inherit; }
-.quiz-answer p:first-child { margin-top: 0; }
-.quiz-answer p:last-child { margin-bottom: 0; }
-.quiz-answer ul {
-  margin: .75rem 0 .75rem 1.35rem;
-  gap: .45rem;
-}
-.quiz-answer li { margin: 0; line-height: inherit; }
-.quiz-answer strong {
-  color: #f5f2e9;
-  font-weight: 600;
-  background: rgba(147, 169, 155, .16);
-  padding: .05em .28em;
-  border-radius: 4px;
-}
-.article-nav {
-  margin-top: 2.8rem;
-  display: flex;
-  justify-content: flex-start;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-.btn-back {
-  display: inline-block;
-  padding: .75rem 1.4rem;
-  border-radius: 999px;
-  background: rgba(168,191,174,.14);
-  border: 1px solid rgba(168,191,174,.35);
-  color: #e8efe9;
-  font-size: .9rem;
-  letter-spacing: .16em;
-  transition: background .25s, color .25s;
-}
-.btn-back:hover { background: #a8bfae; color: #0a0e0c; border-color: #a8bfae; }
-@media (max-width: 640px) {
-  nav { padding: 1rem 1.1rem; }
-  .nav-links { gap: 1rem; font-size: .85rem; letter-spacing: .08em; }
-  article { padding: 6.8rem 1.25rem 4rem; }
-  .article-body { font-size: 1rem; }
-}
-</style>
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
+<link rel="stylesheet" href="../css/workstation.css">
 </head>
-<body>
-<div class="page">
-  <nav>
-    <a href="../index.html" class="brand">InnerSparx</a>
-    <div class="nav-links">
-      <a href="../index.html">返回主页</a>
-      <a href="../horizons.html">往期回顾</a>
-    </div>
-  </nav>
+<body data-page="horizons" data-root="../" data-crumb="Proximal Horizons 近界地平线 / Day 3" data-topbar-link-href="../horizons.html" data-topbar-link-label="往期回顾">
+<header class="topbar" id="wsTopbar"></header>
+<aside class="sidebar" id="wsSidebar"></aside>
+<div class="sidebar-backdrop" id="wsBackdrop"></div>
 
-  <article>
-    <h1 class="article-title">Day 3：为什么越想把痛苦赶走，它反而咬得越紧？——从功能性语境主义到 ACT 的「认知解离」</h1>
-    <div class="article-meta">
+<div class="workspace">
+  <main class="ws-main ws-main--reading">
+    <article class="ws-article">
+      <h1 class="article-title">Day 3：为什么越想把痛苦赶走，它反而咬得越紧？——从功能性语境主义到 ACT 的「认知解离」</h1>
+      <div class="article-meta">
       <span>发布时间：2026-12-30</span>
       <span>预计阅读：约 7 分钟</span>
     </div>
 
-    <div class="article-body">
+      <div class="article-body">
       <p>你大概有过这种体验：夜里躺下时，脑海里忽然冒出一句很刺耳的话——“我肯定又要把这件事搞砸了”或者“别人其实并不喜欢我”。</p>
       <p>按照最本能的反应，人通常会立刻做两件事之一：要么拼命把它按下去，命令自己“别想了、开心一点”；要么在脑子里开庭审讯，找证据反驳自己，“不对啊，上次明明做得还行”。</p>
       <p>可奇怪的是，很多时候，你越想把这股难受赶走，它反而黏得越紧。</p>
@@ -386,11 +125,19 @@ article {
       </ol>
     </div>
 
-    <div class="article-nav">
-      <a href="../horizons.html" class="btn-back">往期回顾</a>
-    </div>
-  </article>
+      <div class="article-nav">
+        <a href="../horizons.html" class="btn btn--lg">往期回顾</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="ws-footer">
+    <span>© 2026 InnerSparx</span>
+    <span>仅保留基础安全访问日志用于防范恶意攻击</span>
+    <span>版权归作者所有，未经许可不得复制或分发</span>
+  </footer>
 </div>
+
 <script>
 (function () {
   var toggle = document.getElementById('toggleAnswers');
@@ -406,6 +153,7 @@ article {
   sync();
 })();
 </script>
+<script src="../js/workstation-shell.js" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
