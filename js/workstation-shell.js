@@ -76,6 +76,7 @@
   }
 
   function setDesktopCollapsed(collapsed) {
+    document.documentElement.classList.toggle("sidebar-collapsed", collapsed);
     document.body.classList.toggle("sidebar-collapsed", collapsed);
     try {
       window.localStorage.setItem(SIDEBAR_KEY, collapsed ? "collapsed" : "open");
@@ -85,9 +86,16 @@
     syncSidebarAria();
   }
 
-  function setMobileOpen(open) {
+  function setMobileOpen(open, restoreFocus) {
     document.body.classList.toggle("sidebar-open", open);
     syncSidebarAria();
+    if (open) {
+      var firstLink = document.querySelector("#wsSidebar a");
+      if (firstLink) firstLink.focus();
+    } else if (restoreFocus) {
+      var btn = document.getElementById("wsSidebarBtn");
+      if (btn) btn.focus();
+    }
   }
 
   function syncSidebarAria() {
@@ -95,7 +103,10 @@
     if (!btn) return;
     var expanded = isMobile()
       ? document.body.classList.contains("sidebar-open")
-      : !document.body.classList.contains("sidebar-collapsed");
+      : !(
+          document.documentElement.classList.contains("sidebar-collapsed") ||
+          document.body.classList.contains("sidebar-collapsed")
+        );
     btn.setAttribute("aria-expanded", expanded ? "true" : "false");
   }
 
@@ -142,9 +153,12 @@
     toggleBtn.appendChild(createHamburgerSvg());
     toggleBtn.addEventListener("click", function () {
       if (isMobile()) {
-        setMobileOpen(!document.body.classList.contains("sidebar-open"));
+        setMobileOpen(!document.body.classList.contains("sidebar-open"), false);
       } else {
-        setDesktopCollapsed(!document.body.classList.contains("sidebar-collapsed"));
+        var isCollapsed =
+          document.documentElement.classList.contains("sidebar-collapsed") ||
+          document.body.classList.contains("sidebar-collapsed");
+        setDesktopCollapsed(!isCollapsed);
       }
     });
     left.appendChild(toggleBtn);
@@ -186,6 +200,14 @@
     applyTheme(getCurrentTheme());
   }
 
+  var CRUMB_HREF_MAP = {
+    "end gender apartheid 阿富汗妇女权益维护专站": "resources.html",
+    "BrumalSpark防侵犯专栏": "articles.html",
+    "心理测量平台": "scales.html",
+    "Proximal Horizons 近界地平线科普专栏": "horizons.html",
+    "临床精神障碍诊疗手册收录": "manuals.html",
+  };
+
   function renderBreadcrumbContent(crumbEl, root, crumbText) {
     if (!crumbEl) return;
     crumbEl.textContent = "";
@@ -205,12 +227,22 @@
         crumbEl.appendChild(sep);
       }
 
-      var span = document.createElement("span");
-      if (idx === parts.length - 1) {
-        span.className = "breadcrumb-current";
+      var isLast = idx === parts.length - 1;
+      var mappedHref = !isLast ? CRUMB_HREF_MAP[part] : "";
+      if (mappedHref) {
+        var link = document.createElement("a");
+        link.className = "breadcrumb-link";
+        link.href = root + mappedHref;
+        link.textContent = part;
+        crumbEl.appendChild(link);
+      } else {
+        var span = document.createElement("span");
+        if (isLast) {
+          span.className = "breadcrumb-current";
+        }
+        span.textContent = part;
+        crumbEl.appendChild(span);
       }
-      span.textContent = part;
-      crumbEl.appendChild(span);
     });
   }
 
@@ -227,7 +259,7 @@
         document.body.appendChild(aside);
       }
     }
-    aside.setAttribute("aria-label", "工作站主导航");
+    aside.setAttribute("aria-label", "主导航");
     aside.textContent = "";
 
     // 上半区：InnerSparx个人工作站（父级突出标题） + 5 大主题（子级较小字号）
@@ -301,7 +333,7 @@
       aside.parentNode.insertBefore(backdrop, aside.nextSibling);
     }
     backdrop.onclick = function () {
-      setMobileOpen(false);
+      setMobileOpen(false, true);
     };
   }
 
@@ -520,29 +552,32 @@
     buildTopbar(root, crumbText, extraHref, extraLabel);
     buildSidebar(root, pageId);
 
-    // 恢复桌面侧栏折叠状态
-    if (!isMobile()) {
-      try {
-        if (window.localStorage.getItem(SIDEBAR_KEY) === "collapsed") {
-          document.body.classList.add("sidebar-collapsed");
-        }
-      } catch (_) {}
+    function syncResponsiveSidebar() {
+      if (isMobile()) {
+        document.documentElement.classList.remove("sidebar-collapsed");
+        document.body.classList.remove("sidebar-collapsed");
+      } else {
+        document.body.classList.remove("sidebar-open");
+        var shouldCollapse = false;
+        try {
+          shouldCollapse = window.localStorage.getItem(SIDEBAR_KEY) === "collapsed";
+        } catch (_) {}
+        document.documentElement.classList.toggle("sidebar-collapsed", shouldCollapse);
+        document.body.classList.toggle("sidebar-collapsed", shouldCollapse);
+      }
+      syncSidebarAria();
     }
-    syncSidebarAria();
+
+    syncResponsiveSidebar();
 
     renderOutline();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("wheel", clearPinnedTarget, { passive: true });
     window.addEventListener("touchmove", clearPinnedTarget, { passive: true });
-    window.addEventListener("resize", function () {
-      if (!isMobile()) {
-        document.body.classList.remove("sidebar-open");
-      }
-      syncSidebarAria();
-    });
+    window.addEventListener("resize", syncResponsiveSidebar);
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && document.body.classList.contains("sidebar-open")) {
-        setMobileOpen(false);
+        setMobileOpen(false, true);
       }
       if (
         ev.key === "ArrowDown" ||

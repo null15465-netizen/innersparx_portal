@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>心理测量平台 - InnerSparx</title>
 <meta name="description" content="InnerSparx 心理测量平台：46 项心理量表站内即时作答、本地精准计分与离线报告导出，免费且严格保密。">
+<link rel="canonical" href="https://innersparx.xyz/scale.html">
 <meta property="og:title" content="心理测量平台 - InnerSparx">
 <meta property="og:description" content="InnerSparx 站内原生心理测量工具，支持即时计分与 HTML/CSV 离线导出。">
+<meta property="og:url" content="https://innersparx.xyz/scale.html">
 <meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
-<link rel="stylesheet" href="css/workstation.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){document.documentElement.classList.add('sidebar-collapsed');}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css?v=20261231d">
 </head>
 <body data-page="scale" data-root="" data-crumb="心理测量平台" data-topbar-link-href="scales.html" data-topbar-link-label="全部量表">
 <header class="topbar" id="wsTopbar"></header>
@@ -125,12 +130,13 @@
 
   <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
+    <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
     <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 
-<script src="js/workstation-shell.js" defer></script>
+<script src="js/workstation-shell.js?v=20261231d" defer></script>
 <script src="js/site-tracker.js" defer></script>
 <script type="module">
 import {
@@ -625,14 +631,24 @@ function buildOfflineHtmlReport({ scaleName, userId, submitTime, htmlReport }) {
     padding: 12px 14px; font-size: 12.5px; color: #a8bbb1; word-break: break-word;
   }
   .official-footer a { color: #7ab699; text-decoration: underline; }
-  .footer-copy { text-align: center; margin-top: 24px; font-size: 12px; color: #768c81; }
+  .footer-copy { text-align: center; margin-top: 24px; font-size: 12px; color: #8ca398; }
   @media print {
     body { background: #ffffff !important; color: #141d19 !important; padding: 16px !important; }
     h1, h2, h3, h4, .instruction-card, .report-section, .report-hero, .clinical-table th, .clinical-table td,
     .official-footer, .report-desc, .report-note, .report-suggestion, .factor-desc-text {
       color: #141d19 !important; background: #ffffff !important; border-color: #cccccc !important;
     }
-    .report-score, .report-severity, .factor-score-line { color: #1b6548 !important; }
+    .factor-score-line { color: #1b6548 !important; }
+    .footer-copy { color: #4a5c53 !important; }
+    [style*="#4caf50" i], [style*="#66bb6a" i], [style*="#7ab699" i], [style*="#a8bfae" i],
+    [style*="rgb(76, 175, 80)"], [style*="rgb(102, 187, 106)"], [style*="rgb(122, 182, 153)"] { color: #1b6548 !important; }
+    [style*="#f0b429" i], [style*="#fbc02d" i], [style*="#ffd54f" i], [style*="#e8cfa0" i],
+    [style*="rgb(240, 180, 41)"], [style*="rgb(251, 192, 45)"], [style*="rgb(255, 213, 79)"] { color: #8a5a00 !important; }
+    [style*="#ff9800" i], [style*="#fb8c00" i], [style*="#ffa726" i],
+    [style*="rgb(255, 152, 0)"], [style*="rgb(251, 140, 0)"], [style*="rgb(255, 167, 38)"] { color: #b45309 !important; }
+    [style*="#e57373" i], [style*="#ef5350" i], [style*="#f44336" i], [style*="#e53935" i], [style*="#ff7c7c" i],
+    [style*="rgb(229, 115, 115)"], [style*="rgb(239, 83, 80)"], [style*="rgb(244, 67, 54)"] { color: #b91c1c !important; }
+    [style*="#8fa196" i], [style*="rgb(143, 161, 150)"] { color: #4a5c53 !important; }
     .clinician-banner { background: #fdf5e6 !important; color: #7a5200 !important; border-color: #c49538 !important; }
     .clinical-table th { background: #f3f6f4 !important; }
     .clinical-table tr:nth-child(even) { background: #f7f9f8 !important; }

@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>心理测量平台 - InnerSparx</title>
 <meta name="description" content="InnerSparx 心理测量平台：涵盖跨诊断筛查、情绪、焦虑恐惧、社交焦虑、强迫、创伤解离、双相、睡眠躯体、物质使用、人格特质与情绪智力等 46 项可在线作答心理量表（含 21 项 DSM-5-TR 收录量表），全部免费且严格保密。">
+<link rel="canonical" href="https://innersparx.xyz/scales.html">
 <meta property="og:title" content="心理测量平台 - InnerSparx">
 <meta property="og:description" content="严谨、客观、符合学术标准的 46 项在线标准化心理测量工具入口，含 21 项 DSM-5-TR 官方授权中文版成人自评量表。">
+<meta property="og:url" content="https://innersparx.xyz/scales.html">
 <meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
-<link rel="stylesheet" href="css/workstation.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){document.documentElement.classList.add('sidebar-collapsed');}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css?v=20261231d">
 </head>
 <body data-page="scales" data-root="" data-crumb="心理测量平台">
 <header class="topbar" id="wsTopbar"></header>
@@ -727,6 +732,7 @@
 
   <footer class="ws-footer">
     <span>© 2026 InnerSparx</span>
+    <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
     <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
@@ -767,6 +773,8 @@
       const drawer = row.nextElementSibling;
       if (drawer && drawer.classList.contains('history-drawer') && !show) {
         drawer.classList.remove('open');
+        const toggleBtn = row.querySelector('.btn-last-toggle');
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
       }
       if (show) visibleCount += 1;
     });
@@ -1068,7 +1076,7 @@ renderLocalHistory();
 window.addEventListener('pageshow', renderLocalHistory);
 window.addEventListener('storage', renderLocalHistory);
 </script>
-<script src="js/workstation-shell.js" defer></script>
+<script src="js/workstation-shell.js?v=20261231d" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

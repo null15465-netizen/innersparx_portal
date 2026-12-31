@@ -14,8 +14,8 @@
 <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(_){}})();</script>
-<link rel="stylesheet" href="css/workstation.css">
+<script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){document.documentElement.classList.add('sidebar-collapsed');}}catch(_){}})();</script>
+<link rel="stylesheet" href="css/workstation.css?v=20261231d">
 </head>
 <body data-page="home" data-root="" data-crumb="">
 <header class="topbar" id="wsTopbar"></header>
@@ -323,7 +323,7 @@ syncHomeScaleHistory();
 window.addEventListener("pageshow", syncHomeScaleHistory);
 window.addEventListener("storage", syncHomeScaleHistory);
 </script>
-<script src="js/workstation-shell.js" defer></script>
+<script src="js/workstation-shell.js?v=20261231d" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

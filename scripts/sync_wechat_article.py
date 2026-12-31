@@ -476,9 +476,12 @@ def _current_year() -> int:
 
 def render_article_page(meta: dict[str, str], body_html: str, include_source_link: bool = False) -> str:
     title_esc = html.escape(meta["title"])
+    title_attr = html.escape(meta["title"], quote=True)
     summary_esc = html.escape(meta.get("summary", ""), quote=True)
     author_esc = html.escape(meta["author"])
     date_esc = html.escape(meta["date"])
+    slug_esc = html.escape(meta.get("slug", ""), quote=True)
+    canonical_url = f"https://innersparx.xyz/articles/{slug_esc}.html" if slug_esc else "https://innersparx.xyz/articles.html"
     read_min = estimate_reading_minutes(body_html)
     year = _current_year()
 
@@ -498,14 +501,19 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title_esc} - InnerSparx</title>
 <meta name="description" content="{summary_esc}">
+<link rel="canonical" href="{canonical_url}">
 <meta property="og:title" content="{title_esc} - InnerSparx">
 <meta property="og:description" content="{summary_esc}">
+<meta property="og:url" content="{canonical_url}">
 <meta property="og:type" content="article">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="../css/workstation.css">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
+<link rel="stylesheet" href="../css/workstation.css?v=20261231d">
 </head>
-<body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
+<body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏 / {title_attr}" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
 <header class="topbar" id="wsTopbar"></header>
 <aside class="sidebar" id="wsSidebar"></aside>
 <div class="sidebar-backdrop" id="wsBackdrop"></div>
@@ -516,8 +524,8 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
       <h1 class="article-title">{title_esc}</h1>
       <div class="article-meta">
         <span>作者：{author_esc}</span>
-        <span>发布日期：{date_esc}</span>
-        <span>预计阅读约 {read_min} 分钟</span>
+        <span>发布时间：{date_esc}</span>
+        <span>预计阅读：约 {read_min} 分钟</span>
       </div>
 
       <div class="article-body">
@@ -534,12 +542,13 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 
   <footer class="ws-footer">
     <span>© {year} InnerSparx</span>
+    <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
     <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 
-<script src="../js/workstation-shell.js" defer></script>
+<script src="../js/workstation-shell.js?v=20261231d" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -576,12 +585,17 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BrumalSpark防侵犯专栏 - InnerSparx</title>
 <meta name="description" content="InnerSparx BrumalSpark防侵犯专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
+<link rel="canonical" href="https://innersparx.xyz/articles.html">
 <meta property="og:title" content="BrumalSpark防侵犯专栏 - InnerSparx">
 <meta property="og:description" content="InnerSparx BrumalSpark防侵犯专栏归档，聚焦临床心理、创伤机制、职场安全与反性暴力科普。">
+<meta property="og:url" content="https://innersparx.xyz/articles.html">
 <meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="css/workstation.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
+<link rel="stylesheet" href="css/workstation.css?v=20261231d">
 </head>
 <body data-page="articles" data-root="" data-crumb="BrumalSpark防侵犯专栏">
 <header class="topbar" id="wsTopbar"></header>
@@ -606,12 +620,13 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 
   <footer class="ws-footer">
     <span>© {year} InnerSparx</span>
+    <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
     <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
   </footer>
 </div>
 
-<script src="js/workstation-shell.js" defer></script>
+<script src="js/workstation-shell.js?v=20261231d" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -725,6 +740,7 @@ def main() -> int:
         summary = re.sub(r"\s+", " ", plain).strip()[:64] + "……"
 
     slug = make_slug(meta["date"], args.url, args.slug)
+    meta["slug"] = slug
     meta["summary"] = summary
     meta["tag"] = strip_emoji(args.tag)
     meta["source_url"] = args.url
@@ -763,6 +779,8 @@ def main() -> int:
     replaced = False
     for i, existing in enumerate(articles):
         if existing.get("slug") == slug or (existing.get("source_url") and existing.get("source_url") == args.url):
+            if "sort_order" in existing:
+                record["sort_order"] = existing["sort_order"]
             articles[i] = record
             replaced = True
             break
