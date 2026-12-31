@@ -66,6 +66,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://innersparx.xyz/horizons/day-04.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://innersparx.xyz/horizons/day-03.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

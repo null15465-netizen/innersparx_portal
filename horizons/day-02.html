@@ -119,13 +119,103 @@ article {
   transition: color .2s, border-color .2s;
 }
 .article-refs a:hover { color: #e8efe9; border-color: #e8efe9; }
+.quiz-head {
+  margin: 3rem 0 1rem;
+  padding: 1.45rem 0 0;
+  border-top: 1px solid rgba(241, 237, 225, .12);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.article-body .quiz-head h2.section-appendix {
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+.answer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: .88rem;
+  letter-spacing: .08em;
+  color: #a9b8ad;
+  transition: color .2s;
+}
+.answer-toggle:hover { color: #f1ede1; }
+.answer-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.toggle-track {
+  position: relative;
+  width: 2.2rem;
+  height: 1.22rem;
+  border-radius: 999px;
+  background: rgba(241, 237, 225, .14);
+  border: 1px solid rgba(168, 191, 174, .32);
+  transition: background .2s, border-color .2s;
+  flex-shrink: 0;
+}
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: .18rem;
+  width: .82rem;
+  height: .82rem;
+  border-radius: 50%;
+  background: #cbd8cf;
+  transform: translateY(-50%);
+  transition: transform .2s, background .2s;
+}
+.answer-toggle input:checked + .toggle-track {
+  background: rgba(147, 169, 155, .42);
+  border-color: #a8bfae;
+}
+.answer-toggle input:checked + .toggle-track::after {
+  transform: translate(.94rem, -50%);
+  background: #f5f2e9;
+}
+.answer-toggle input:focus-visible + .toggle-track {
+  outline: 2px solid #a8bfae;
+  outline-offset: 3px;
+}
 .article-quiz {
   margin-top: .4rem;
   font-size: .96rem;
   line-height: 1.9;
   color: #d4ddd6;
 }
-.article-quiz li { margin: .55rem 0; }
+.article-quiz li { margin: .75rem 0 1.2rem; }
+.quiz-question { font-size: inherit; line-height: inherit; }
+.quiz-answer {
+  margin-top: 1.9em;
+  font-size: inherit;
+  line-height: inherit;
+  color: #d4ddd6;
+}
+.quiz-answer[hidden] { display: none; }
+.quiz-answer p { margin: .85rem 0; font-size: inherit; line-height: inherit; }
+.quiz-answer p:first-child { margin-top: 0; }
+.quiz-answer p:last-child { margin-bottom: 0; }
+.quiz-answer ul {
+  margin: .75rem 0 .75rem 1.35rem;
+  gap: .45rem;
+}
+.quiz-answer li { margin: 0; line-height: inherit; }
+.quiz-answer strong {
+  color: #f5f2e9;
+  font-weight: 600;
+  background: rgba(147, 169, 155, .16);
+  padding: .05em .28em;
+  border-radius: 4px;
+}
 .article-nav {
   margin-top: 2.8rem;
   display: flex;
@@ -228,11 +318,39 @@ article {
         <p>[5] Campbell, C., Tanzer, M., Saunders, R., Booker, T., Allison, E., Li, E., O’Dowda, C., Luyten, P., &amp; Fonagy, P. (2021). Development and validation of a self-report measure of epistemic trust. <em>PLOS ONE</em>, 16(4), e0250264. <a href="https://doi.org/10.1371/journal.pone.0250264" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0250264</a></p>
       </div>
 
-      <h2 class="section-appendix">思考</h2>
+      <div class="quiz-head">
+        <h2 class="section-appendix">思考</h2>
+        <label class="answer-toggle">
+          <input type="checkbox" id="toggleAnswers">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>显示答案</span>
+        </label>
+      </div>
       <ol class="article-quiz">
-        <li>在 Gergely 等人（2002）的“用头点灯”实验中，同样是大人用额头碰亮灯箱，为什么双手空闲组有 69% 的婴儿照着学用头点灯，而双手裹毯子组只有 21% 用头、大多数直接用手？婴儿在这两种条件下，对大人“为什么用头”分别做出了什么推理？</li>
-        <li>在 Campbell 等人（2021）的 ETMCQ 量表研究中，为什么一个人可能同时在“认识论不信任（Mistrust）”和“轻信（Credulity）”上得分都很高？这两种看似矛盾的表现，共同指向哪种底层能力的受损？</li>
-        <li>假设一位来访者走进咨询室，咨询师在第一次会谈就准确指出了她所有关系困境的深层原因，但来访者听完不仅没有改变，反而觉得对方在居高临下地贴标签，决定不再继续咨询。请用 Fonagy 与 Allison（2014）的“三大沟通系统”框架说明：为什么内容完全正确依然失效？这个过程里跳过了哪一个前置环节？</li>
+        <li>
+          <div class="quiz-question">在 Gergely 等人（2002）的“用头点灯”实验中，同样是大人用额头碰亮灯箱，为什么双手空闲组有 69% 的婴儿照着学用头点灯，而双手裹毯子组只有 21% 用头、大多数直接用手？婴儿在这两种条件下，对大人“为什么用头”分别做出了什么推理？</div>
+          <div class="quiz-answer" hidden>
+            <p>14 个月大的婴儿并非机械照搬动作，而是会结合情境判断大人的<strong>意图与效率</strong>：</p>
+            <ul>
+              <li><strong>双手裹毯子组（21% 用头）</strong>：婴儿看出大人是用双手裹着毯子、<strong>腾不出手</strong>才改用额头碰灯，动作受当下条件所限。既然自己双手空着，直接用手按亮灯箱更直接，因此大多没有模仿用头。</li>
+              <li><strong>双手空闲组（69% 用头）</strong>：大人先通过叫名字、对视等<strong>显性线索</strong>发出“我在向你展示”的信号，随后明明空着手，仍特意俯身用额头碰灯。婴儿据此推断，用头碰灯不是无奈之举，而是这项操作特有的<strong>新规则或灯箱门道</strong>，值得照学并记下来。</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="quiz-question">在 Campbell 等人（2021）的 ETMCQ 量表研究中，为什么一个人可能同时在“认识论不信任（Mistrust）”和“轻信（Credulity）”上得分都很高？这两种看似矛盾的表现，共同指向哪种底层能力的受损？</div>
+          <div class="quiz-answer" hidden>
+            <p>在 Campbell 等人（2021）的 ETMCQ 研究中，信任、不信任和轻信是三个相关但<strong>彼此独立的维度</strong>，不是一条直线的两端。</p>
+            <p>同一个人会同时在“不信任”和“轻信”上得高分，是因为用来辨别“谁可信、谁不可信”以及“信息是否可靠”的<strong>认识论警觉（校准能力）受损</strong>。校准器失灵后，人难以稳妥判断何时该开门、何时该关门：面对真正安全、复杂且需要慢慢磨合的关系与建议，容易因看不准而直接关门（<strong>不信任</strong>）；可一旦遇到语气笃定、掌控感强或正好贴合内心渴望的声音，又因缺乏精细的辨别标准而轻易全盘吞下（<strong>轻信</strong>）。</p>
+          </div>
+        </li>
+        <li>
+          <div class="quiz-question">假设一位来访者走进咨询室，咨询师在第一次会谈就准确指出了她所有关系困境的深层原因，但来访者听完不仅没有改变，反而觉得对方在居高临下地贴标签，决定不再继续咨询。请用 Fonagy 与 Allison（2014）的“三大沟通系统”框架说明：为什么内容完全正确依然失效？这个过程里跳过了哪一个前置环节？</div>
+          <div class="quiz-answer" hidden>
+            <p>按照 Fonagy 与 Allison（2014）的三大沟通系统框架，咨询师跳过了最前置的<strong>第一沟通系统（认识论匹配，即通过被心智化打开认识论信任通道）</strong>。</p>
+            <p>三大沟通系统按顺序衔接：来访者必须先在互动中感受到对方从自己的视角看懂了处境与意图，大脑才会接收到类似显性线索的安全信号，把紧闭的<strong>认识论安检门</strong>松开一条缝（<strong>第一系统</strong>）；门松开后，才可能在低风险的咨询关系里重新练习校准对他人的判断（<strong>第二系统</strong>）；最后把吸收新经验的能力带回日常生活（<strong>第三系统</strong>）。首次会谈尚未建立“被看懂”的体验就直接给出深层解释，即使分析内容完全准确，也会触发<strong>认识论警觉与不信任</strong>，被来访者体验成居高临下的贴标签，从而无法进入内在知识库。</p>
+          </div>
+        </li>
       </ol>
     </div>
 
@@ -241,6 +359,21 @@ article {
     </div>
   </article>
 </div>
+<script>
+(function () {
+  var toggle = document.getElementById('toggleAnswers');
+  if (!toggle) return;
+  var answers = document.querySelectorAll('.quiz-answer');
+  function sync() {
+    var show = toggle.checked;
+    answers.forEach(function (el) {
+      el.hidden = !show;
+    });
+  }
+  toggle.addEventListener('change', sync);
+  sync();
+})();
+</script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>

@@ -146,13 +146,103 @@ article {
   white-space: pre-wrap;
   word-break: break-word;
 }
+.quiz-head {
+  margin: 3rem 0 1rem;
+  padding: 1.45rem 0 0;
+  border-top: 1px solid rgba(241, 237, 225, .12);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.article-body .quiz-head h2.section-appendix {
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+.answer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: .88rem;
+  letter-spacing: .08em;
+  color: #a9b8ad;
+  transition: color .2s;
+}
+.answer-toggle:hover { color: #f1ede1; }
+.answer-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.toggle-track {
+  position: relative;
+  width: 2.2rem;
+  height: 1.22rem;
+  border-radius: 999px;
+  background: rgba(241, 237, 225, .14);
+  border: 1px solid rgba(168, 191, 174, .32);
+  transition: background .2s, border-color .2s;
+  flex-shrink: 0;
+}
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: .18rem;
+  width: .82rem;
+  height: .82rem;
+  border-radius: 50%;
+  background: #cbd8cf;
+  transform: translateY(-50%);
+  transition: transform .2s, background .2s;
+}
+.answer-toggle input:checked + .toggle-track {
+  background: rgba(147, 169, 155, .42);
+  border-color: #a8bfae;
+}
+.answer-toggle input:checked + .toggle-track::after {
+  transform: translate(.94rem, -50%);
+  background: #f5f2e9;
+}
+.answer-toggle input:focus-visible + .toggle-track {
+  outline: 2px solid #a8bfae;
+  outline-offset: 3px;
+}
 .article-quiz {
   margin-top: .4rem;
   font-size: .96rem;
   line-height: 1.9;
   color: #d4ddd6;
 }
-.article-quiz li { margin: .55rem 0; }
+.article-quiz li { margin: .75rem 0 1.2rem; }
+.quiz-question { font-size: inherit; line-height: inherit; }
+.quiz-answer {
+  margin-top: 1.9em;
+  font-size: inherit;
+  line-height: inherit;
+  color: #d4ddd6;
+}
+.quiz-answer[hidden] { display: none; }
+.quiz-answer p { margin: .85rem 0; font-size: inherit; line-height: inherit; }
+.quiz-answer p:first-child { margin-top: 0; }
+.quiz-answer p:last-child { margin-bottom: 0; }
+.quiz-answer ul {
+  margin: .75rem 0 .75rem 1.35rem;
+  gap: .45rem;
+}
+.quiz-answer li { margin: 0; line-height: inherit; }
+.quiz-answer strong {
+  color: #f5f2e9;
+  font-weight: 600;
+  background: rgba(147, 169, 155, .16);
+  padding: .05em .28em;
+  border-radius: 4px;
+}
 .article-nav {
   margin-top: 2.8rem;
   display: flex;
@@ -260,11 +350,39 @@ article {
         <p><strong>结论：</strong>人之所以“道理都懂却变不了”，往往是因为认识论安检门锁死了；心理治疗最先起效的不是“分析得多对”，而是先让你体验到被真正看懂，把学习通道重新打开。</p>
       </div>
 
-      <h2 class="section-appendix">思考</h2>
+      <div class="quiz-head">
+        <h2 class="section-appendix">思考</h2>
+        <label class="answer-toggle">
+          <input type="checkbox" id="toggleAnswers">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>显示答案</span>
+        </label>
+      </div>
       <ol class="article-quiz">
-        <li><strong>概念区分：</strong>假设你在重要发言前感到心跳加速、紧张。请用文中“清洁痛苦”与“肮脏痛苦”的区别说明：哪一部分属于清洁痛苦？如果此时你拼命命令自己“绝不许紧张，必须马上平静下来”，为什么按经验性回避的机制，这反而容易让你更难受？</li>
-        <li><strong>流派与哲学对照：</strong>当脑海里反复冒出“我总是把事情搞砸”这句话时，传统的认知辩论和 ACT 背后的功能性语境主义，各自会先抛出哪一个核心问题？这两种问法的根本差别是什么？</li>
-        <li><strong>跨日联动（连接 Day 2）：</strong>把“我真没用”改写成“我注意到，我的大脑现在正在产生一个念头：我真没用”，并没有删掉负面词本身，它到底改变了什么？这种状态转变，和 Day 2 学过的“认识论轻信”有什么共通之处？</li>
+        <li>
+          <div class="quiz-question"><strong>概念区分：</strong>假设你在重要发言前感到心跳加速、紧张。请用文中“清洁痛苦”与“肮脏痛苦”的区别说明：哪一部分属于清洁痛苦？如果此时你拼命命令自己“绝不许紧张，必须马上平静下来”，为什么按经验性回避的机制，这反而容易让你更难受？</div>
+          <div class="quiz-answer" hidden>
+            <p>重要发言前自然出现的心跳加速、手心发紧等紧张反应，是面对真实处境时的直接情绪与生理回应，属于<strong>清洁痛苦</strong>。</p>
+            <p>强行命令自己“绝不许紧张、必须马上平静”，则属于<strong>经验性回避</strong>，会在此基础上额外制造出<strong>肮脏痛苦</strong>。按照 Wegner 等人（1987）的<strong>白熊效应</strong>机制，为了确认自己有没有做到“不紧张”，大脑不得不在后台持续运行<strong>监控程序</strong>，反复核查“我现在还紧张吗”。这种监控本身就在不断把“紧张”拉回注意力中心，使人越压抑越紧绷，陷入类似流沙挣扎的<strong>二次内耗</strong>。</p>
+          </div>
+        </li>
+        <li>
+          <div class="quiz-question"><strong>流派与哲学对照：</strong>当脑海里反复冒出“我总是把事情搞砸”这句话时，传统的认知辩论和 ACT 背后的功能性语境主义，各自会先抛出哪一个核心问题？这两种问法的根本差别是什么？</div>
+          <div class="quiz-answer" hidden>
+            <ul>
+              <li><strong>传统认知辩论（第二代 CBT）</strong>会先问：“这句话在客观上是真的还是假的？支持和反对它的证据分别是什么？”它背后是<strong>对应真理观</strong>，试图先核查念头对错、纠正认知偏差。</li>
+              <li><strong>ACT 的功能性语境主义</strong>会先问：“在此时此地，紧紧抓住这个念头、顺着它行动，能不能把我带向我真正在乎的生活？”它背后是<strong>功能可行性标准</strong>，不急着裁判念头的真假，而是评估顺从它是否有助于当下有价值的行动。</li>
+            </ul>
+            <p>两者的根本差别在于判断轴心的转移：从检验<strong>内容真假</strong>转向评估<strong>功能有无益处</strong>。在功能性语境主义视角下，人不需要先证明一个念头是错的，也可以选择不照着它行动。</p>
+          </div>
+        </li>
+        <li>
+          <div class="quiz-question"><strong>跨日联动（连接 Day 2）：</strong>把“我真没用”改写成“我注意到，我的大脑现在正在产生一个念头：我真没用”，并没有删掉负面词本身，它到底改变了什么？这种状态转变，和 Day 2 学过的“认识论轻信”有什么共通之处？</div>
+          <div class="quiz-answer" hidden>
+            <p>把“我真没用”改写成“我注意到，我的大脑现在正在产生一个念头：我真没用”，没有删掉任何负面词，但改变了<strong>人与念头的关系</strong>，完成了从<strong>认知融合</strong>到<strong>认知解离</strong>的转换。融合时，人像透过紧贴眼前的墨镜看世界，把念头当成客观事实；加上前缀后，人退后半步，把墨镜摘下来拿在手里看，认出它只是大脑此刻生成的一句话、一段心理事件，而不是事实或命令。</p>
+            <p>这与 Day 2 的<strong>认识论轻信</strong>在底层机制上相通：对外界信息的轻信，是不核查来源和语境就全盘接受他人的说法；认知融合则是对大脑自动弹出的负面评价采取了<strong>内在轻信</strong>，连语境都不核查就直接当真。认知解离相当于把健康的<strong>认识论警觉</strong>转向自己的念头，在照单全收之前留出一道观察与选择的缝隙。</p>
+          </div>
+        </li>
       </ol>
     </div>
 
@@ -273,6 +391,21 @@ article {
     </div>
   </article>
 </div>
+<script>
+(function () {
+  var toggle = document.getElementById('toggleAnswers');
+  if (!toggle) return;
+  var answers = document.querySelectorAll('.quiz-answer');
+  function sync() {
+    var show = toggle.checked;
+    answers.forEach(function (el) {
+      el.hidden = !show;
+    });
+  }
+  toggle.addEventListener('change', sync);
+  sync();
+})();
+</script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>

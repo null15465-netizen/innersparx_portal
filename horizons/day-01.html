@@ -151,13 +151,107 @@ article {
   transition: color .2s, border-color .2s;
 }
 .article-refs a:hover { color: #e8efe9; border-color: #e8efe9; }
+.quiz-head {
+  margin: 3rem 0 1rem;
+  padding: 1.45rem 0 0;
+  border-top: 1px solid rgba(241, 237, 225, .12);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.article-body .quiz-head h2.section-appendix {
+  margin: 0;
+  padding: 0;
+  border-top: none;
+}
+.answer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  user-select: none;
+  font-size: .88rem;
+  letter-spacing: .08em;
+  color: #a9b8ad;
+  transition: color .2s;
+}
+.answer-toggle:hover { color: #f1ede1; }
+.answer-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.toggle-track {
+  position: relative;
+  width: 2.2rem;
+  height: 1.22rem;
+  border-radius: 999px;
+  background: rgba(241, 237, 225, .14);
+  border: 1px solid rgba(168, 191, 174, .32);
+  transition: background .2s, border-color .2s;
+  flex-shrink: 0;
+}
+.toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: .18rem;
+  width: .82rem;
+  height: .82rem;
+  border-radius: 50%;
+  background: #cbd8cf;
+  transform: translateY(-50%);
+  transition: transform .2s, background .2s;
+}
+.answer-toggle input:checked + .toggle-track {
+  background: rgba(147, 169, 155, .42);
+  border-color: #a8bfae;
+}
+.answer-toggle input:checked + .toggle-track::after {
+  transform: translate(.94rem, -50%);
+  background: #f5f2e9;
+}
+.answer-toggle input:focus-visible + .toggle-track {
+  outline: 2px solid #a8bfae;
+  outline-offset: 3px;
+}
 .article-quiz {
   margin-top: .4rem;
   font-size: .96rem;
   line-height: 1.9;
   color: #d4ddd6;
 }
-.article-quiz li { margin: .55rem 0; }
+.article-quiz li { margin: .75rem 0 1.2rem; }
+.quiz-question { font-size: inherit; line-height: inherit; }
+.quiz-answer {
+  margin-top: 1.9em;
+  font-size: inherit;
+  line-height: inherit;
+  color: #d4ddd6;
+}
+.quiz-answer[hidden] { display: none; }
+.quiz-answer p { margin: .85rem 0; font-size: inherit; line-height: inherit; }
+.quiz-answer p:first-child { margin-top: 0; }
+.quiz-answer p:last-child { margin-bottom: 0; }
+.quiz-answer ul {
+  margin: .75rem 0 .75rem 1.35rem;
+  gap: .45rem;
+}
+.quiz-answer li { margin: 0; line-height: inherit; }
+.quiz-answer strong {
+  color: #f5f2e9;
+  font-weight: 600;
+  background: rgba(147, 169, 155, .16);
+  padding: .05em .28em;
+  border-radius: 4px;
+}
+.quiz-answer .eq-block {
+  margin: 1rem 0;
+  font-size: inherit;
+}
 .article-nav {
   margin-top: 2.8rem;
   display: flex;
@@ -258,11 +352,40 @@ article {
         <p>[7] Helmich, M. A., Schreuder, M. J., Bringmann, L. F., Riese, H., Snippe, E., &amp; Smit, A. C. (2024). Slow down and be critical before using early warning signals in psychopathology. <em>Nature Reviews Psychology</em>. <a href="https://doi.org/10.1038/s44159-024-00369-y" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s44159-024-00369-y</a></p>
       </div>
 
-      <h2 class="section-appendix">思考</h2>
+      <div class="quiz-head">
+        <h2 class="section-appendix">思考</h2>
+        <label class="answer-toggle">
+          <input type="checkbox" id="toggleAnswers">
+          <span class="toggle-track" aria-hidden="true"></span>
+          <span>显示答案</span>
+        </label>
+      </div>
       <ol class="article-quiz">
-        <li>假设某稳定系统的局部恢复率从 <span class="math-inline"><i>&lambda;</i><sub>1</sub> = &minus;1.0 s<sup>&minus;1</sup></span> 缓慢漂移至 <span class="math-inline"><i>&lambda;</i><sub>2</sub> = &minus;0.1 s<sup>&minus;1</sup></span>，采样间隔固定为 <span class="math-inline">&Delta;<i>t</i> = 1 s</span>，外部随机微扰方差 <span class="math-inline"><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span> 始终不变。根据 <span class="math-inline"><i>&alpha;</i> = <i>e</i><sup><i>&lambda;&Delta;t</i></sup></span> 与 <span class="math-inline">Var(<i>x</i>) = <span class="frac"><span><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span><span>1 &minus; <i>&alpha;</i><sup>2</sup></span></span></span>，系统处于 <span class="math-inline"><i>&lambda;</i><sub>2</sub></span> 时的平稳观测方差大约是 <span class="math-inline"><i>&lambda;</i><sub>1</sub></span> 时的多少倍（保留一位小数）？在外部噪声强度不变的前提下，多出来的方差在物理上是怎么积累起来的？</li>
-        <li>对比“存在滞后效应的强连接症状网络”与“渐近稳定的线性定常系统”：当引发状态偏离的外部输入（压力源）完全撤除、重新归零后，这两个系统的长期稳态结局有什么本质区别？原因是什么？</li>
-        <li>科研团队里两位同事分别提出以下推断：同事 A 认为“我们收集了 1000 人的单次横截面量表作答，拟合出的症状网络模型解释度很高，这证明症状是通过彼此因果触发形成的，而不是由同一个潜变量导致”；同事 B 认为“我在连续两周的每日情绪打卡数据中发现某位受试者的分数方差急剧上升，这说明他的心理系统正在逼近鞍结分岔点”。请分别指出两人各自违背了文中的哪一条数学或方法论边界。</li>
+        <li>
+          <div class="quiz-question">假设某稳定系统的局部恢复率从 <span class="math-inline"><i>&lambda;</i><sub>1</sub> = &minus;1.0 s<sup>&minus;1</sup></span> 缓慢漂移至 <span class="math-inline"><i>&lambda;</i><sub>2</sub> = &minus;0.1 s<sup>&minus;1</sup></span>，采样间隔固定为 <span class="math-inline">&Delta;<i>t</i> = 1 s</span>，外部随机微扰方差 <span class="math-inline"><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span> 始终不变。根据 <span class="math-inline"><i>&alpha;</i> = <i>e</i><sup><i>&lambda;&Delta;t</i></sup></span> 与 <span class="math-inline">Var(<i>x</i>) = <span class="frac"><span><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span><span>1 &minus; <i>&alpha;</i><sup>2</sup></span></span></span>，系统处于 <span class="math-inline"><i>&lambda;</i><sub>2</sub></span> 时的平稳观测方差大约是 <span class="math-inline"><i>&lambda;</i><sub>1</sub></span> 时的多少倍（保留一位小数）？在外部噪声强度不变的前提下，多出来的方差在物理上是怎么积累起来的？</div>
+          <div class="quiz-answer" hidden>
+            <p>当 <span class="math-inline"><i>&lambda;</i><sub>1</sub> = &minus;1.0 s<sup>&minus;1</sup></span>、<span class="math-inline">&Delta;<i>t</i> = 1 s</span> 时，<span class="math-inline"><i>&alpha;</i><sub>1</sub> = <i>e</i><sup>&minus;1</sup> &approx; 0.368</span>，<span class="math-inline">1 &minus; <i>&alpha;</i><sub>1</sub><sup>2</sup> = 1 &minus; <i>e</i><sup>&minus;2</sup> &approx; 0.865</span>；当 <span class="math-inline"><i>&lambda;</i><sub>2</sub> = &minus;0.1 s<sup>&minus;1</sup></span> 时，<span class="math-inline"><i>&alpha;</i><sub>2</sub> = <i>e</i><sup>&minus;0.1</sup> &approx; 0.905</span>，<span class="math-inline">1 &minus; <i>&alpha;</i><sub>2</sub><sup>2</sup> = 1 &minus; <i>e</i><sup>&minus;0.2</sup> &approx; 0.181</span>。在外部随机微扰方差 <span class="math-inline"><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span> 不变的前提下，两者的平稳观测方差之比为：</p>
+            <div class="eq-block"><span class="frac"><span>Var(<i>x</i><sub>2</sub>)</span><span>Var(<i>x</i><sub>1</sub>)</span></span> = <span class="frac"><span>1 &minus; <i>e</i><sup>&minus;2</sup></span><span>1 &minus; <i>e</i><sup>&minus;0.2</sup></span></span> &approx; 4.77</div>
+            <p>保留一位小数，约为 <strong>4.8 倍</strong>。</p>
+            <p>物理上，多出来的方差来自<strong>旧扰动的持续残留与叠加</strong>。随着局部恢复率下降、<strong>势阱变平</strong>，系统受微扰偏离平衡点后，无法在一个采样间隔内回到原点。上一步的偏移还没消解完，下一步新的随机微扰又叠加上来，多期扰动在时间上<strong>接力累积</strong>，最终把观测到的整体波动放大。</p>
+          </div>
+        </li>
+        <li>
+          <div class="quiz-question">对比“存在滞后效应的强连接症状网络”与“渐近稳定的线性定常系统”：当引发状态偏离的外部输入（压力源）完全撤除、重新归零后，这两个系统的长期稳态结局有什么本质区别？原因是什么？</div>
+          <div class="quiz-answer" hidden>
+            <p>两者的长期结局不同：渐近稳定的线性定常系统只有一个稳定平衡点，外部输入归零后，状态会按指数衰减<strong>自动退回原平衡点</strong>；而存在<strong>滞后效应</strong>的强连接症状网络，一旦曾被外力推过<strong>临界阈值</strong>，即使把最初的压力源全部撤除，系统也不会自动恢复健康，而是会停留在高症状的<strong>替代稳定态</strong>中。</p>
+            <p>原因在于网络内部的<strong>正反馈回路</strong>。强连接症状网络里，各个症状节点通过直接因果边相互激活（如失眠引发疲劳、疲劳拉低专注力、进而加重反刍并再次破坏睡眠）。越过临界阈值后，这套内部正反馈足以<strong>自我维持</strong>，不再依赖外部压力驱动。想让系统跳出高症状态，仅撤除压力源不够，通常需要足够强的<strong>反向干预</strong>，或削弱节点间的关键连接。</p>
+          </div>
+        </li>
+        <li>
+          <div class="quiz-question">科研团队里两位同事分别提出以下推断：同事 A 认为“我们收集了 1000 人的单次横截面量表作答，拟合出的症状网络模型解释度很高，这证明症状是通过彼此因果触发形成的，而不是由同一个潜变量导致”；同事 B 认为“我在连续两周的每日情绪打卡数据中发现某位受试者的分数方差急剧上升，这说明他的心理系统正在逼近鞍结分岔点”。请分别指出两人各自违背了文中的哪一条数学或方法论边界。</div>
+          <div class="quiz-answer" hidden>
+            <ul>
+              <li><strong>同事 A 违背了横截面数据的统计等价性边界。</strong>根据 Kruis 与 Maris（2016）的证明，静态横截面二值数据上的 <strong>Ising 症状网络模型</strong>，与<strong>项目反应理论（IRT）</strong>这类潜变量模型可以生成完全相同的联合概率分布。单次横截面量表的高拟合度，无法区分“症状彼此因果触发”和“由共同潜变量驱动”；要拆开这种等价性，必须引入<strong>纵向动态数据</strong>或<strong>实验干预</strong>。</li>
+              <li><strong>同事 B 违背了外部噪声平稳性假设（以及跃迁路径与时间尺度约束）。</strong>用 AR(1) 推出“方差升高预示分岔”的前提，是外部随机扰动方差 <span class="math-inline"><i>&sigma;</i><sub><i>&epsilon;</i></sub><sup>2</sup></span> 保持恒定。现实生活里连续两周的情绪方差骤升，很可能只是期间出现了<strong>突发外部事件</strong>，直接推高了噪声方差本身，而非系统内部恢复率下降；同时，<strong>滑动窗口与采样频率</strong>的设定也会影响趋势斜率，不能仅凭短期方差升高就断定系统正在逼近鞍结分岔。</li>
+            </ul>
+          </div>
+        </li>
       </ol>
     </div>
 
@@ -271,6 +394,21 @@ article {
     </div>
   </article>
 </div>
+<script>
+(function () {
+  var toggle = document.getElementById('toggleAnswers');
+  if (!toggle) return;
+  var answers = document.querySelectorAll('.quiz-answer');
+  function sync() {
+    var show = toggle.checked;
+    answers.forEach(function (el) {
+      el.hidden = !show;
+    });
+  }
+  toggle.addEventListener('change', sync);
+  sync();
+})();
+</script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
