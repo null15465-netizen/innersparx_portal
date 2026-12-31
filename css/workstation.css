@@ -572,6 +572,45 @@ body.sidebar-collapsed .workspace {
   background: var(--accent);
 }
 
+/* 首页「站主碎言」小字框（纯直角 1px 边框 + 细左强调线，双主题高对比可读） */
+.owner-note-box {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--bg-chrome);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+
+.owner-note-title {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.owner-note-body {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  line-height: 1.88;
+  color: var(--text-secondary);
+}
+
+.owner-note-body p {
+  margin: 7px 0;
+}
+
+.owner-note-body p:first-child {
+  margin-top: 0;
+}
+
+.owner-note-body p:last-child {
+  margin-bottom: 0;
+}
+
 /* 首页五大主题突出长方形区块（含父级标题与下方子级选项整体放大） */
 .home-theme-block {
   margin-top: 30px;
@@ -2610,6 +2649,9 @@ details.chapter-box summary::after {
   .home-masthead {
     min-height: 118px;
     padding: 24px 20px;
+  }
+  .owner-note-box {
+    padding: 14px 16px;
   }
   .home-theme-block .section-bar {
     padding: 12px 14px;

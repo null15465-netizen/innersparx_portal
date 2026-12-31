@@ -511,7 +511,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="../css/workstation.css?v=20261231e">
+<link rel="stylesheet" href="../css/workstation.css?v=20261231f">
 </head>
 <body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏 / {title_attr}" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
 <header class="topbar" id="wsTopbar"></header>
@@ -548,7 +548,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
   </footer>
 </div>
 
-<script src="../js/workstation-shell.js?v=20261231e" defer></script>
+<script src="../js/workstation-shell.js?v=20261231f" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -595,7 +595,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="css/workstation.css?v=20261231e">
+<link rel="stylesheet" href="css/workstation.css?v=20261231f">
 </head>
 <body data-page="articles" data-root="" data-crumb="BrumalSpark防侵犯专栏">
 <header class="topbar" id="wsTopbar"></header>
@@ -626,7 +626,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
   </footer>
 </div>
 
-<script src="js/workstation-shell.js?v=20261231e" defer></script>
+<script src="js/workstation-shell.js?v=20261231f" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>
