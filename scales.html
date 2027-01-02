@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){document.documentElement.classList.add('sidebar-collapsed');}}catch(_){}})();</script>
-<link rel="stylesheet" href="css/workstation.css?v=20270102a">
+<link rel="stylesheet" href="css/workstation.css?v=20270102b">
 </head>
 <body data-page="scales" data-root="" data-crumb="心理测量平台">
 <header class="topbar" id="wsTopbar"></header>
@@ -996,6 +996,7 @@ function renderLocalHistory() {
 
     const drawer = document.createElement('div');
     drawer.className = 'history-drawer';
+    drawer.id = `history-drawer-${key.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
 
     const kv = document.createElement('div');
     kv.className = 'history-kv';
@@ -1032,9 +1033,12 @@ function renderLocalHistory() {
     delRowBtn.type = 'button';
     delRowBtn.className = 'btn btn--ghost btn--danger';
     delRowBtn.textContent = '删除记录';
+    delRowBtn.setAttribute('aria-label', `删除 ${rec.scaleName || rec.scaleKey} 本地记录`);
     delRowBtn.addEventListener('click', () => {
       removeLocalResult(rec.scaleKey);
       renderLocalHistory();
+      const focusTarget = row.querySelector('.row-title') || row.querySelector('a, button');
+      if (focusTarget) focusTarget.focus();
     });
 
     drawerActions.appendChild(reportLink);
@@ -1049,6 +1053,7 @@ function renderLocalHistory() {
     toggleBtn.className = 'btn btn--ghost btn-last-toggle';
     toggleBtn.textContent = '上次记录';
     toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-controls', drawer.id);
     toggleBtn.addEventListener('click', () => {
       const opened = drawer.classList.toggle('open');
       toggleBtn.setAttribute('aria-expanded', opened ? 'true' : 'false');
@@ -1076,7 +1081,7 @@ renderLocalHistory();
 window.addEventListener('pageshow', renderLocalHistory);
 window.addEventListener('storage', renderLocalHistory);
 </script>
-<script src="js/workstation-shell.js?v=20270102a" defer></script>
+<script src="js/workstation-shell.js?v=20270102b" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

@@ -2703,9 +2703,57 @@ details.chapter-box summary::after {
 }
 
 /* ==========================================================================
-   打印样式：直接打印任意页面时隐藏导航壳层并强制白底黑字高对比度
+   打印样式：重置双主题变量为打印安全白底深墨色，隐藏导航壳层，兼容关闭背景图形打印
 ========================================================================== */
 @media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    --bg-canvas: #ffffff;
+    --bg-chrome: #f3f6f4;
+    --bg-surface: #ffffff;
+    --bg-hover: #ffffff;
+    --bg-active: #eef3f0;
+    --bg-inset: #f7f9f8;
+
+    --border: #cccccc;
+    --border-subtle: #dddddd;
+    --border-strong: #999999;
+
+    --text-primary: #141d19;
+    --text-secondary: #2c3c34;
+    --text-muted: #4a5c53;
+
+    --accent: #1b6548;
+    --accent-hover: #145038;
+    --accent-bg: #e6f2ec;
+    --accent-border: #1b6548;
+    --accent-ink: #141d19;
+
+    --dsm-text: #7a5200;
+    --dsm-bg: #fdf5e6;
+    --dsm-border: #c49538;
+
+    --clinician-text: #1b5c43;
+    --clinician-bg: #eaf3ee;
+    --clinician-border: #78a592;
+
+    --warn-text: #991b1b;
+    --warn-bg: #fef2f2;
+    --warn-border: #dc2626;
+
+    --masthead-bg: #ffffff;
+    --geo-line: #1b6548;
+    --geo-line-dim: #527e6a;
+
+    --afghan-accent: #b21218;
+    --afghan-accent-hover: #8f0e13;
+    --afghan-text: #b21218;
+    --afghan-bg: #ffffff;
+    --afghan-bg-hover: #ffffff;
+    --afghan-border: #b21218;
+  }
+
   .topbar,
   .sidebar,
   .sidebar-backdrop,
@@ -2742,95 +2790,36 @@ details.chapter-box summary::after {
 
   .ws-footer {
     background: #ffffff !important;
-    border-top-color: #cccccc !important;
-    color: #4a5c53 !important;
     padding: 12px 0 0 !important;
   }
 
-  .page-header,
-  .section-bar,
-  .owner-note-box,
-  .home-masthead,
-  .home-theme-block,
-  .notice-box,
-  .instruction-card,
-  .report-section,
-  .report-hero,
-  .official-footer,
-  .recap-card,
-  .recap-chain,
-  .eq-block,
-  .article-warning,
-  .article-body blockquote,
-  .manual-card,
-  .chapter-item,
-  .afghan-banner,
-  .afghan-row,
-  .list-row {
+  /* 浏览器默认不打印背景色，确保实底按钮在白纸上保持深字高对比 */
+  .btn,
+  .btn--primary,
+  .btn--ghost {
     background: #ffffff !important;
     color: #141d19 !important;
-    border-color: #cccccc !important;
+    border-color: #999999 !important;
   }
 
-  h1, h2, h3, h4,
-  .article-title,
-  .article-body,
-  .article-meta,
-  .article-refs p,
-  .article-credits,
-  .owner-note-body,
-  .owner-note-date,
-  .report-desc,
-  .report-note,
-  .report-suggestion,
-  .factor-desc-text,
-  .sub-desc,
-  .afghan-desc,
-  .date-cell,
-  .count-cell,
-  .clinical-table th,
-  .clinical-table td {
-    color: #141d19 !important;
-  }
-
-  .clinical-table th {
-    background: #f3f6f4 !important;
-    border-color: #cccccc !important;
-  }
-
-  .clinical-table td {
-    border-color: #cccccc !important;
-  }
-
-  .clinical-table tr:nth-child(even) {
-    background: #f7f9f8 !important;
-  }
-
-  .clinician-banner {
-    background: #fdf5e6 !important;
-    color: #7a5200 !important;
-    border-color: #c49538 !important;
-  }
-
-  .owner-note-title,
-  .factor-score-line,
-  .highlight-green,
-  .article-body .sec-num,
-  .article-body a,
-  .official-footer a {
-    color: #1b6548 !important;
-  }
-
-  .highlight-red,
-  .afghan-name,
-  .afghan-banner h2,
-  .section-bar--afghan h2 {
+  .btn--afghan {
+    background: #ffffff !important;
     color: #b21218 !important;
+    border-color: #b21218 !important;
   }
 
-  .quiz-answer strong {
-    background: #e6f2ec !important;
-    color: #141d19 !important;
+  .owner-note-box,
+  .q-card,
+  .factor-desc-card,
+  .manual-card,
+  .chapter-item,
+  .recap-card,
+  .article-figure,
+  .afghan-banner,
+  .afghan-row,
+  .error-panel {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   #reportBody [style*="#a8bfae" i],
