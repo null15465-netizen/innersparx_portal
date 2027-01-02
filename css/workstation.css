@@ -343,7 +343,7 @@ body.sidebar-collapsed .sidebar {
   border-bottom: 1px solid var(--border);
 }
 
-/* 父级标题：InnerSparx个人工作站 与 页面详情 使用完全同一突出层级 */
+/* 父级标题：InnerSparx 与 页面详情 使用完全同一突出层级 */
 .sidebar-parent-heading {
   display: flex;
   align-items: center;
@@ -572,7 +572,7 @@ body.sidebar-collapsed .workspace {
   background: var(--accent);
 }
 
-/* 首页「站主碎言」小字框（纯直角 1px 边框 + 细左强调线，双主题高对比可读） */
+/* 首页「写在岁末」小字框（纯直角 1px 边框 + 细左强调线，双主题高对比可读） */
 .owner-note-box {
   margin-top: 16px;
   padding: 16px 20px;
@@ -692,6 +692,7 @@ body.sidebar-collapsed .workspace {
 }
 
 .home-theme-block--afghan .section-bar--afghan {
+  background: var(--afghan-bg);
   border-bottom-color: var(--afghan-border);
   border-left: 4px solid var(--afghan-accent);
 }
@@ -1016,6 +1017,10 @@ a.row-title:hover {
   font-size: 12.5px;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
+}
+
+.count-cell--right {
+  text-align: right;
 }
 
 .code-tag {
@@ -2568,6 +2573,7 @@ details.chapter-box summary::after {
   }
   html:not(.sidebar-collapsed) .grid-scales-table,
   html:not(.sidebar-collapsed) .grid-home-scale,
+  html:not(.sidebar-collapsed) .grid-home-horizon,
   html:not(.sidebar-collapsed) .grid-home-afghan,
   html:not(.sidebar-collapsed) .afghan-row {
     grid-template-columns: 1fr;
@@ -2578,9 +2584,13 @@ details.chapter-box summary::after {
   }
   html:not(.sidebar-collapsed) .grid-scales-table .action-group,
   html:not(.sidebar-collapsed) .grid-home-scale .action-group,
+  html:not(.sidebar-collapsed) .grid-home-horizon .action-group,
   html:not(.sidebar-collapsed) .grid-home-afghan .action-group,
   html:not(.sidebar-collapsed) .afghan-row .action-group {
     justify-content: flex-start;
+  }
+  html:not(.sidebar-collapsed) .history-drawer {
+    padding: 10px 14px;
   }
 }
 
@@ -2675,6 +2685,9 @@ details.chapter-box summary::after {
   .grid-home-horizon .action-group {
     justify-content: flex-start;
   }
+  .count-cell--right {
+    text-align: left;
+  }
   .history-drawer {
     padding: 10px 14px;
   }
@@ -2686,5 +2699,162 @@ details.chapter-box summary::after {
   }
   .result-meta {
     margin-left: 0;
+  }
+}
+
+/* ==========================================================================
+   打印样式：直接打印任意页面时隐藏导航壳层并强制白底黑字高对比度
+========================================================================== */
+@media print {
+  .topbar,
+  .sidebar,
+  .sidebar-backdrop,
+  .switcher-bar,
+  .toolbar,
+  .cached-banner,
+  .sticky-progress,
+  .submit-area,
+  .export-panel,
+  .article-nav,
+  .answer-toggle {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #141d19 !important;
+  }
+
+  .workspace {
+    margin: 0 !important;
+    min-height: auto !important;
+    background: #ffffff !important;
+    transition: none !important;
+  }
+
+  .ws-main,
+  .ws-main--narrow,
+  .ws-main--reading {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .ws-footer {
+    background: #ffffff !important;
+    border-top-color: #cccccc !important;
+    color: #4a5c53 !important;
+    padding: 12px 0 0 !important;
+  }
+
+  .page-header,
+  .section-bar,
+  .owner-note-box,
+  .home-masthead,
+  .home-theme-block,
+  .notice-box,
+  .instruction-card,
+  .report-section,
+  .report-hero,
+  .official-footer,
+  .recap-card,
+  .recap-chain,
+  .eq-block,
+  .article-warning,
+  .article-body blockquote,
+  .manual-card,
+  .chapter-item,
+  .afghan-banner,
+  .afghan-row,
+  .list-row {
+    background: #ffffff !important;
+    color: #141d19 !important;
+    border-color: #cccccc !important;
+  }
+
+  h1, h2, h3, h4,
+  .article-title,
+  .article-body,
+  .article-meta,
+  .article-refs p,
+  .article-credits,
+  .owner-note-body,
+  .owner-note-date,
+  .report-desc,
+  .report-note,
+  .report-suggestion,
+  .factor-desc-text,
+  .sub-desc,
+  .afghan-desc,
+  .date-cell,
+  .count-cell,
+  .clinical-table th,
+  .clinical-table td {
+    color: #141d19 !important;
+  }
+
+  .clinical-table th {
+    background: #f3f6f4 !important;
+    border-color: #cccccc !important;
+  }
+
+  .clinical-table td {
+    border-color: #cccccc !important;
+  }
+
+  .clinical-table tr:nth-child(even) {
+    background: #f7f9f8 !important;
+  }
+
+  .clinician-banner {
+    background: #fdf5e6 !important;
+    color: #7a5200 !important;
+    border-color: #c49538 !important;
+  }
+
+  .owner-note-title,
+  .factor-score-line,
+  .highlight-green,
+  .article-body .sec-num,
+  .article-body a,
+  .official-footer a {
+    color: #1b6548 !important;
+  }
+
+  .highlight-red,
+  .afghan-name,
+  .afghan-banner h2,
+  .section-bar--afghan h2 {
+    color: #b21218 !important;
+  }
+
+  .quiz-answer strong {
+    background: #e6f2ec !important;
+    color: #141d19 !important;
+  }
+
+  #reportBody [style*="#a8bfae" i],
+  #reportBody [style*="rgb(168, 191, 174)"] {
+    color: #1b6548 !important;
+  }
+
+  #reportBody [style*="#e0b86b" i],
+  #reportBody [style*="rgb(224, 184, 107)"] {
+    color: #8a5a00 !important;
+  }
+
+  #reportBody [style*="#e8a87c" i],
+  #reportBody [style*="rgb(232, 168, 124)"] {
+    color: #b44c0c !important;
+  }
+
+  #reportBody [style*="#e88c8c" i],
+  #reportBody [style*="rgb(232, 140, 140)"] {
+    color: #b91c1c !important;
+  }
+
+  #reportBody [style*="#8fa196" i],
+  #reportBody [style*="rgb(143, 161, 150)"] {
+    color: #4a5c53 !important;
   }
 }

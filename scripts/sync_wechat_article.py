@@ -44,7 +44,7 @@ USER_AGENT = (
     "Chrome/131.0.0.0 Safari/537.36"
 )
 
-# 剔除 emoji、连接符、变体选择符、键帽组合与国旗/框选字符（遵循全站禁 emoji 规范）
+# 剔除 emoji、连接符、变体选择符、键帽组合、易被移动端渲染为彩色图标的几何/时钟/星标字符（遵循全站禁 emoji 规范）
 EMOJI_RE = re.compile(
     "["
     "\U0001F100-\U0001F1FF"
@@ -54,8 +54,14 @@ EMOJI_RE = re.compile(
     "\U0001F800-\U0001F8FF"
     "\U0001F900-\U0001F9FF"
     "\U0001FA00-\U0001FAFF"
+    "\u231A\u231B"
+    "\u23E9-\u23F3"
+    "\u23F8-\u23FA"
+    "\u25AA\u25AB\u25B6\u25C0"
+    "\u25FB-\u25FE"
     "\u2600-\u26FF"
     "\u2700-\u27BF"
+    "\u2B05-\u2B07\u2B1B\u2B1C\u2B50\u2B55"
     "\u200D"
     "\u20E3"
     "\uFE0F"
@@ -511,7 +517,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="../css/workstation.css?v=20261231g">
+<link rel="stylesheet" href="../css/workstation.css?v=20270102a">
 </head>
 <body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏 / {title_attr}" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
 <header class="topbar" id="wsTopbar"></header>
@@ -548,7 +554,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
   </footer>
 </div>
 
-<script src="../js/workstation-shell.js?v=20261231g" defer></script>
+<script src="../js/workstation-shell.js?v=20270102a" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -595,7 +601,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="css/workstation.css?v=20261231g">
+<link rel="stylesheet" href="css/workstation.css?v=20270102a">
 </head>
 <body data-page="articles" data-root="" data-crumb="BrumalSpark防侵犯专栏">
 <header class="topbar" id="wsTopbar"></header>
@@ -626,7 +632,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
   </footer>
 </div>
 
-<script src="js/workstation-shell.js?v=20261231g" defer></script>
+<script src="js/workstation-shell.js?v=20270102a" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>

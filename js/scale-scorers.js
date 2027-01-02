@@ -737,7 +737,7 @@ function calculateSCL90(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore}</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -849,7 +849,7 @@ function calculateMDQ(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${symptomCount} / 13</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>MDQ 标准条件</th><th>您的结果</th><th>达标要求</th><th>判定</th></tr></thead>
@@ -962,7 +962,7 @@ function calculatePSQI(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${totalScore} / 21</span>
           <span class="report-severity" style="color: ${accent};">${severity}</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>睡眠质量成分</th><th>成分得分</th><th>分值范围</th></tr></thead>
@@ -1027,7 +1027,7 @@ function calculateOnetIP(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent}; letter-spacing: 0.16em;">${hollandCode}</span>
           <span class="report-severity" style="color: ${accent};">三字母职业兴趣代码（按得分由高到低）</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>兴趣维度</th><th>得分 (5-25)</th><th>典型活动与工作偏好特征</th></tr></thead>
@@ -1108,7 +1108,7 @@ function calculateEnneagram(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${wingCode}</span>
           <span class="report-severity" style="color: ${accent};">主型：${pNum}号（${primary.name}）</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead><tr><th>人格型格</th><th>得分 (4-20)</th><th>核心动机与行为特征</th></tr></thead>
@@ -1289,7 +1289,7 @@ function calculatePromisTScore(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">T = ${tScore.toFixed(1)}</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>
@@ -1353,7 +1353,7 @@ function calculateDsm5AverageSeverity(scores, cfg = {}) {
         <div class="report-hero">
           <span class="report-score" style="color: ${accent};">${avgScore.toFixed(2)} / 4.00</span>
           <span class="report-severity" style="color: ${accent};">${escapeHtml(severity)}</span>
-        </h2>
+        </div>
         <div class="table-wrap">
           <table class="clinical-table">
             <thead>

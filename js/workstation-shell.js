@@ -150,6 +150,7 @@
     toggleBtn.className = "icon-btn";
     toggleBtn.title = "折叠 / 展开左侧目录栏";
     toggleBtn.setAttribute("aria-label", "折叠或展开左侧目录栏");
+    toggleBtn.setAttribute("aria-controls", "wsSidebar");
     toggleBtn.appendChild(createHamburgerSvg());
     toggleBtn.addEventListener("click", function () {
       if (isMobile()) {
@@ -262,7 +263,7 @@
     aside.setAttribute("aria-label", "主导航");
     aside.textContent = "";
 
-    // 上半区：InnerSparx个人工作站（父级突出标题） + 5 大主题（子级较小字号）
+    // 上半区：InnerSparx（父级突出标题） + 5 大主题（子级较小字号）
     var navGroup = document.createElement("nav");
     navGroup.className = "nav-group";
     navGroup.setAttribute("aria-label", "主题目录");
@@ -308,7 +309,7 @@
     navGroup.appendChild(navList);
     aside.appendChild(navGroup);
 
-    // 下半区：页面详情（与 InnerSparx个人工作站使用完全同一突出层级）
+    // 下半区：页面详情（与 InnerSparx 使用完全同一突出层级）
     var ctxWrap = document.createElement("nav");
     ctxWrap.className = "nav-context";
     ctxWrap.setAttribute("aria-label", "页面详情导航");
