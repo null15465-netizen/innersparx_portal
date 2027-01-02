@@ -1,53 +1,31 @@
 [
   {
-    "slug": "acquaintance-rape-warning-signs",
-    "title": "熟人强奸：当“安全”信号沦为侵犯的前奏曲",
-    "summary": "超过八成的施暴者是受害者认识的人。请在感到不适时永远把直觉置于逻辑之上。",
-    "date": "2026-07-28",
-    "author": "徐四",
-    "href": "articles/acquaintance-rape-warning-signs.html",
-    "mirrored": true,
-    "sort_order": 1
-  },
-  {
-    "slug": "tonic-immobility-trauma",
-    "title": "强直性不动：当身体替你按下暂停",
-    "summary": "面对极度恐惧时，僵住与失声是身体为了保护生命而启动的本能暂停键，而非默认或同意。",
-    "date": "2026-03-22",
-    "author": "徐四",
-    "href": "articles/tonic-immobility-trauma.html",
-    "mirrored": true,
-    "sort_order": 2
-  },
-  {
-    "slug": "memory-fragmentation-trauma",
-    "title": "记忆碎片化：为什么受害者会记不清细节？",
-    "summary": "创伤瞬间海马体受抑、杏仁核超载，记忆混乱与碎片化是大脑的自我保护机制，而非编造。",
-    "date": "2026-04-14",
-    "author": "徐四",
-    "href": "articles/memory-fragmentation-trauma.html",
-    "mirrored": true,
-    "sort_order": 3
-  },
-  {
     "slug": "appeasement-post-assault-contact",
     "title": "安抚与顺从：为什么受害者会在事后依然联系施暴者？",
     "summary": "现场的顺从与事后的联系并非同意或软弱，而是人在困局里护着自己活下来的本能。",
     "date": "2026-12-26",
     "author": "徐四",
     "href": "articles/appeasement-post-assault-contact.html",
-    "mirrored": true,
-    "sort_order": 4
+    "tags": [
+      "讨好反应",
+      "创伤机制",
+      "背叛盲视"
+    ],
+    "mirrored": true
   },
   {
-    "slug": "vicarious-trauma-protection",
-    "title": "替代性创伤：围观者与援助者的心理防护",
-    "summary": "反复接触她人创伤叙述后，内在经验发生的负性转变，需要被看见。",
-    "date": "2026-05-17",
+    "slug": "acquaintance-rape-warning-signs",
+    "title": "熟人强奸：当“安全”信号沦为侵犯的前奏曲",
+    "summary": "超过八成的施暴者是受害者认识的人。请在感到不适时永远把直觉置于逻辑之上。",
+    "date": "2026-07-28",
     "author": "徐四",
-    "href": "articles/vicarious-trauma-protection.html",
-    "mirrored": true,
-    "sort_order": 5
+    "href": "articles/acquaintance-rape-warning-signs.html",
+    "tags": [
+      "熟人侵犯",
+      "边界预警",
+      "自我保护"
+    ],
+    "mirrored": true
   },
   {
     "slug": "apa2026-psychiatric-safety",
@@ -56,7 +34,53 @@
     "date": "2026-06-09",
     "author": "徐四",
     "href": "articles/apa2026-psychiatric-safety.html",
-    "mirrored": true,
-    "sort_order": 6
+    "tags": [
+      "职场安全",
+      "女性医护",
+      "精神科"
+    ],
+    "mirrored": true
+  },
+  {
+    "slug": "vicarious-trauma-protection",
+    "title": "替代性创伤：围观者与援助者的心理防护",
+    "summary": "反复接触她人创伤叙述后，内在经验发生的负性转变，需要被看见。",
+    "date": "2026-05-17",
+    "author": "徐四",
+    "href": "articles/vicarious-trauma-protection.html",
+    "tags": [
+      "替代性创伤",
+      "心理防护",
+      "援助者"
+    ],
+    "mirrored": true
+  },
+  {
+    "slug": "memory-fragmentation-trauma",
+    "title": "记忆碎片化：为什么受害者会记不清细节？",
+    "summary": "创伤瞬间海马体受抑、杏仁核超载，记忆混乱与碎片化是大脑的自我保护机制，而非编造。",
+    "date": "2026-04-14",
+    "author": "徐四",
+    "href": "articles/memory-fragmentation-trauma.html",
+    "tags": [
+      "记忆碎片化",
+      "创伤机制",
+      "神经生物学"
+    ],
+    "mirrored": true
+  },
+  {
+    "slug": "tonic-immobility-trauma",
+    "title": "强直性不动：当身体替你按下暂停",
+    "summary": "面对极度恐惧时，僵住与失声是身体为了保护生命而启动的本能暂停键，而非默认或同意。",
+    "date": "2026-03-22",
+    "author": "徐四",
+    "href": "articles/tonic-immobility-trauma.html",
+    "tags": [
+      "强直性不动",
+      "创伤机制",
+      "应激反应"
+    ],
+    "mirrored": true
   }
 ]

@@ -15,7 +15,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>(function(){try{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){document.documentElement.classList.add('sidebar-collapsed');}}catch(_){}})();</script>
-<link rel="stylesheet" href="../css/workstation.css?v=20270102b">
+<link rel="stylesheet" href="../css/workstation.css?v=20270102c">
 </head>
 <body data-page="horizons" data-root="../" data-crumb="Proximal Horizons 近界地平线科普专栏 / Day 2" data-topbar-link-href="../horizons.html" data-topbar-link-label="往日回顾">
 <header class="topbar" id="wsTopbar"></header>
@@ -89,6 +89,24 @@
         <p>[5] Campbell, C., Tanzer, M., Saunders, R., Booker, T., Allison, E., Li, E., O’Dowda, C., Luyten, P., &amp; Fonagy, P. (2021). Development and validation of a self-report measure of epistemic trust. <em>PLOS ONE</em>, 16(4), e0250264. <a href="https://doi.org/10.1371/journal.pone.0250264" target="_blank" rel="noopener noreferrer">https://doi.org/10.1371/journal.pone.0250264</a></p>
       </div>
 
+      <h2 class="section-appendix">温故</h2>
+      <div class="recap-card">
+        <p><strong>Day 1 · 临界慢化（Critical Slowing Down）</strong></p>
+        <p><strong>核心梗概：</strong>复杂系统临近鞍结分岔（势阱变平、局部回复率 |&lambda;| → 0）时，即便外部随机微扰方差不变，离散采样的 AR(1) 过程也会提前出现与微观细节无关的早期预警信号（Scheffer et al., 2009）：滞后一阶自相关 &alpha; 逼近 1，平稳观测方差 &sigma;<sup>2</sup> / (1 &minus; &alpha;<sup>2</sup>) 被显著放大。交流电网电压崩溃与强连接心理症状网络的滞后效应均与此同构，但在个体临床落地时受横截面统计等价性（Ising 与 IRT 等价，Kruis &amp; Maris, 2016）及外部非平稳冲击限制（Helmich et al., 2024）。</p>
+        <pre class="recap-chain">控制参数慢漂移（势阱变平，回复率 |λ| → 0）
+  └─→ 系统回复变慢（临界慢化，CSD）
+        ├─→ 滞后自相关 α → 1（状态“记忆”拉长）
+        └─→ 旧扰动未消解即叠加新扰动 → 观测方差放大
+
+强连接症状网络（内部正反馈自维持）
+  └─→ 越过临界阈值后撤除压力源也不自动回弹（滞后效应）
+
+方法论边界：
+  1. 横截面 Ising 网络与 IRT 潜变量联合分布等价（需纵向/干预区分）
+  2. 突发外扰直接推高噪声方差（假阳性）且采样窗口敏感</pre>
+        <p><strong>结论：</strong>临界慢化只提示当前稳态正在失稳，并不区分滑向恶化还是好转；把它从理想白噪声模型搬到真实个体预警时，必须先核验外部冲击是否平稳以及数据是否具备时间维度。</p>
+      </div>
+
       <div class="quiz-head">
         <h2 class="section-appendix">思考</h2>
         <label class="answer-toggle">
@@ -132,7 +150,7 @@
   </main>
 
   <footer class="ws-footer">
-    <span>© 2026 InnerSparx</span>
+    <span>© 2027 InnerSparx</span>
     <span>联系：<a href="mailto:null15465@gmail.com">null15465@gmail.com</a></span>
     <span>仅保留基础安全访问日志用于防范恶意攻击</span>
     <span>版权归作者所有，未经许可不得复制或分发</span>
@@ -154,7 +172,7 @@
   sync();
 })();
 </script>
-<script src="../js/workstation-shell.js?v=20270102b" defer></script>
+<script src="../js/workstation-shell.js?v=20270102c" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>

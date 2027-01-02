@@ -517,7 +517,7 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="../css/workstation.css?v=20270102b">
+<link rel="stylesheet" href="../css/workstation.css?v=20270102c">
 </head>
 <body data-page="articles" data-root="../" data-crumb="BrumalSpark防侵犯专栏 / {title_attr}" data-topbar-link-href="../articles.html" data-topbar-link-label="全部文章">
 <header class="topbar" id="wsTopbar"></header>
@@ -554,11 +554,19 @@ def render_article_page(meta: dict[str, str], body_html: str, include_source_lin
   </footer>
 </div>
 
-<script src="../js/workstation-shell.js?v=20270102b" defer></script>
+<script src="../js/workstation-shell.js?v=20270102c" defer></script>
 <script src="../js/site-tracker.js" defer></script>
 </body>
 </html>
 """
+
+
+def _render_tags_html(tags: list[str] | None) -> str:
+    clean = [str(t).strip() for t in (tags or []) if str(t).strip()]
+    if not clean:
+        return ""
+    spans = "".join(f'<span class="article-tag">{html.escape(t)}</span>' for t in clean)
+    return f'<span class="article-tags">{spans}</span>'
 
 
 def render_archive_page(articles: list[dict[str, Any]]) -> str:
@@ -573,14 +581,20 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
         title_attr = html.escape(item["title"], quote=True)
         href_esc = html.escape(href, quote=True)
         summary_esc = html.escape(item["summary"])
+        tags_html = _render_tags_html(item.get("tags"))
+        tags_line = f"\n            {tags_html}" if tags_html else ""
         rows.append(
-            f'        <a class="list-row grid-archive-article" href="{href_esc}"{target_attr} data-outline-item data-outline-href="{href_esc}" data-outline-label="{title_attr}">\n'
-            f'          <span class="date-cell">{html.escape(date_str)}</span>\n'
-            f'          <div>\n'
-            f'            <span class="row-title">{title_esc}</span>\n'
-            f'            <div class="sub-desc">{summary_esc}</div>\n'
+            f'        <a class="list-row article-card-row" href="{href_esc}"{target_attr} data-date="{html.escape(date_str, quote=True)}" data-outline-item data-outline-href="{href_esc}" data-outline-label="{title_attr}">\n'
+            f'          <div class="article-card-head">\n'
+            f'            <div class="article-card-main">\n'
+            f'              <span class="date-cell">{html.escape(date_str)}</span>\n'
+            f'              <span class="row-title">{title_esc}</span>\n'
+            f'            </div>{tags_line}\n'
             f'          </div>\n'
-            f'          <div class="action-group"><span class="btn btn--ghost">阅读</span></div>\n'
+            f'          <div class="article-card-foot">\n'
+            f'            <div class="sub-desc">{summary_esc}</div>\n'
+            f'            <div class="action-group"><span class="btn btn--ghost">阅读</span></div>\n'
+            f'          </div>\n'
             f'        </a>'
         )
     rows_html = "\n".join(rows)
@@ -601,7 +615,7 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(){{try{{var t=localStorage.getItem('isx_theme');if(t==='light'||t==='dark'){{document.documentElement.setAttribute('data-theme',t);}}if(window.innerWidth>860&&localStorage.getItem('isx_sidebar')==='collapsed'){{document.documentElement.classList.add('sidebar-collapsed');}}}}catch(_){{}}}})();</script>
-<link rel="stylesheet" href="css/workstation.css?v=20270102b">
+<link rel="stylesheet" href="css/workstation.css?v=20270102c">
 </head>
 <body data-page="articles" data-root="" data-crumb="BrumalSpark防侵犯专栏">
 <header class="topbar" id="wsTopbar"></header>
@@ -617,8 +631,12 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
     <section class="section-block" id="sec-articles-list">
       <div class="section-bar">
         <h2>全部文章</h2>
+        <div class="sort-toggle-group" role="group" aria-label="文章时间排序">
+          <button type="button" class="sort-btn active" data-sort="desc" aria-pressed="true">倒序（最新优先）</button>
+          <button type="button" class="sort-btn" data-sort="asc" aria-pressed="false">正序（最早优先）</button>
+        </div>
       </div>
-      <div class="list-table">
+      <div class="list-table" id="articlesList">
 {rows_html}
       </div>
     </section>
@@ -632,7 +650,36 @@ def render_archive_page(articles: list[dict[str, Any]]) -> str:
   </footer>
 </div>
 
-<script src="js/workstation-shell.js?v=20270102b" defer></script>
+<script>
+(function () {{
+  var list = document.getElementById('articlesList');
+  var btns = document.querySelectorAll('.sort-btn[data-sort]');
+  if (!list || !btns.length) return;
+  function applySort(order) {{
+    var items = Array.prototype.slice.call(list.querySelectorAll('.article-card-row'));
+    items.sort(function (a, b) {{
+      var da = a.getAttribute('data-date') || '';
+      var db = b.getAttribute('data-date') || '';
+      return order === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
+    }});
+    items.forEach(function (el) {{ list.appendChild(el); }});
+    btns.forEach(function (btn) {{
+      var on = btn.getAttribute('data-sort') === order;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }});
+    if (window.InnerSparxShell && typeof window.InnerSparxShell.refreshOutline === 'function') {{
+      window.InnerSparxShell.refreshOutline();
+    }}
+  }}
+  btns.forEach(function (btn) {{
+    btn.addEventListener('click', function () {{
+      applySort(btn.getAttribute('data-sort'));
+    }});
+  }});
+}})();
+</script>
+<script src="js/workstation-shell.js?v=20270102c" defer></script>
 <script src="js/site-tracker.js" defer></script>
 </body>
 </html>
@@ -648,11 +695,21 @@ def render_index_cards(articles: list[dict[str, Any]]) -> str:
         date_str = item.get("date", "")
         href_esc = html.escape(href, quote=True)
         title_esc = html.escape(item["title"])
+        summary_esc = html.escape(item.get("summary", ""))
+        tags_html = _render_tags_html(item.get("tags"))
+        tags_line = f"\n            {tags_html}" if tags_html else ""
         lines.append(
-            f'        <a class="list-row grid-home-article" href="{href_esc}"{target_attr}>\n'
-            f'          <span class="date-cell">{html.escape(date_str)}</span>\n'
-            f'          <span class="row-title">{title_esc}</span>\n'
-            f'          <div class="action-group"><span class="btn btn--ghost">阅读</span></div>\n'
+            f'        <a class="list-row article-card-row" href="{href_esc}"{target_attr}>\n'
+            f'          <div class="article-card-head">\n'
+            f'            <div class="article-card-main">\n'
+            f'              <span class="date-cell">{html.escape(date_str)}</span>\n'
+            f'              <span class="row-title">{title_esc}</span>\n'
+            f'            </div>{tags_line}\n'
+            f'          </div>\n'
+            f'          <div class="article-card-foot">\n'
+            f'            <div class="sub-desc">{summary_esc}</div>\n'
+            f'            <div class="action-group"><span class="btn btn--ghost">阅读</span></div>\n'
+            f'          </div>\n'
             f'        </a>'
         )
     return "\n".join(lines)
@@ -677,9 +734,8 @@ def update_index_html(articles: list[dict[str, Any]]) -> None:
 
 
 def sort_articles(articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    # 先按内部主题排序号 sort_order 升序（不在页面展示任何分类标签），未指定时按日期降序
-    by_date = sorted(articles, key=lambda x: x.get("date", ""), reverse=True)
-    return sorted(by_date, key=lambda x: x.get("sort_order", 999))
+    # 默认按发布时间倒序排列（最新优先），首页自动展示最新一篇
+    return sorted(articles, key=lambda x: x.get("date", ""), reverse=True)
 
 
 def load_articles() -> list[dict[str, Any]]:
@@ -785,8 +841,8 @@ def main() -> int:
     replaced = False
     for i, existing in enumerate(articles):
         if existing.get("slug") == slug or (existing.get("source_url") and existing.get("source_url") == args.url):
-            if "sort_order" in existing:
-                record["sort_order"] = existing["sort_order"]
+            if "tags" in existing:
+                record["tags"] = existing["tags"]
             articles[i] = record
             replaced = True
             break
